@@ -1,0 +1,11 @@
+/* Waterline's panel: the water from its icon. It settles once when the page opens, then stays still. */
+.app-waterline .wave { position: absolute; left: -50%; width: 200%; bottom: 0; height: 100%; }
+.app-waterline .water { fill: var(--fill); }
+.app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
+.app-waterline .bubbles { position: absolute; left: 5%; bottom: 22%; height: 72px; fill: rgb(255 255 255 / .45); }
+@media (prefers-reduced-motion: no-preference) {
+  .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both; }
+  .app-waterline .bubbles { animation: bubbles-rise 2.2s var(--smooth) both; }
+}
+@keyframes water-settles { from { transform: translateX(-9%) scaleY(.86); transform-origin: bottom; } to { transform: none; transform-origin: bottom; } }
+@keyframes bubbles-rise { from { transform: translateY(60px); opacity: 0; } }

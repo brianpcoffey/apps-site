@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "waterline",
+    "name": "Waterline",
+    "tagline": "Aquarium Log",
+    "summary": "Keeps your aquarium’s water tests in one calm, simple log. Tap the value that matches your test, and Waterline saves it, charts it, and tells you what needs attention and what to do about it.",
+    "appStore": "",
+    "status": "Coming soon",
+    "facts": [
+      ["Price", "Free"],
+      ["Waterline Pro", "$4.99 once, in the US"],
+      ["Works on", "iPhone, iPad, Mac and Apple Watch"],
+      ["Account", "None needed"]
+    ],
+    "colors": {
+      "accent": "#0E7490",
+      "accentDark": "#1497B3",
+      "panel": "#D6F4F1",
+      "panelDark": "#0B2530",
+      "ink": "#0B2530",
+      "inkDark": "#EAF7F6"
+    },
+    "heroScreens": [
+      ["iphone-3", "A tank’s nitrate chart, with the target range shaded"],
+      ["iphone-1", "A new test, with a color picker for nitrate"]
+    ],
+    "screenshots": {
+      "iphone": [
+        "Log a full test in seconds: the New Test screen with pH, ammonia, nitrite and nitrate",
+        "Can I add this fish? Fish Check for an angelfish, with two things to check first",
+        "See every trend at a glance: a nitrate chart over three months",
+        "Cycle a new tank with confidence: the stages of a new tank and a chart of its last 12 days",
+        "All your tanks in one place: three tanks and their upcoming jobs",
+        "Share results, get help fast: a card with a tank’s latest results"
+      ],
+      "ipad": [
+        "Log a full test in seconds: the New Test screen on iPad",
+        "Can I add this fish? Fish Check next to the list of tanks",
+        "See every trend at a glance: a tank with its chart and latest test",
+        "Cycle a new tank with confidence: stages, chart and daily reminder",
+        "All your tanks in one place: a shrimp tank with a little ammonia, and what to do about it",
+        "Share results, get help fast: a card with a tank’s latest results"
+      ],
+      "mac": [
+        "See every trend at a glance: a tank’s chart in the Mac app",
+        "Can I add this fish? Fish Check in the Mac app",
+        "Cycle a new tank with confidence: stages and a chart in the Mac app",
+        "Everything you did, and what’s next: the calendar",
+        "Compare your tanks: nitrate in three tanks on one chart",
+        "Look back on a month or a year: a summary of December 2026"
+      ],
+      "watch": [
+        "Start a timer, or pick a tank",
+        "A tank at a glance, with its last water change",
+        "Fish Check for a neon tetra: no problems found",
+        "A running ammonia timer",
+        "Logging a water change of 25%"
+      ]
+    }
+  }
+]
