@@ -100,6 +100,47 @@ document.querySelectorAll('.panel').forEach(panel => {
   });
 });
 
+// ---- Cards spring up as you reach them, once ----
+if (!calm.matches && 'IntersectionObserver' in window) {
+  const arrivals = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    arrivals.unobserve(target);
+    target.classList.add('arrives');
+    target.classList.remove('waits');
+    target.addEventListener('transitionend', () => target.classList.remove('arrives'), { once: true });
+  }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.spotlight, .card, .text .list, .help .list').forEach(card => {
+    // What's on screen already stays as it is, so nothing flickers when the page opens.
+    if (card.getBoundingClientRect().top < innerHeight) return;
+    card.classList.add('waits');
+    arrivals.observe(card);
+  });
+  // Printing and "find in page" need everything.
+  addEventListener('beforeprint', () => document.querySelectorAll('.waits').forEach(card => card.classList.remove('waits')));
+}
+
+// ---- Support: copy the address, for anyone without a mail app ----
+const mail = document.querySelector('.text.support a[href^="mailto:"]');
+if (mail && navigator.clipboard) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy';
+  button.textContent = 'Copy email address';
+  mail.closest('p').after(button);
+  const banner = document.createElement('p');
+  banner.className = 'banner glass';
+  banner.setAttribute('role', 'status');
+  document.body.append(banner);
+  let hide;
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(mail.textContent.trim()); } catch { return void getSelection().selectAllChildren(mail); }
+    banner.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>Copied';
+    banner.classList.add('shown');
+    clearTimeout(hide);
+    hide = setTimeout(() => banner.classList.remove('shown'), 2400);
+  });
+}
+
 // Chromium can bend what's behind the glass, like a lens. Other browsers keep the blur from the stylesheet.
 const bends = 'userAgentData' in navigator && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
 function bend(glass, id) {
@@ -161,7 +202,12 @@ if (gallery) {
     right.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
   };
   gallery.querySelectorAll('.shots').forEach(row => row.addEventListener('scroll', update, { passive: true }));
-  gallery.addEventListener('change', event => { if (event.target.name === 'device') update(); });
+  gallery.addEventListener('change', event => { if (event.target.name !== 'device') return;
+    const row = visible();
+    row.classList.add('slides');
+    row.addEventListener('animationend', event => { if (event.target === row) row.classList.remove('slides'); });
+    update();
+  });
   addEventListener('resize', update);
   update();
   // Pointing at a device already fetches its pictures, so they're there after the click.
