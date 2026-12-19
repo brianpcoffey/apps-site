@@ -155,7 +155,7 @@ def panel(app, root, home):
     elif app.get("appStore"):
         action = f'<a class="button" href="{esc(app["appStore"])}">View on the App Store</a>'
     else:
-        action = f'<p class="status">{esc(app["status"])}</p>' if app.get("status") else ""
+        action = ""
     inner = f"""<div class="art" aria-hidden="true">{art}</div>
 <div class="words">
 <img class="app-icon" src="{root}{app['slug']}/icon.png" alt="" width="512" height="512">

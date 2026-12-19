@@ -110,7 +110,6 @@ a.panel:active { scale: .98; }
 .summary { margin-top: 14px; max-width: 46ch; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; margin-top: 24px; border-radius: 99px; background: var(--fill); color: #FFFFFF; font-weight: 600; text-decoration: none; transition: scale .5s var(--bouncy), filter .2s; }
 .button:active { scale: .95; }
-.status { display: inline-block; margin-top: 22px; padding: 7px 16px; border-radius: 99px; font-weight: 600; font-size: .92rem; border: 1.5px solid currentColor; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 36px 26px 0; height: 360px; margin-top: auto; }
 .phones .phone { width: 46%; max-width: 210px; }
 .phones .phone:nth-child(2) { margin-top: 44px; }
@@ -251,19 +250,28 @@ a.panel:active { scale: .98; }
   .back { view-transition-name: back; } .theme { view-transition-name: theme; } .tabs { view-transition-name: tabs; }
   ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; width: 100%; object-fit: cover; border-radius: 24px; }
   .back:active, .tabs:active, .theme:active { scale: 1.04; }
-  @media (hover: hover) { a.panel:hover .phone { transform: translateY(-8px); } }
-  .phones .phone { transition: transform .8s var(--bouncy); }
+  /* The phones turn a little towards the pointer (site.js sets the angles), and lift when the card is a link.
+     Only then are they in 3D, which makes small text a little soft. */
+  .phones .phone { transform: translateY(var(--lift, 0)); transition: transform .8s var(--smooth); }
+  .phones.turning .phone { transform: perspective(1100px) translateY(var(--lift, 0)) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)); }
+  @media (hover: hover) { a.panel:hover .phone { --lift: -8px; } }
   .phones .phone:nth-child(2) { transition-delay: .04s; }
   /* A phone slides into place as you scroll to it. Text never moves. */
   @supports (animation-timeline: view()) {
     .stage .phone { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    div.panel .phone { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 600px; }
+    @media (min-width: 760px) { div.panel .phone:nth-child(2) { --far: -64px; } }
     .shots li { animation: settle linear both; animation-timeline: view(inline); animation-range: entry 0% entry 100%; }
   }
   html { scroll-behavior: smooth; }
+  /* Light and dark: the new look opens as a circle from the button. Nothing else moves meanwhile. */
+  .theming * { view-transition-name: none !important; }
+  .theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 }
 @keyframes appear { from { opacity: 0; } }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { transform: translateY(110px) scale(.93); } }
+@keyframes drift { to { translate: 0 var(--far, -26px); } }
 @keyframes settle { from { transform: scale(.94); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 

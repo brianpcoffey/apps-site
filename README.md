@@ -34,4 +34,4 @@ Never change the `slug` of a released app: the app and App Store Connect link to
 
 Its texts and pictures come from the Waterline repository. After a change there, run `tools/import-waterline.sh`, then `python3 build.py`. `details.md` is written here, from the App Store description.
 
-When it's in the App Store, put the address in `appStore` in `apps.json`. The button then replaces "Coming soon".
+When it's in the App Store, put the address in `appStore` in `apps.json`. Until then the page shows no button.

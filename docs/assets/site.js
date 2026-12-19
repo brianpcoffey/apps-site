@@ -21,8 +21,23 @@ themes.forEach(input => input.addEventListener('change', () => {
   try {
     if (input.value === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', input.value);
   } catch { /* storage is off: the choice lasts until the next page */ }
-  applyTheme(input.value);
+  revealTheme(input);
 }));
+let reveals = 0;
+function revealTheme(input) {
+  if (!document.startViewTransition || calm.matches) return applyTheme(input.value);
+  const box = input.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const turn = ++reveals;
+  root.classList.add('theming');
+  const transition = document.startViewTransition(() => applyTheme(input.value));
+  transition.ready.then(() => root.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+    { duration: 620, easing: 'cubic-bezier(.35, 0, .15, 1)', pseudoElement: '::view-transition-new(root)' }
+  )).catch(() => { /* a newer choice took over */ });
+  // A quick second tap cuts the first one short. Only the last one tidies up.
+  transition.finished.finally(() => { if (turn === reveals) root.classList.remove('theming'); });
+}
 // Going back shows a page as it was left, so read the choice again.
 addEventListener('pageshow', event => {
   if (!event.persisted) return;
@@ -37,7 +52,7 @@ const title = document.querySelector('h1');
 if (title) {
   new IntersectionObserver(([entry]) => {
     document.body.classList.toggle('scrolled', !entry.isIntersecting && entry.boundingClientRect.top < 100);
-  }, { rootMargin: '-70px 0px 0px' }).observe(title);
+  }, { rootMargin: '-40px 0px 0px' }).observe(title);
 }
 
 // ---- Glass ----
@@ -51,6 +66,39 @@ if (matchMedia('(hover: hover)').matches && !calm.matches) {
     }
   }, { passive: true });
 }
+
+// ---- The panel: phones that turn to the pointer, and bubbles where you tap ----
+document.querySelectorAll('.panel').forEach(panel => {
+  const phones = panel.querySelector('.phones');
+  if (phones && matchMedia('(hover: hover)').matches && !calm.matches) {
+    panel.addEventListener('pointermove', event => {
+      const box = panel.getBoundingClientRect();
+      phones.classList.add('turning');
+      phones.style.setProperty('--turn-y', `${(((event.clientX - box.left) / box.width - .5) * 12).toFixed(1)}deg`);
+      phones.style.setProperty('--turn-x', `${((.5 - (event.clientY - box.top) / box.height) * 8).toFixed(1)}deg`);
+    }, { passive: true });
+    panel.addEventListener('pointerleave', () => phones.classList.remove('turning'));
+  }
+  if (panel.matches('a') || !panel.querySelector('.bubbles')) return;
+  panel.addEventListener('click', event => {
+    if (calm.matches) return;
+    const box = panel.getBoundingClientRect();
+    for (let i = 0; i < 9; i++) {
+      const bubble = document.createElement('span'), size = 7 + Math.random() * 15, side = (Math.random() - .5) * 90;
+      bubble.className = 'bubble';
+      bubble.setAttribute('aria-hidden', 'true');
+      bubble.style.setProperty('--size', `${size}px`);
+      bubble.style.left = `${event.clientX - box.left - size / 2}px`;
+      bubble.style.top = `${event.clientY - box.top - size / 2}px`;
+      panel.append(bubble);
+      bubble.animate([
+        { transform: 'scale(.3)', opacity: 0 },
+        { transform: `translate(${side * .7}px, ${-20 - Math.random() * 30}px)`, opacity: 1, offset: .3 },
+        { transform: `translate(${side}px, ${-110 - Math.random() * 90}px)`, opacity: 0 }
+      ], { duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.2, .7, .4, 1)' }).finished.finally(() => bubble.remove());
+    }
+  });
+});
 
 // Chromium can bend what's behind the glass, like a lens. Other browsers keep the blur from the stylesheet.
 const bends = 'userAgentData' in navigator && !matchMedia('(prefers-reduced-transparency: reduce)').matches;

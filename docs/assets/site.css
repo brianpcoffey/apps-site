@@ -110,7 +110,6 @@ a.panel:active { scale: .98; }
 .summary { margin-top: 14px; max-width: 46ch; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; margin-top: 24px; border-radius: 99px; background: var(--fill); color: #FFFFFF; font-weight: 600; text-decoration: none; transition: scale .5s var(--bouncy), filter .2s; }
 .button:active { scale: .95; }
-.status { display: inline-block; margin-top: 22px; padding: 7px 16px; border-radius: 99px; font-weight: 600; font-size: .92rem; border: 1.5px solid currentColor; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 36px 26px 0; height: 360px; margin-top: auto; }
 .phones .phone { width: 46%; max-width: 210px; }
 .phones .phone:nth-child(2) { margin-top: 44px; }
@@ -251,19 +250,28 @@ a.panel:active { scale: .98; }
   .back { view-transition-name: back; } .theme { view-transition-name: theme; } .tabs { view-transition-name: tabs; }
   ::view-transition-old(shot), ::view-transition-new(shot) { height: 100%; width: 100%; object-fit: cover; border-radius: 24px; }
   .back:active, .tabs:active, .theme:active { scale: 1.04; }
-  @media (hover: hover) { a.panel:hover .phone { transform: translateY(-8px); } }
-  .phones .phone { transition: transform .8s var(--bouncy); }
+  /* The phones turn a little towards the pointer (site.js sets the angles), and lift when the card is a link.
+     Only then are they in 3D, which makes small text a little soft. */
+  .phones .phone { transform: translateY(var(--lift, 0)); transition: transform .8s var(--smooth); }
+  .phones.turning .phone { transform: perspective(1100px) translateY(var(--lift, 0)) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)); }
+  @media (hover: hover) { a.panel:hover .phone { --lift: -8px; } }
   .phones .phone:nth-child(2) { transition-delay: .04s; }
   /* A phone slides into place as you scroll to it. Text never moves. */
   @supports (animation-timeline: view()) {
     .stage .phone { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    div.panel .phone { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 600px; }
+    @media (min-width: 760px) { div.panel .phone:nth-child(2) { --far: -64px; } }
     .shots li { animation: settle linear both; animation-timeline: view(inline); animation-range: entry 0% entry 100%; }
   }
   html { scroll-behavior: smooth; }
+  /* Light and dark: the new look opens as a circle from the button. Nothing else moves meanwhile. */
+  .theming * { view-transition-name: none !important; }
+  .theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 }
 @keyframes appear { from { opacity: 0; } }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { transform: translateY(110px) scale(.93); } }
+@keyframes drift { to { translate: 0 var(--far, -26px); } }
 @keyframes settle { from { transform: scale(.94); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 
@@ -276,14 +284,38 @@ a.panel:active { scale: .98; }
 .panel.app-waterline { view-transition-name: waterline-panel; }
 .app-waterline .app-icon { view-transition-name: waterline-icon; }
 
-/* Waterline's panel: the water from its icon. It settles once when the page opens, then stays still. */
-.app-waterline .wave { position: absolute; left: -50%; width: 200%; bottom: 0; height: 100%; }
-.app-waterline .water { fill: var(--fill); }
+/* Waterline's panel: the water and bubbles from its icon. Both waves repeat after half their width, so they roll on
+   without a seam. With Reduce Motion everything stays still, and the bubbles rest in the water. */
+.app-waterline .wave { position: absolute; left: -100%; width: 200%; bottom: 0; fill: var(--fill); transform-origin: bottom; }
+.app-waterline .far { height: 100%; opacity: .3; }
+.app-waterline .near { height: 86%; }
 .app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
-.app-waterline .bubbles { position: absolute; left: 5%; bottom: 22%; height: 72px; fill: rgb(255 255 255 / .45); }
+.app-waterline .bubbles { position: absolute; inset: 0; --climb: 225px; }
+.app-waterline .bubbles i, .bubble { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: rgb(255 255 255 / .42); }
+.app-waterline .bubbles i { bottom: var(--rest); }
+.app-waterline .bubbles i:nth-child(1) { left: 5%; --size: 20px; --rest: 30%; --time: 7.5s; --start: -1.2s; --sway: 7px; }
+.app-waterline .bubbles i:nth-child(2) { left: 9%; --size: 13px; --rest: 12%; --time: 6.2s; --start: -4.1s; --sway: -6px; }
+.app-waterline .bubbles i:nth-child(3) { left: 6.5%; --size: 9px; --rest: 50%; --time: 5.4s; --start: -2.6s; --sway: 5px; }
+.app-waterline .bubbles i:nth-child(4) { left: 17%; --size: 11px; --rest: 22%; --time: 6.8s; --start: -0.4s; --sway: -7px; }
+.app-waterline .bubbles i:nth-child(5) { left: 24%; --size: 17px; --rest: 40%; --time: 8.2s; --start: -5.7s; --sway: 8px; }
+.app-waterline .bubbles i:nth-child(6) { left: 31%; --size: 8px; --rest: 16%; --time: 5.8s; --start: -3.3s; --sway: -5px; }
+.app-waterline .bubbles i:nth-child(7) { left: 38%; --size: 14px; --rest: 34%; --time: 7.1s; --start: -6.2s; --sway: 6px; }
+.app-waterline .bubbles i:nth-child(8) { left: 47%; --size: 10px; --rest: 20%; --time: 6.4s; --start: -1.9s; --sway: -6px; }
+.app-waterline .bubbles i:nth-child(9) { left: 58%; --size: 18px; --rest: 44%; --time: 8.6s; --start: -3.8s; --sway: 8px; }
+.app-waterline .bubbles i:nth-child(10) { left: 69%; --size: 9px; --rest: 14%; --time: 5.6s; --start: -0.9s; --sway: 5px; }
+.app-waterline .bubbles i:nth-child(11) { left: 81%; --size: 15px; --rest: 36%; --time: 7.7s; --start: -4.9s; --sway: -7px; }
+.app-waterline .bubbles i:nth-child(12) { left: 93%; --size: 11px; --rest: 24%; --time: 6.6s; --start: -2.2s; --sway: 6px; }
+@container (min-width: 760px) { .app-waterline .bubbles { --climb: 172px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both; }
-  .app-waterline .bubbles { animation: bubbles-rise 2.2s var(--smooth) both; }
+  .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both, water-rolls 24s linear infinite; }
+  .app-waterline .far { animation-duration: 2.8s, 37s; animation-direction: normal, reverse; }
+  .app-waterline .bubbles i { bottom: -24px; animation: bubble-rises var(--time) linear var(--start) infinite, bubble-sways 1.7s ease-in-out infinite alternate; }
 }
-@keyframes water-settles { from { transform: translateX(-9%) scaleY(.86); transform-origin: bottom; } to { transform: none; transform-origin: bottom; } }
-@keyframes bubbles-rise { from { transform: translateY(60px); opacity: 0; } }
+@keyframes water-settles { from { scale: 1 .8; } }
+@keyframes water-rolls { to { transform: translateX(50%); } }
+/* Gone before it reaches the top of the drawing, so no bubble is ever cut off. */
+@keyframes bubble-rises { from { transform: scale(.6); opacity: 0; } 14% { opacity: 1; } 68% { opacity: 1; } to { transform: translateY(calc(-1 * var(--climb))); opacity: 0; } }
+@keyframes bubble-sways { from { translate: calc(-1 * var(--sway)); } to { translate: var(--sway); } }
+
+/* A bubble from a tap stays behind the text and never takes the next tap. On the pale panel it needs the app's color to show. */
+.panel > .bubble { z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--fill) 34%, rgb(255 255 255 / .6)); }
