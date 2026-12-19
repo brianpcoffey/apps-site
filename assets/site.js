@@ -1,7 +1,12 @@
 // Extras only. Without JavaScript every page, link and screenshot still works.
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const animate = change => document.startViewTransition && !calm.matches ? document.startViewTransition(change) : void change();
+function animate(change) {
+  if (!document.startViewTransition || calm.matches) return void change();
+  const transition = document.startViewTransition(change);
+  transition.ready.catch(() => { /* a quick second tap took over */ });
+  return transition;
+}
 
 // ---- Light, dark or automatic ----
 const pageColors = { light: '#F3F4F6', dark: '#0B0C0E' };
@@ -47,98 +52,23 @@ addEventListener('pageshow', event => {
   showTheme();
 });
 
-// ---- The large title shrinks into the bar ----
-const title = document.querySelector('h1');
-if (title) {
-  new IntersectionObserver(([entry]) => {
-    document.body.classList.toggle('scrolled', !entry.isIntersecting && entry.boundingClientRect.top < 100);
-  }, { rootMargin: '-40px 0px 0px' }).observe(title);
-}
-
-// ---- Glass ----
-const lit = document.querySelectorAll('.glass');
+// ---- Glass: the bright rim follows the pointer ----
 if (matchMedia('(hover: hover)').matches && !calm.matches) {
+  const lit = document.getElementsByClassName('glass');
+  let pointer;
   addEventListener('pointermove', event => {
-    for (const glass of lit) {
-      const box = glass.getBoundingClientRect();
-      const angle = Math.atan2(event.clientY - box.top - box.height / 2, event.clientX - box.left - box.width / 2);
-      glass.style.setProperty('--light', `${Math.round(angle * 180 / Math.PI + 90)}deg`);
-    }
+    // Once per frame is enough, and only where the glass can be seen.
+    if (!pointer) requestAnimationFrame(() => {
+      const places = [...lit].map(glass => [glass, glass.getBoundingClientRect()]);
+      for (const [glass, box] of places) {
+        if (!box.width || box.bottom < 0 || box.top > innerHeight) continue;
+        const angle = Math.atan2(pointer.clientY - box.top - box.height / 2, pointer.clientX - box.left - box.width / 2);
+        glass.style.setProperty('--light', `${Math.round(angle * 60 / Math.PI) * 3 + 90}deg`);
+      }
+      pointer = null;
+    });
+    pointer = event;
   }, { passive: true });
-}
-
-// ---- The panel: phones that turn to the pointer, and bubbles where you tap ----
-document.querySelectorAll('.panel').forEach(panel => {
-  const phones = panel.querySelector('.phones');
-  if (phones && matchMedia('(hover: hover)').matches && !calm.matches) {
-    panel.addEventListener('pointermove', event => {
-      const box = panel.getBoundingClientRect();
-      phones.classList.add('turning');
-      phones.style.setProperty('--turn-y', `${(((event.clientX - box.left) / box.width - .5) * 12).toFixed(1)}deg`);
-      phones.style.setProperty('--turn-x', `${((.5 - (event.clientY - box.top) / box.height) * 8).toFixed(1)}deg`);
-    }, { passive: true });
-    panel.addEventListener('pointerleave', () => phones.classList.remove('turning'));
-  }
-  if (panel.matches('a') || !panel.querySelector('.bubbles')) return;
-  panel.addEventListener('click', event => {
-    if (calm.matches) return;
-    const box = panel.getBoundingClientRect();
-    for (let i = 0; i < 9; i++) {
-      const bubble = document.createElement('span'), size = 7 + Math.random() * 15, side = (Math.random() - .5) * 90;
-      bubble.className = 'bubble';
-      bubble.setAttribute('aria-hidden', 'true');
-      bubble.style.setProperty('--size', `${size}px`);
-      bubble.style.left = `${event.clientX - box.left - size / 2}px`;
-      bubble.style.top = `${event.clientY - box.top - size / 2}px`;
-      panel.append(bubble);
-      bubble.animate([
-        { transform: 'scale(.3)', opacity: 0 },
-        { transform: `translate(${side * .7}px, ${-20 - Math.random() * 30}px)`, opacity: 1, offset: .3 },
-        { transform: `translate(${side}px, ${-110 - Math.random() * 90}px)`, opacity: 0 }
-      ], { duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.2, .7, .4, 1)' }).finished.finally(() => bubble.remove());
-    }
-  });
-});
-
-// ---- Cards spring up as you reach them, once ----
-if (!calm.matches && 'IntersectionObserver' in window) {
-  const arrivals = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    arrivals.unobserve(target);
-    target.classList.add('arrives');
-    target.classList.remove('waits');
-    target.addEventListener('transitionend', () => target.classList.remove('arrives'), { once: true });
-  }), { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.spotlight, .card, .text .list, .help .list').forEach(card => {
-    // What's on screen already stays as it is, so nothing flickers when the page opens.
-    if (card.getBoundingClientRect().top < innerHeight) return;
-    card.classList.add('waits');
-    arrivals.observe(card);
-  });
-  // Printing and "find in page" need everything.
-  addEventListener('beforeprint', () => document.querySelectorAll('.waits').forEach(card => card.classList.remove('waits')));
-}
-
-// ---- Support: copy the address, for anyone without a mail app ----
-const mail = document.querySelector('.text.support a[href^="mailto:"]');
-if (mail && navigator.clipboard) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'copy';
-  button.textContent = 'Copy email address';
-  mail.closest('p').after(button);
-  const banner = document.createElement('p');
-  banner.className = 'banner glass';
-  banner.setAttribute('role', 'status');
-  document.body.append(banner);
-  let hide;
-  button.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(mail.textContent.trim()); } catch { return void getSelection().selectAllChildren(mail); }
-    banner.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>Copied';
-    banner.classList.add('shown');
-    clearTimeout(hide);
-    hide = setTimeout(() => banner.classList.remove('shown'), 2400);
-  });
 }
 
 // Chromium can bend what's behind the glass, like a lens. Other browsers keep the blur from the stylesheet.
@@ -165,15 +95,17 @@ function bend(glass, id) {
     <feDisplacementMap in="SourceGraphic" in2="map" scale="${-h * .7}" xChannelSelector="R" yChannelSelector="B"/></filter>`);
   glass.style.backdropFilter = `url(#${id}) blur(5px) saturate(1.7)`;
 }
-if (bends) {
-  const resized = new ResizeObserver(entries => entries.forEach(({ target }) => bend(target, target.dataset.lens)));
-  document.querySelectorAll('.bar .glass').forEach((glass, i) => {
-    glass.dataset.lens = `lens-${i}`;
+const resized = new ResizeObserver(entries => entries.forEach(({ target }) => target.isConnected && bend(target, target.dataset.lens)));
+function bendBar() {
+  if (!bends) return;
+  document.querySelectorAll('.bar .glass:not([data-lens])').forEach(glass => {
+    glass.dataset.lens = `lens-${glass.classList[0]}`;
     resized.observe(glass);
   });
 }
+bendBar();
 
-// ---- Screenshots: arrows, and a large view ----
+// ---- Round glass buttons ----
 const svg = path => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const shapes = { back: 'M15 4.5 7.5 12l7.5 7.5', next: 'M9 4.5l7.5 7.5L9 19.5', close: 'M6 6l12 12M18 6 6 18' };
 function roundButton(shape, label, action) {
@@ -186,82 +118,428 @@ function roundButton(shape, label, action) {
   return button;
 }
 
-const gallery = document.querySelector('.gallery');
-if (gallery) {
-  const visible = () => [...gallery.querySelectorAll('.shots')].find(row => row.offsetParent);
-  const arrows = document.createElement('div');
-  arrows.className = 'arrows';
-  const move = way => visible().scrollBy({ left: way * visible().clientWidth * .7, behavior: calm.matches ? 'auto' : 'smooth' });
-  const left = roundButton('back', 'Previous screenshots', () => move(-1));
-  const right = roundButton('next', 'More screenshots', () => move(1));
-  arrows.append(left, right);
-  gallery.append(arrows);
-  const update = () => {
-    const row = visible();
-    left.disabled = row.scrollLeft < 8;
-    right.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
-  };
-  gallery.querySelectorAll('.shots').forEach(row => row.addEventListener('scroll', update, { passive: true }));
-  gallery.addEventListener('change', event => { if (event.target.name !== 'device') return;
-    const row = visible();
-    row.classList.add('slides');
-    row.addEventListener('animationend', event => { if (event.target === row) row.classList.remove('slides'); });
-    update();
-  });
-  addEventListener('resize', update);
-  update();
-  // Pointing at a device already fetches its pictures, so they're there after the click.
-  gallery.addEventListener('pointerover', event => {
-    const device = event.target.closest('label')?.querySelector('input').value;
-    gallery.querySelectorAll(`.shots[data-device="${device}"] img`).forEach(image => { image.loading = 'eager'; });
-  });
+// ---- What each page needs. It runs again for every page you go to ----
+let leave = new AbortController();
+function setUp(page) {
+  leave = new AbortController();
+  const { signal } = leave;
 
-  const viewer = document.createElement('dialog');
-  viewer.className = 'viewer';
-  viewer.setAttribute('aria-label', 'Screenshot');
-  const picture = document.createElement('img');
-  const tools = document.createElement('div');
-  tools.className = 'tools';
-  let links = [], at = 0;
-  const show = index => {
-    at = (index + links.length) % links.length;
-    picture.src = links[at].href;
-    picture.alt = links[at].querySelector('img').alt;
-  };
-  const thumbnail = () => links[at].querySelector('img');
-  const zoom = change => {
-    // The picture keeps its name on both sides of the change, so it grows out of its place and back.
-    const opening = !viewer.open;
-    (opening ? thumbnail() : picture).style.viewTransitionName = 'shot';
-    const transition = animate(() => {
-      change();
-      (opening ? thumbnail() : picture).style.viewTransitionName = '';
-      (opening ? picture : thumbnail()).style.viewTransitionName = 'shot';
+  // The large title shrinks into the bar.
+  const title = page.querySelector('h1');
+  if (title) {
+    const seen = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('scrolled', !entry.isIntersecting && entry.boundingClientRect.top < 100);
+    }, { rootMargin: '-40px 0px 0px' });
+    seen.observe(title);
+    signal.addEventListener('abort', () => seen.disconnect());
+  }
+
+  // The panel: phones that turn to the pointer, and bubbles where you tap.
+  page.querySelectorAll('.panel').forEach(panel => {
+    const phones = panel.querySelector('.phones');
+    if (phones && matchMedia('(hover: hover)').matches && !calm.matches) {
+      panel.addEventListener('pointermove', event => {
+        const box = panel.getBoundingClientRect();
+        phones.classList.add('turning');
+        phones.style.setProperty('--turn-y', `${(((event.clientX - box.left) / box.width - .5) * 12).toFixed(1)}deg`);
+        phones.style.setProperty('--turn-x', `${((.5 - (event.clientY - box.top) / box.height) * 8).toFixed(1)}deg`);
+      }, { passive: true });
+      panel.addEventListener('pointerleave', () => phones.classList.remove('turning'));
+    }
+    if (panel.matches('a') || !panel.querySelector('.bubbles')) return;
+    panel.addEventListener('click', event => {
+      if (calm.matches) return;
+      const box = panel.getBoundingClientRect();
+      for (let i = 0; i < 6; i++) {
+        const bubble = document.createElement('span'), size = 7 + Math.random() * 15, side = (Math.random() - .5) * 70;
+        bubble.className = 'bubble';
+        bubble.setAttribute('aria-hidden', 'true');
+        bubble.style.setProperty('--wide', `${size}px`);
+        bubble.style.left = `${event.clientX - box.left - size / 2}px`;
+        bubble.style.top = `${event.clientY - box.top - size / 2}px`;
+        panel.append(bubble);
+        bubble.animate([
+          { transform: 'scale(.3)', opacity: 0 },
+          { transform: `translate(${side * .7}px, ${-20 - Math.random() * 30}px)`, opacity: 1, offset: .3 },
+          { transform: `translate(${side}px, ${-110 - Math.random() * 90}px)`, opacity: 0 }
+        ], { duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.2, .7, .4, 1)' }).finished.finally(() => bubble.remove());
+      }
     });
-    const clean = () => { picture.style.viewTransitionName = thumbnail().style.viewTransitionName = ''; };
-    transition ? transition.finished.finally(clean) : clean();
-  };
-  const close = () => zoom(() => viewer.close());
-  tools.append(
-    roundButton('back', 'Previous', () => show(at - 1)),
-    roundButton('close', 'Close', close),
-    roundButton('next', 'Next', () => show(at + 1)));
-  viewer.append(picture, tools);
-  document.body.append(viewer);
-
-  gallery.addEventListener('click', event => {
-    const link = event.target.closest('.shots a');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    links = [...link.closest('.shots').querySelectorAll('a')];
-    show(links.indexOf(link));
-    picture.decode().catch(() => {}).then(() => zoom(() => viewer.showModal()));
   });
-  viewer.addEventListener('cancel', event => { event.preventDefault(); close(); });
-  viewer.addEventListener('click', event => { if (event.target === viewer) close(); });
-  viewer.addEventListener('close', () => thumbnail().closest('a').focus());
-  viewer.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') show(at - 1);
-    if (event.key === 'ArrowRight') show(at + 1);
+
+  // Water that can't be seen stands still.
+  const water = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => target.classList.toggle('away', !isIntersecting)));
+  page.querySelectorAll('.panel').forEach(panel => water.observe(panel));
+  signal.addEventListener('abort', () => water.disconnect());
+
+  // Cards spring up as you reach them, once.
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const arrivals = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      arrivals.unobserve(target);
+      target.classList.add('arrives');
+      target.classList.remove('waits');
+      target.addEventListener('transitionend', () => target.classList.remove('arrives'), { once: true });
+    }), { rootMargin: '0px 0px -6% 0px' });
+    page.querySelectorAll('.spotlight, .card, .text .list, .help .list').forEach(card => {
+      // What's on screen already stays as it is, so nothing flickers when the page opens.
+      if (card.getBoundingClientRect().top < innerHeight) return;
+      card.classList.add('waits');
+      arrivals.observe(card);
+    });
+    // Printing and "find in page" need everything.
+    addEventListener('beforeprint', () => page.querySelectorAll('.waits').forEach(card => card.classList.remove('waits')), { signal });
+  }
+
+  // Support: copy the address, for anyone without a mail app.
+  const mail = page.querySelector('.text.support a[href^="mailto:"]');
+  if (mail && navigator.clipboard) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.textContent = 'Copy email address';
+    mail.closest('p').after(button);
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(mail.textContent.trim()); } catch { return void getSelection().selectAllChildren(mail); }
+      showBanner('Copied');
+    });
+  }
+
+  // Screenshots: arrows, and a large view.
+  const gallery = page.querySelector('.gallery');
+  if (gallery) {
+    const visible = () => [...gallery.querySelectorAll('.shots')].find(row => row.offsetParent);
+    const arrows = document.createElement('div');
+    arrows.className = 'arrows';
+    const move = way => visible().scrollBy({ left: way * visible().clientWidth * .7, behavior: calm.matches ? 'auto' : 'smooth' });
+    const left = roundButton('back', 'Previous screenshots', () => move(-1));
+    const right = roundButton('next', 'More screenshots', () => move(1));
+    arrows.append(left, right);
+    gallery.append(arrows);
+    const update = () => {
+      const row = visible();
+      left.disabled = row.scrollLeft < 8;
+      right.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
+    };
+    gallery.querySelectorAll('.shots').forEach(row => row.addEventListener('scroll', update, { passive: true }));
+    gallery.addEventListener('change', event => { if (event.target.name !== 'device') return;
+      const row = visible();
+      row.classList.add('slides');
+      row.addEventListener('animationend', event => { if (event.target === row) row.classList.remove('slides'); });
+      update();
+    });
+    addEventListener('resize', update, { signal });
+    update();
+    // Pointing at a device already fetches its pictures, so they're there after the click.
+    gallery.addEventListener('pointerover', event => {
+      const device = event.target.closest('label')?.querySelector('input').value;
+      gallery.querySelectorAll(`.shots[data-device="${device}"] img`).forEach(image => { image.loading = 'eager'; });
+    });
+
+    const viewer = document.createElement('dialog');
+    viewer.className = 'viewer';
+    viewer.setAttribute('aria-label', 'Screenshot');
+    const picture = document.createElement('img');
+    const tools = document.createElement('div');
+    tools.className = 'tools';
+    let links = [], at = 0;
+    const show = index => {
+      at = (index + links.length) % links.length;
+      picture.src = links[at].href;
+      picture.alt = links[at].querySelector('img').alt;
+    };
+    const thumbnail = () => links[at].querySelector('img');
+    const zoom = change => {
+      // The picture keeps its name on both sides of the change, so it grows out of its place and back.
+      const opening = !viewer.open;
+      (opening ? thumbnail() : picture).style.viewTransitionName = 'shot';
+      const transition = animate(() => {
+        change();
+        (opening ? thumbnail() : picture).style.viewTransitionName = '';
+        (opening ? picture : thumbnail()).style.viewTransitionName = 'shot';
+      });
+      const clean = () => { picture.style.viewTransitionName = thumbnail().style.viewTransitionName = ''; };
+      transition ? transition.finished.finally(clean) : clean();
+    };
+    const close = () => zoom(() => viewer.close());
+    tools.append(
+      roundButton('back', 'Previous', () => show(at - 1)),
+      roundButton('close', 'Close', close),
+      roundButton('next', 'Next', () => show(at + 1)));
+    viewer.append(picture, tools);
+    page.append(viewer);
+
+    gallery.addEventListener('click', event => {
+      const link = event.target.closest('.shots a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      links = [...link.closest('.shots').querySelectorAll('a')];
+      show(links.indexOf(link));
+      picture.decode().catch(() => {}).then(() => zoom(() => viewer.showModal()));
+    });
+    viewer.addEventListener('cancel', event => { event.preventDefault(); close(); });
+    viewer.addEventListener('click', event => { if (event.target === viewer) close(); });
+    viewer.addEventListener('close', () => thumbnail().closest('a').focus());
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') show(at - 1);
+      if (event.key === 'ArrowRight') show(at + 1);
+    });
+  }
+}
+
+let banner, hideBanner;
+function showBanner(text) {
+  if (!banner) {
+    banner = document.createElement('p');
+    banner.className = 'banner glass';
+    banner.setAttribute('role', 'status');
+    document.body.append(banner);
+    banner.getBoundingClientRect();
+  }
+  banner.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>';
+  banner.append(text);
+  banner.classList.add('shown');
+  clearTimeout(hideBanner);
+  hideBanner = setTimeout(() => banner.classList.remove('shown'), 2400);
+}
+
+// ---- Going to another page ----
+// Only what's under the bar changes, like in an app: the bar stays, its mark slides, and the page moves beneath it.
+// The other pages are fetched ahead, so nothing waits for the network. If anything fails, the link opens as usual.
+const wide = matchMedia('(min-width: 760px)');
+const spring = getComputedStyle(root).getPropertyValue('--smooth').trim();
+const easing = CSS.supports('transition-timing-function', spring) ? spring : 'cubic-bezier(.2, .8, .2, 1)';
+const version = document.querySelector('link[rel=stylesheet]').href;
+const ready = new Map(), loading = new Map();
+let shown = location.pathname, turn = 0, places = {};
+try { places = JSON.parse(sessionStorage.getItem('places')) ?? {}; } catch { /* storage is off */ }
+
+const isPage = url => url.origin === location.origin && url.pathname.endsWith('/');
+function load(path) {
+  if (!loading.has(path)) {
+    loading.set(path, fetch(path).then(async answer => {
+      if (!answer.ok || answer.redirected) throw new Error(path);
+      ready.set(path, await answer.text());
+    }).catch(error => { loading.delete(path); throw error; }));
+  }
+  return loading.get(path);
+}
+function loadAhead() {
+  for (const link of document.querySelectorAll('a[href]')) {
+    const url = new URL(link.href);
+    if (isPage(url) && url.pathname !== shown) load(url.pathname).catch(() => {});
+  }
+}
+
+const where = path => {
+  const [app, tab = ''] = path.split('/').filter(Boolean);
+  return { app, at: ['', 'support', 'privacy'].indexOf(tab) };
+};
+
+// The title, address and icon that the browser shows, with addresses that don't depend on where we are.
+function updateHead(next, url) {
+  const parts = 'title, meta[name=description], meta[property^="og:"], link[rel=canonical], link[rel=icon], link[rel=apple-touch-icon]';
+  document.head.querySelectorAll(parts).forEach(part => part.remove());
+  next.head.querySelectorAll(parts).forEach(part => {
+    if (part.hasAttribute('href')) part.setAttribute('href', new URL(part.getAttribute('href'), url));
+    document.head.append(document.adoptNode(part));
   });
 }
+
+// What's in the bar on both pages stays. The rest fades in or out.
+function updateBar(next) {
+  const bar = document.querySelector('.bar'), calmly = { duration: calm.matches ? 0 : 220, easing: 'ease-out' };
+  for (const name of ['.back', '.bar-title', '.tabs']) {
+    const old = bar.querySelector(`${name}:not(.gone)`), fresh = next.querySelector(`.bar ${name}`);
+    if (old && fresh && name !== '.bar-title') {
+      const links = [...fresh.querySelectorAll('a')];
+      if (fresh.matches('a')) old.setAttribute('href', fresh.getAttribute('href'));
+      old.querySelectorAll('a').forEach((link, i) => {
+        link.setAttribute('href', links[i].getAttribute('href'));
+        link.toggleAttribute('aria-current', false);
+        if (links[i].hasAttribute('aria-current')) link.setAttribute('aria-current', 'page');
+      });
+      continue;
+    }
+    if (old) {
+      old.classList.add('gone');
+      old.inert = true;
+      old.animate({ opacity: 0 }, { ...calmly, fill: 'forwards' }).finished.finally(() => old.remove());
+    }
+    if (fresh) {
+      const part = document.adoptNode(fresh);
+      name === '.back' ? bar.prepend(part) : bar.querySelector('.theme').before(part);
+      if (name !== '.bar-title') part.animate({ opacity: [0, 1] }, calmly);
+    }
+  }
+  bendBar();
+}
+
+// Waves and bubbles go on from where they were, so you don't see one drawing turn into another.
+const water = page => [...page.querySelectorAll('.panel .wave, .panel .bubbles i')].map(part => part.getAnimations?.() ?? []);
+function carryOn(times, page) {
+  water(page).forEach((parts, i) => parts.forEach((animation, j) => {
+    const time = times[i]?.[j];
+    if (time != null) animation.currentTime = time; else if (animation.animationName === 'water-settles') animation.finish();
+  }));
+}
+
+function replacePage(next, url, y) {
+  const old = document.querySelector('.page:not(.leaving)'), page = document.adoptNode(next.querySelector('.page'));
+  const times = water(old).map(parts => parts.map(animation => animation.currentTime));
+  leave.abort();
+  shown = url.pathname;
+  updateHead(next, url);
+  updateBar(next);
+  document.body.className = next.body.className;
+  return { old, page, show() {
+    const go = () => scrollTo({ top: y, behavior: 'instant' });
+    go();
+    carryOn(times, page);
+    setUp(page);
+    // Setting up adds a few buttons, which makes the page a little longer.
+    go();
+  } };
+}
+
+// The new page takes its place, and the old one stays behind it, where it was, until the moves are done.
+function changePlaces(next, url, y) {
+  const last = document.querySelector('.page:not(.leaving)'), from = getComputedStyle(last), top = last.getBoundingClientRect().top;
+  const start = { transform: from.transform, opacity: from.opacity };
+  // Parts that follow the scroll position keep the place they had.
+  last.getAnimations({ subtree: true }).forEach(animation => {
+    if (animation.timeline === document.timeline) return;
+    try { animation.commitStyles(); animation.cancel(); animation.effect.target.style.animation = 'none'; } catch { /* not drawn */ }
+  });
+  document.querySelectorAll('.page.leaving').forEach(page => page.remove());
+  const { old, page, show } = replacePage(next, url, y), mine = ++turn;
+  root.classList.remove('growing');
+  root.classList.add('moving');
+  old.classList.add('leaving');
+  old.inert = true;
+  old.querySelector('#main')?.removeAttribute('id');
+  old.style.top = `${top}px`;
+  old.before(page);
+  show();
+  return { old, page, start, until(moves) {
+    Promise.allSettled(moves.map(move => move.finished)).then(() => {
+      old.remove();
+      if (mine === turn) root.classList.remove('moving', 'growing');
+    });
+  } };
+}
+
+// Between an app's tabs. On a phone one page pushes the other aside, like in iOS. On a wide screen that would be a long
+// way to go, so there the page moves only a little and fades.
+function slide(next, url, y, way) {
+  const { old, page, start, until } = changePlaces(next, url, y);
+  const far = wide.matches ? 56 : innerWidth;
+  const moves = wide.matches ? [
+    old.animate([start, { transform: `translateX(${-way * 28}px)`, opacity: 0 }], { duration: 150, easing: 'ease-out', fill: 'forwards' }),
+    page.animate({ transform: [`translateX(${way * far}px)`, 'none'] }, { duration: 520, easing, fill: 'backwards' }),
+    page.animate({ opacity: [0, 1] }, { duration: 240, delay: 50, easing: 'ease-out', fill: 'backwards' })
+  ] : [
+    old.animate([start, { transform: `translateX(${-way * far * .3}px)`, opacity: .6 }], { duration: 520, easing, fill: 'forwards' }),
+    page.animate({ transform: [`translateX(${way * far}px)`, 'none'] }, { duration: 520, easing, fill: 'backwards' })
+  ];
+  until(moves);
+}
+
+// Between the list and an app, the app's card grows into the top of its page. It's the real card that moves, not a
+// picture of it, so nothing has to be drawn twice. The rest fades in around it.
+function grow(next, url, y) {
+  const look = `.panel.app-${where(shown).app ?? where(url.pathname).app}`;
+  const seen = box => box && box.bottom > 0 && box.top < innerHeight;
+  const card = document.querySelector(`.page:not(.leaving) ${look}`), a = card?.getBoundingClientRect();
+  // Under the pointer the phones are lifted and turned.
+  const phones = card?.matches('a:hover') && card.querySelector('.phones'), tilt = phones && phones.style.cssText, turning = phones && phones.classList.contains('turning');
+  const { old, page, start, until } = changePlaces(next, url, y);
+  const panel = page.querySelector(look), b = panel?.getBoundingClientRect();
+  const moves = [old.animate([start, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' })];
+  const arrive = part => moves.push(
+    part.animate({ opacity: [0, 1] }, { duration: 280, delay: 60, easing: 'ease-out', fill: 'backwards' }),
+    part.animate({ transform: ['translateY(22px)', 'none'] }, { duration: 520, easing, fill: 'backwards' }));
+  root.classList.add('growing');
+  if (seen(a) && seen(b)) {
+    const size = a.width / b.width, timing = { duration: 520, easing };
+    card.style.visibility = 'hidden';
+    panel.style.transformOrigin = '0 0';
+    moves.push(panel.animate({ transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${size})`, 'none'] }, timing));
+    if (Math.abs(a.height / size - b.height) > 1) moves.push(panel.animate({ height: [`${a.height / size}px`, `${b.height}px`] }, timing));
+    const others = [...page.querySelectorAll('main > *, .apps > *, footer')].filter(part => !part.contains(panel));
+    others.filter(part => seen(part.getBoundingClientRect())).forEach(arrive);
+    const landing = phones && page.querySelector('div.panel .phones');
+    if (landing) {
+      landing.style.cssText = tilt;
+      landing.classList.add('lifted');
+      landing.classList.toggle('turning', turning);
+      [...landing.children].forEach(phone => { phone.style.transition = 'none'; phone.getBoundingClientRect(); phone.style.transition = ''; });
+      landing.classList.remove('lifted', 'turning');
+    }
+  } else arrive(page);
+  until(moves);
+}
+
+async function open(url, { y = 0, quiet = false, remember }) {
+  const path = url.pathname, mine = open.last = {};
+  const now = where(shown), then = where(path), tabs = now.app && now.app === then.app;
+  // The mark under the tabs answers the tap at once, even when the page still has to come.
+  if (tabs) document.querySelectorAll('.tabs a').forEach((tab, i) => {
+    tab.toggleAttribute('aria-current', false);
+    if (i === then.at) tab.setAttribute('aria-current', 'page');
+  });
+  if (!ready.has(path)) {
+    try { await load(path); } catch { return void location.assign(url); }
+    if (mine !== open.last) return;
+  }
+  const next = new DOMParser().parseFromString(ready.get(path), 'text/html');
+  // A new version of the site is online: start afresh.
+  if (!next.querySelector('.page') || new URL(next.querySelector('link[rel=stylesheet]').getAttribute('href'), url).href !== version) return void location.assign(url);
+  remember?.();
+  if (quiet || calm.matches) {
+    const { old, page, show } = replacePage(next, url, y);
+    old.replaceWith(page);
+    show();
+  } else if (tabs) slide(next, url, y, Math.sign(then.at - now.at) || 1);
+  else grow(next, url, y);
+  document.getElementById('main').focus({ preventScroll: true });
+  loadAhead();
+}
+
+// Each place in the history has a key, and the key remembers how far that page was scrolled.
+const newKey = () => Math.random().toString(36).slice(2);
+let key = history.state?.key ?? newKey();
+history.replaceState({ key }, '');
+addEventListener('click', event => {
+  const link = event.target.closest?.('a[href]');
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+  const url = new URL(link.href);
+  if (!isPage(url) || url.hash) return;
+  event.preventDefault();
+  // The tab you're on takes you to the top, as in iOS.
+  if (url.pathname === shown) return void scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' });
+  open(url, { remember() {
+    history.scrollRestoration = 'manual';
+    places[key] = scrollY;
+    key = newKey();
+    history.pushState({ key }, '', url);
+  } });
+});
+addEventListener('popstate', event => {
+  if (!event.state?.key) { key = newKey(); history.replaceState({ key }, ''); return; }
+  if (event.state.key === key) return;
+  places[key] = scrollY;
+  key = event.state.key;
+  if (location.pathname === shown) return;
+  // After a swipe the browser has already shown the way back, so moving again would show it twice.
+  open(new URL(location.href), { y: places[key] ?? 0, quiet: event.hasUAVisualTransition });
+});
+addEventListener('pagehide', () => {
+  history.scrollRestoration = 'auto';
+  places[key] = scrollY;
+  try { sessionStorage.setItem('places', JSON.stringify(places)); } catch { /* storage is off */ }
+});
+addEventListener('pageshow', event => { if (event.persisted) history.scrollRestoration = 'manual'; });
+
+setUp(document.querySelector('.page'));
+('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadAhead);

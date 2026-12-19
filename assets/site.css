@@ -27,7 +27,9 @@
 
 *, ::before, ::after { box-sizing: border-box; }
 * { margin: 0; }
-body { background: var(--page); color: var(--text); min-height: 100svh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+body { background: var(--page); color: var(--text); -webkit-font-smoothing: antialiased; }
+/* Everything under the bar. When you go to another page, site.js moves this and leaves the bar alone. */
+.page { background: var(--page); min-height: 100svh; display: flex; flex-direction: column; }
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; padding: 0; }
 h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
@@ -73,10 +75,12 @@ footer { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto;
 .theme { display: none; margin-left: auto; }
 .js .theme { display: block; }
 
-.tabs { position: fixed; z-index: 11; left: 50%; translate: -50% 0; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; padding: 4px; width: min(calc(100% - 2 * var(--side)), 380px); }
-.tabs a { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 10px 6px; border-radius: 99px; color: var(--text); text-decoration: none; font-size: .68rem; font-weight: 500; line-height: 1.3; }
+.tabs { position: fixed; z-index: 11; left: 50%; translate: -50% 0; bottom: max(18px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; width: min(calc(100% - 2 * var(--side)), 380px); }
+.tabs a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 10px 6px; border-radius: 99px; color: var(--text); text-decoration: none; font-size: .68rem; font-weight: 500; line-height: 1.3; }
 .tabs a[aria-current] { font-weight: 650; }
-.tabs a[aria-current]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: light-dark(rgb(20 23 26 / .1), rgb(255 255 255 / .16)); view-transition-name: tab-pill; }
+.tabs::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: light-dark(rgb(20 23 26 / .1), rgb(255 255 255 / .16)); transform: translateX(calc(100% * var(--at, 0))); transition: transform .52s var(--snappy); }
+.tabs:has(a:nth-child(2)[aria-current]) { --at: 1; }
+.tabs:has(a:nth-child(3)[aria-current]) { --at: 2; }
 .back:focus-visible, .tabs a:focus-visible { outline-offset: 1px; }
 
 /* A segmented control made of radio buttons: arrow keys work, and it needs no JavaScript. */
@@ -219,7 +223,7 @@ a.panel:active { scale: .98; }
 
 @media (min-width: 760px) {
   .tabs { top: calc(env(safe-area-inset-top) + 20px); bottom: auto; width: auto; }
-  .tabs a { flex-direction: row; gap: 7px; padding: 0 18px; height: 42px; font-size: .95rem; }
+  .tabs a { flex-direction: row; justify-content: center; gap: 7px; padding: 0 18px; height: 42px; font-size: .95rem; }
   .tabs .i { width: 19px; height: 19px; }
   .bar-title { display: none; }
   .spotlight { grid-template-columns: 1fr 1fr; min-height: 560px; }
@@ -235,6 +239,10 @@ a.panel:active { scale: .98; }
   body:not(.home) .back span { display: none; }
   body:not(.home) .back { width: 46px; padding: 0; justify-content: center; }
   .back .i { translate: -1px; }
+  /* Next to the back button, as in iOS: in the middle there's no room beside the theme buttons. */
+  .bar-title { left: calc(var(--side) + 60px); translate: 0 8px; max-width: calc(100% - 2 * var(--side) - 212px); }
+  .home .bar-title { left: calc(var(--side) + 4px); }
+  .js .scrolled .bar-title { translate: 0; }
   .section-head .segmented { width: 100%; }
 }
 
@@ -262,6 +270,7 @@ a.panel:active { scale: .98; }
   .phones .phone { transform: translateY(var(--lift, 0)); transition: transform .8s var(--smooth); }
   .phones.turning .phone { transform: perspective(1100px) translateY(var(--lift, 0)) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)); }
   @media (hover: hover) { a.panel:hover .phone { --lift: -8px; } }
+  .phones.lifted .phone { --lift: -8px; }
   .phones .phone:nth-child(2) { transition-delay: .04s; }
   /* A phone slides into place as you scroll to it. Text never moves. */
   @supports (animation-timeline: view()) {
@@ -273,13 +282,12 @@ a.panel:active { scale: .98; }
   html { scroll-behavior: smooth; }
   /* While one page turns into another, the water holds still: redrawing it in every frame made the change stutter. */
   html:active-view-transition :is(.wave, .bubbles i) { animation-play-state: paused; }
-  /* Between an app's tabs the page slides sideways, under the glass. The panel and icon go along with it. */
-  html:active-view-transition-type(push, pop) :is(.panel, .app-icon) { view-transition-name: none !important; }
-  html:active-view-transition-type(push, pop)::view-transition-old(root), html:active-view-transition-type(push, pop)::view-transition-new(root) { animation-duration: .5s; animation-timing-function: var(--smooth); mix-blend-mode: normal; }
-  html:active-view-transition-type(push)::view-transition-old(root) { animation-name: to-left; }
-  html:active-view-transition-type(push)::view-transition-new(root) { animation-name: from-right; }
-  html:active-view-transition-type(pop)::view-transition-old(root) { animation-name: to-right; }
-  html:active-view-transition-type(pop)::view-transition-new(root) { animation-name: from-left; }
+  /* Moved by site.js. While that happens the old page stays behind, where it was scrolled to. */
+  .page.leaving { position: fixed; left: 0; right: 0; pointer-events: none; }
+  .moving { overflow-x: clip; }
+  .moving .page { will-change: transform, opacity; }
+  .moving .page:not(.leaving) { position: relative; z-index: 1; }
+  .growing .page { background: none; will-change: auto; }
   /* Cards spring up the first time they come into view. site.js marks only those further down the page. */
   .waits { opacity: 0; transform: translateY(44px) scale(.965); }
   .arrives { transition: transform .85s var(--bouncy), opacity .3s; }
@@ -295,13 +303,9 @@ a.panel:active { scale: .98; }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { transform: translateY(110px) scale(.93); } }
 @keyframes drift { to { translate: 0 var(--far, -26px); } }
-@keyframes to-left { to { transform: translateX(-30%); opacity: 0; } }
-@keyframes from-right { from { transform: translateX(100%); } }
-@keyframes to-right { to { transform: translateX(30%); opacity: 0; } }
-@keyframes from-left { from { transform: translateX(-100%); } }
 @keyframes from-near { from { transform: translateX(90px); opacity: 0; } }
 @keyframes draws { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
 @keyframes settle { from { transform: scale(.94); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 
-@media print { .bar, .tabs, .skip { display: none; } main { padding-top: 0; } }
+@media print { .page { display: block; } .bar, .tabs, .skip { display: none; } main { padding-top: 0; } }

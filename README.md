@@ -21,6 +21,10 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 
 `[YOUR NAME]` and `[SUPPORT EMAIL]` in the texts are filled in from `site.json`. While one is missing, the pages show it in yellow and `python3 build.py --release` fails.
 
+## How pages change
+
+`assets/site.js` fetches the other pages ahead and swaps only `.page`, so the bar stays where it is and nothing waits for the network. Addresses, the back button and plain links work as usual. What a page needs from JavaScript goes in `setUp(page)`, which runs again for every page. A new build is noticed by the `?v=` of the stylesheet, and then the page loads normally.
+
 ## Add an app
 
 1. Copy the entry in `apps.json` and change it. `slug` becomes the address: `/<slug>/`, `/<slug>/privacy/` and `/<slug>/support/`.

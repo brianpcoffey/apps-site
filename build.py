@@ -133,7 +133,8 @@ def sections(path):
 
 def segmented(name, label, options, checked, icons=False):
     items = "".join(
-        f'<label><input type="radio" name="{name}" value="{value}" autocomplete="off"{" checked" if value == checked else ""}>'
+        f'<label{f" title={chr(34)}{text}{chr(34)}" if icons else ""}>'
+        f'<input type="radio" name="{name}" value="{value}" autocomplete="off"{" checked" if value == checked else ""}>'
         + (f'{icon(value)}<span class="hidden">{text}</span>' if icons else f"<span>{text}</span>") + "</label>"
         for value, text in options)
     return f'<fieldset class="segmented n{len(options)}"><legend class="hidden">{label}</legend>{items}</fieldset>'
@@ -229,12 +230,12 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
     else:
         left, tab_bar, image = "", "", ""
         icon_links = f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">'
-    theme = segmented("theme", "Appearance", [("auto", "Automatic"), ("light", "Light"), ("dark", "Dark")], "auto", icons=True)
+    theme = segmented("theme", "Appearance", [("auto", "Same as your device"), ("light", "Light"), ("dark", "Dark")], "auto", icons=True)
     text = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="same-origin">
 <title>{esc(title)}</title>
@@ -253,10 +254,12 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
 <body class="{look}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">{left}<span class="bar-title" aria-hidden="true">{esc(bar_title or title)}</span>{tab_bar}<div class="theme glass">{theme}</div></header>
+<div class="page">
 <main id="main" tabindex="-1">
 {body}
 </main>
 <footer><p>© {personal("[YOUR NAME]")}</p><p>{personal("[SUPPORT EMAIL]")}</p></footer>
+</div>
 </body>
 </html>
 """

@@ -4,32 +4,47 @@
 .app-waterline .far { height: 100%; opacity: .3; }
 .app-waterline .near { height: 86%; }
 .app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
-.app-waterline .bubbles { position: absolute; inset: 0; --climb: 225px; }
-.app-waterline .bubbles i, .bubble { position: absolute; width: var(--size); height: var(--size); border-radius: 50%; background: rgb(255 255 255 / .42); }
-.app-waterline .bubbles i { bottom: var(--rest); }
-.app-waterline .bubbles i:nth-child(1) { left: 5%; --size: 20px; --rest: 30%; --time: 7.5s; --start: -1.2s; --sway: 7px; }
-.app-waterline .bubbles i:nth-child(2) { left: 9%; --size: 13px; --rest: 12%; --time: 6.2s; --start: -4.1s; --sway: -6px; }
-.app-waterline .bubbles i:nth-child(3) { left: 6.5%; --size: 9px; --rest: 50%; --time: 5.4s; --start: -2.6s; --sway: 5px; }
-.app-waterline .bubbles i:nth-child(4) { left: 17%; --size: 11px; --rest: 22%; --time: 6.8s; --start: -0.4s; --sway: -7px; }
-.app-waterline .bubbles i:nth-child(5) { left: 24%; --size: 17px; --rest: 40%; --time: 8.2s; --start: -5.7s; --sway: 8px; }
-.app-waterline .bubbles i:nth-child(6) { left: 31%; --size: 8px; --rest: 16%; --time: 5.8s; --start: -3.3s; --sway: -5px; }
-.app-waterline .bubbles i:nth-child(7) { left: 38%; --size: 14px; --rest: 34%; --time: 7.1s; --start: -6.2s; --sway: 6px; }
-.app-waterline .bubbles i:nth-child(8) { left: 47%; --size: 10px; --rest: 20%; --time: 6.4s; --start: -1.9s; --sway: -6px; }
-.app-waterline .bubbles i:nth-child(9) { left: 58%; --size: 18px; --rest: 44%; --time: 8.6s; --start: -3.8s; --sway: 8px; }
-.app-waterline .bubbles i:nth-child(10) { left: 69%; --size: 9px; --rest: 14%; --time: 5.6s; --start: -0.9s; --sway: 5px; }
-.app-waterline .bubbles i:nth-child(11) { left: 81%; --size: 15px; --rest: 36%; --time: 7.7s; --start: -4.9s; --sway: -7px; }
-.app-waterline .bubbles i:nth-child(12) { left: 93%; --size: 11px; --rest: 24%; --time: 6.6s; --start: -2.2s; --sway: 6px; }
-@container (min-width: 760px) { .app-waterline .bubbles { --climb: 172px; } }
+/* The three bubbles from the icon, over and over: the largest first, the smallest last. Each stream of three has a place
+   of its own in open water, so a bubble never passes behind a phone and is never cut off. */
+.app-waterline .bubbles { position: absolute; inset: 0; --top: 148px; --size: 10px; --sway: 2px; }
+.app-waterline .bubbles i, .bubble {
+  position: absolute; width: var(--wide); height: var(--wide); border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .95), transparent 24%), radial-gradient(closest-side, rgb(255 255 255 / .14) 50%, rgb(255 255 255 / .6));
+}
+.app-waterline .bubbles i { left: calc(var(--x) - var(--wide) / 2); bottom: calc(var(--top) * var(--rest)); --time: 7s; --start: 0s; }
+.app-waterline .bubbles i:nth-child(3n+1) { --wide: var(--size); --rest: .62; --after: 0s; --climb: 1; }
+.app-waterline .bubbles i:nth-child(3n+2) { --wide: calc(var(--size) * .7); --rest: .42; --after: .55s; --climb: .9; }
+.app-waterline .bubbles i:nth-child(3n) { --wide: calc(var(--size) * .5); --rest: .27; --after: 1s; --climb: .8; }
+/* On a phone: left of the phones, between them, and right of them. */
+.app-waterline .bubbles i:nth-child(-n+3) { --x: 14px; }
+.app-waterline .bubbles i:nth-child(n+4) { --x: 50%; --time: 8.6s; --start: -3.4s; }
+.app-waterline .bubbles i:nth-child(n+7) { --x: calc(100% - 14px); --time: 7.8s; --start: -5.6s; }
+.app-waterline .bubbles i:nth-child(n+10) { display: none; }
+@container (min-width: 760px) {
+  .app-waterline .bubbles { --top: 112px; --size: 18px; --sway: 4px; }
+  .app-waterline .bubbles i:nth-child(-n+3) { --x: 7%; }
+  .app-waterline .bubbles i:nth-child(n+4) { --x: 21%; }
+  .app-waterline .bubbles i:nth-child(n+7) { --x: 35%; }
+  .app-waterline .bubbles i:nth-child(n+10) { display: block; --x: calc(100% - 20px); --size: 14px; --time: 9.2s; --start: -1.8s; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both, water-rolls 24s linear infinite; }
   .app-waterline .far { animation-duration: 2.8s, 37s; animation-direction: normal, reverse; }
-  .app-waterline .bubbles i { bottom: -24px; animation: bubble-rises var(--time) linear var(--start) infinite, bubble-sways 1.7s ease-in-out infinite alternate; }
+  /* Only movement and fading, which the graphics chip does alone. */
+  .app-waterline .bubbles i { bottom: 0; will-change: transform, translate, opacity; animation: bubble-rises var(--time) linear calc(var(--start) + var(--after)) infinite backwards, bubble-sways 1.9s ease-in-out calc(var(--after) * -1) infinite alternate; }
+  /* Out of sight, out of work. */
+  .panel.away :is(.wave, .bubbles i) { animation-play-state: paused; }
 }
 @keyframes water-settles { from { scale: 1 .8; } }
 @keyframes water-rolls { to { transform: translateX(50%); } }
-/* Gone before it reaches the top of the drawing, so no bubble is ever cut off. */
-@keyframes bubble-rises { from { transform: scale(.6); opacity: 0; } 14% { opacity: 1; } 68% { opacity: 1; } to { transform: translateY(calc(-1 * var(--climb))); opacity: 0; } }
+/* It lets go slowly, rises evenly, and swells a little as it fades just below the surface. Then a pause before the next three. */
+@keyframes bubble-rises {
+  0% { transform: translateY(0) scale(.4); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .75, .6); }
+  14% { transform: translateY(calc(var(--top) * var(--climb) * -.14)) scale(.85); opacity: 1; }
+  62% { transform: translateY(calc(var(--top) * var(--climb) * -.88)) scale(1); opacity: 1; animation-timing-function: ease-out; }
+  74%, 100% { transform: translateY(calc(var(--top) * var(--climb) * -1)) scale(1.18); opacity: 0; }
+}
 @keyframes bubble-sways { from { translate: calc(-1 * var(--sway)); } to { translate: var(--sway); } }
 
 /* A bubble from a tap stays behind the text and never takes the next tap. On the pale panel it needs the app's color to show. */
-.panel > .bubble { z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--fill) 34%, rgb(255 255 255 / .6)); }
+.panel > .bubble { z-index: -1; pointer-events: none; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .95), transparent 26%), radial-gradient(closest-side, color-mix(in srgb, var(--fill) 10%, transparent) 50%, color-mix(in srgb, var(--fill) 45%, rgb(255 255 255 / .6))); }
