@@ -51,8 +51,12 @@ That builds into `preview/`, which git ignores. `docs/` stays as it is.
 
 Never change the `slug` of a released app: the app and App Store Connect link to it.
 
+## Halfmoon and Sandstep
+
+Their privacy, support and terms texts come from `website/` in their own repositories: copy them after a change there. `details.md` and the entries in `apps.json` are kept here. Neither has pictures yet.
+
 ## Waterline
 
 Its texts and pictures come from the Waterline repository. After a change there, run `tools/import-waterline.sh`, then `python3 build.py`. `details.md` is written here, from the App Store description.
 
-When it's in the App Store, put the address in `appStore` in `apps.json`. Until then the page shows no button.
+When it's in the App Store, put the address in `appStore` in `apps.json`. Until then the page says "Coming soon to the App Store".

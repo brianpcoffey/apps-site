@@ -115,6 +115,8 @@ footer .mail { margin-left: auto; }
 .large-title p { color: var(--text-2); font-size: 1.12rem; margin-top: 8px; }
 .apps { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 .holder { container-type: inline-size; }
+/* An app with pictures takes the whole row. The ones without share the next. */
+.apps .holder:has(.phones) { grid-column: 1 / -1; }
 
 .panel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: 100%; border-radius: 36px; background: var(--panel); color: var(--ink); text-decoration: none; transition: scale .5s var(--bouncy); }
 a.panel:active { scale: .98; }
@@ -125,6 +127,7 @@ a.panel:active { scale: .98; }
 .panel:not(:has(.phones)) .words { padding-bottom: 30px; }
 .tagline { font-size: 1.25rem; font-weight: 600; margin-top: 6px; }
 .summary { margin-top: 14px; max-width: 46ch; }
+.soon { margin-top: 18px; font-weight: 600; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; margin-top: 24px; border-radius: 99px; background: var(--fill); color: #FFFFFF; font-weight: 600; text-decoration: none; transition: scale .5s var(--bouncy), filter .2s; }
 .button:active { scale: .95; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 36px 26px 0; height: 360px; margin-top: auto; }
@@ -137,8 +140,10 @@ a.panel:active { scale: .98; }
 
 @container (min-width: 760px) {
   .panel { flex-direction: row; min-height: 600px; }
+  .panel:not(:has(.phones)) { min-height: 0; }
   .art { height: 190px; }
   .panel .words { flex: 1; padding: 64px 0 210px 60px; }
+  .panel:not(:has(.phones)) .words { padding: 60px; }
   .app-icon { width: 108px; }
   .phones { flex: none; width: 52%; height: 600px; padding: 64px 40px 0 12px; gap: 24px; margin: 0; }
   .phones .phone { width: 48%; max-width: 262px; }
@@ -383,3 +388,17 @@ a.panel:active { scale: .98; }
 
 /* A bubble from a tap stays behind the text and never takes the next tap. On the pale panel it needs the app's color to show. */
 .panel > .bubble { z-index: -1; pointer-events: none; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .95), transparent 26%), radial-gradient(closest-side, color-mix(in srgb, var(--fill) 10%, transparent) 50%, color-mix(in srgb, var(--fill) 45%, rgb(255 255 255 / .6))); }
+
+.app-halfmoon {
+  --accent: light-dark(#7A2E5D, #E58FB8); --fill: #7A2E5D;
+  --panel: light-dark(#F7E1EA, #2B0F21); --ink: light-dark(#2B0F21, #F7E1EA);
+}
+.panel.app-halfmoon { view-transition-name: halfmoon-panel; }
+.app-halfmoon .app-icon { view-transition-name: halfmoon-icon; }
+
+.app-sandstep {
+  --accent: light-dark(#A65711, #E9B66F); --fill: #A65711;
+  --panel: light-dark(#FFF0CF, #2E1A08); --ink: light-dark(#2E1A08, #FFF0CF);
+}
+.panel.app-sandstep { view-transition-name: sandstep-panel; }
+.app-sandstep .app-icon { view-transition-name: sandstep-icon; }

@@ -165,12 +165,13 @@ def panel(app, root, home):
     art = (folder / "art.html").read_text("utf-8") if (folder / "art.html").exists() else ""
     phones = "".join(phone(app, root, screen, "" if home else alt, lazy=False) for screen, alt in app.get("heroScreens", []))
     title = "h2" if home else "h1"
+    soon = "" if app.get("appStore") else '<p class="soon">Coming soon to the App Store</p>'
     if home:
-        action = f'<span class="button">See {esc(app["name"])}</span>'
+        action = f'{soon}<span class="button">See {esc(app["name"])}</span>'
     elif app.get("appStore"):
         action = f'<a class="button" href="{esc(app["appStore"])}">View on the App Store</a>'
     else:
-        action = ""
+        action = soon
     if phones:
         phones = f'<div class="phones">{phones}</div>'
     inner = f"""<div class="art" aria-hidden="true">{art}</div>

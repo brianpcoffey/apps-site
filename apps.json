@@ -56,5 +56,71 @@
         "Logging a water change of 25%"
       ]
     }
+  },
+  {
+    "slug": "halfmoon",
+    "name": "Halfmoon",
+    "tagline": "Paycheck Checker",
+    "summary": "Log your shifts, and Halfmoon works out what your check should be. Then compare it with your pay stub, line by line.",
+    "appStore": "",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Halfmoon Pro",
+        "A subscription, by the month or year"
+      ],
+      [
+        "Works on",
+        "iPhone, iPad, Mac and Apple Watch"
+      ],
+      [
+        "Account",
+        "None needed"
+      ]
+    ],
+    "colors": {
+      "accent": "#7A2E5D",
+      "accentDark": "#E58FB8",
+      "panel": "#F7E1EA",
+      "panelDark": "#2B0F21",
+      "ink": "#2B0F21",
+      "inkDark": "#F7E1EA"
+    }
+  },
+  {
+    "slug": "sandstep",
+    "name": "Sandstep",
+    "tagline": "Residency Day Log",
+    "summary": "Keeps a record of which state you were in on each day of the year, with your proof next to it, and counts the days for you.",
+    "appStore": "",
+    "facts": [
+      [
+        "Price",
+        "Free"
+      ],
+      [
+        "Sandstep Plus",
+        "A subscription, by the month or year"
+      ],
+      [
+        "Works on",
+        "iPhone, iPad, Mac and Apple Watch"
+      ],
+      [
+        "Account",
+        "None needed"
+      ]
+    ],
+    "colors": {
+      "accent": "#A65711",
+      "accentDark": "#E9B66F",
+      "panel": "#FFF0CF",
+      "panelDark": "#2E1A08",
+      "ink": "#2E1A08",
+      "inkDark": "#FFF0CF"
+    }
   }
 ]
