@@ -24,7 +24,7 @@ Apple sells Halfmoon Pro, takes the payment and decides about refunds. Sign in a
 
 ## Your records
 
-Everything you enter is yours. It's on your devices, and in your own iCloud if you use Pro sync, so I can't restore it for you. Make a backup now and then, and keep your pay stubs.
+Everything you enter is yours. It's on your devices, so I can't restore it for you. Make a backup now and then, and keep your pay stubs.
 
 ## Your rights by law
 

@@ -11,7 +11,7 @@ Halfmoon collects no data. I can't see your shifts, your pay or your stubs. Neit
 ## Where your data lives
 
 - **On your device.** Your jobs, rates, shifts and checks are stored on your iPhone, iPad or Mac. Your iPhone and your Apple Watch send each other shifts and a short summary over Apple's connection between the two.
-- **In your iCloud, if you use Pro sync.** With Halfmoon Pro and iCloud sync, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
+- **In your iCloud, if you turn on sync.** This version of Halfmoon doesn't sync yet. Once it does, with Halfmoon Pro, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
 - **In files you make.** Backups, spreadsheets and PDFs go where you save or send them. They aren't encrypted, so anyone who can open your files can read them.
 
 ## Your pay stub
@@ -20,7 +20,7 @@ You can type in a stub or scan it. A scan is read on your device and isn't sent 
 
 ## Deleting your data
 
-Delete a shift, a check or a job in Halfmoon, and it's gone from the app. With Pro sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your data then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
+Delete a shift, a check or a job in Halfmoon, and it's gone from the app. Once there is sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With sync, your data then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
 
 ## What Halfmoon does not do
 

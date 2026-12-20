@@ -13,6 +13,9 @@ So that it notices another state even when it's closed. It works with "While Usi
 **Does it drain my battery?**
 It waits for your iPhone to say that you've moved to another area, and doesn't follow you all the time.
 
+**Is my log on all my devices?**
+Not yet. iPhone, iPad and Mac each keep their own log, and the Watch sends its answers to your iPhone. To move a log, choose Settings › Backup & Restore › Export Backup, and open that file on the other device with Restore from Backup. It replaces what's there.
+
 **Who can see where I was?**
 Only you, and the people you send a report to. Your days are on your devices. App Lock, in Settings, asks for Face ID, Touch ID or your passcode.
 

@@ -10,8 +10,11 @@ Check your shifts and pay rules first. Then ask payroll about that line: the PDF
 **Which overtime rule is mine?**
 It depends on your state and your employer, and sometimes on a union contract. Job setup suggests one and says what to ask. If you're not sure, ask payroll which rule they use.
 
+**Is my log on all my devices?**
+Not yet. iPhone, iPad and Mac each keep their own log, and the Watch sends its shifts to your iPhone. To move a log, choose Settings › Backup › Save a Backup, and open that file on the other device with Restore From a Backup. It replaces what's there.
+
 **Does my employer see any of this?**
-No. Your shifts and pay are only on your devices, and in your own iCloud if you use Pro sync.
+No. Your shifts and pay are only on your devices.
 
 **Does Halfmoon check taxes and deductions?**
 No. It checks your pay before taxes.
