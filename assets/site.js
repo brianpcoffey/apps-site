@@ -245,6 +245,7 @@ function setUp(page) {
       const row = visible();
       left.disabled = row.scrollLeft < 8;
       right.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
+      arrows.classList.toggle('unused', left.disabled && right.disabled);  // Everything fits. The row keeps its height.
     };
     gallery.querySelectorAll('.shots').forEach(row => row.addEventListener('scroll', update, { passive: true }));
     gallery.addEventListener('change', event => { if (event.target.name !== 'device') return;

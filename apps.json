@@ -94,12 +94,22 @@
         "Every shift in one list: six shifts of 12 hours",
         "Know what’s still open: a check with $36.00 to ask about"
       ],
+      "ipad": [
+        "See what’s missing from your check: $36.00 missing, on iPad",
+        "See which line is short: each line of the check, with the Night line marked",
+        "Every shift in one list, on iPad",
+        "Your pay rules: hourly rate, pay period and overtime"
+      ],
       "mac": [
         "See which line is short: a check in a Mac window, line by line",
         "Your check, worked out: the missing amount, and the next check beside it",
         "Every shift in one list, with the sidebar",
         "Your pay rules, with their sources: hourly rate, pay period and overtime",
         "Know what’s still open: amounts received later and still missing"
+      ],
+      "watch": [
+        "A running shift: 3 hours and 12 minutes, with a button to end it",
+        "Start a shift at City Hospital with one tap"
       ]
     }
   },
@@ -138,11 +148,20 @@
         "Plan the rest of the year: what the count will be on December 31",
         "A report for your tax person: the states and details to put in it"
       ],
+      "ipad": [
+        "The days in each state, counted for you, on iPad",
+        "Every day of the year: a calendar with the letters of each day’s state",
+        "Know how many days are left: New York by month",
+        "Plan the rest of the year: planned stays and the count"
+      ],
       "mac": [
         "Where you stand, at a glance: the count in a Mac window",
         "Every day of the year: the calendar with the sidebar",
         "Plan the rest of the year: planned stays and the count on December 31",
         "A report for your tax person: states, places and spreadsheets"
+      ],
+      "watch": [
+        "131 of 183 days in New York, 52 days to spare, and a button to log where you are"
       ]
     }
   }

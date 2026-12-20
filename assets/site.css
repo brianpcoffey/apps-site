@@ -235,6 +235,7 @@ a.panel:active { scale: .98; }
 .gallery:has([value=mac]:checked) .shots:not([data-device=mac]),
 .gallery:has([value=watch]:checked) .shots:not([data-device=watch]) { display: none; }
 .arrows { display: flex; gap: 10px; justify-content: flex-end; }
+.arrows.unused { visibility: hidden; }
 .round { display: grid; place-items: center; width: 46px; height: 46px; border: 0; padding: 0; font: inherit; cursor: pointer; transition: scale .5s var(--bouncy), opacity .2s; }
 .round:active { scale: 1.12; }
 .round:disabled { opacity: .4; cursor: default; }
