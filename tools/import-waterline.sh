@@ -43,7 +43,15 @@ shrink() { # <device> <width>
 shrink iphone 880
 shrink ipad 1120
 shrink mac 1800
-shrink watch 416
+
+# The Apple Watch pictures are drawn again at twice the App Store's size, which is too small for a sharp picture here.
+drawn="$(mktemp -d)"
+"$repo/AppStore/make-watch-pictures.sh" "$drawn" 832
+mkdir -p "$out/screenshots/watch"
+for file in "$drawn"/*.png; do
+    sips -s format jpeg -s formatOptions 82 "$file" --out "$out/screenshots/watch/$(basename "$file" .png).jpg" >/dev/null
+done
+rm -r "$drawn"
 
 # Only the screen inside the drawn iPhone (AppStore/frames.swift: 975 wide, 630 from the top).
 # The website draws its own frame around it.

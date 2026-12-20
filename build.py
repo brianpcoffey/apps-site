@@ -24,7 +24,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 DRAFTS = [Path(folder).expanduser().resolve() for flag, folder in zip(sys.argv, sys.argv[1:]) if flag == "--draft"]
 OUT = ROOT / ("preview" if DRAFTS else "docs")
-DEVICES = {"iphone": ("iPhone", 880, 1912), "ipad": ("iPad", 1120, 1493), "mac": ("Mac", 1800, 1125), "watch": ("Watch", 416, 496)}
+DEVICES = {"iphone": ("iPhone", 880, 1912), "ipad": ("iPad", 1120, 1493), "mac": ("Mac", 1800, 1125), "watch": ("Watch", 832, 992)}
 SCREEN = (972, 2116)
 WINDOW = (1600, 1126)  # of a Mac window without its desktop
 YEAR = 2026  # of the copyright line
@@ -330,8 +330,8 @@ PROMISES = [  # True for every app here. Check them when an app is added or chan
 def home():
     rows = "".join(
         f'<div class="links app-{a["slug"]}"><img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><h3>{esc(a["name"])}</h3>'
-        f'<a href="{a["slug"]}/support/">Support{icon("next")}</a><a href="{a["slug"]}/privacy/">Privacy Policy{icon("next")}</a>'
-        f'<a href="{a["slug"]}/terms/">Terms of Use{icon("next")}</a></div>' for a in apps)
+        f'<a href="{a["slug"]}/support/">Support{icon("next")}</a><a href="{a["slug"]}/privacy/"><span>Privacy<span class="more"> Policy</span></span>{icon("next")}</a>'
+        f'<a href="{a["slug"]}/terms/"><span>Terms<span class="more"> of Use</span></span>{icon("next")}</a></div>' for a in apps)
     promises = "".join(f'<li class="card">{icon(shape)}<h3>{title}</h3><p>{text}</p></li>' for shape, title, text in PROMISES)
     body = f"""<div class="large-title"><h1>{esc(site['title'])}</h1><p>{esc(site['intro'])}</p></div>
 <ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>

@@ -230,13 +230,15 @@ a.panel:active { scale: .98; }
 .gallery { margin-top: 60px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .shots { --edge: max(var(--side), calc((100vw - 1120px) / 2)); display: flex; gap: 16px; margin: 22px calc(50% - 50vw) 0; padding: 6px var(--edge) 22px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--edge); scrollbar-width: none; overscroll-behavior-x: contain; }
+/* Pictures slide in from outside. Without this the page gets wider meanwhile, and a phone zooms out. */
+.page { overflow-x: clip; }
 .shots::-webkit-scrollbar { display: none; }
 .shots li { flex: none; scroll-snap-align: start; }
 .shots a { display: block; border-radius: 26px; transition: scale .5s var(--bouncy); }
 .shots a:active { scale: .97; }
 .shots img { height: min(560px, 74svh); width: auto; max-width: none; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 .5px var(--line); }
 .shots[data-device=mac] img { height: auto; width: min(82vw, 820px); }
-.shots[data-device=watch] img { height: 300px; border-radius: 44px; }
+.shots[data-device=watch] img { height: auto; width: min(82vw, 380px); }
 .gallery:has([value=iphone]:checked) .shots:not([data-device=iphone]),
 .gallery:has([value=ipad]:checked) .shots:not([data-device=ipad]),
 .gallery:has([value=mac]:checked) .shots:not([data-device=mac]),
@@ -314,6 +316,13 @@ a.panel:active { scale: .98; }
   .card { padding: 32px 34px; }
 }
 @media (max-width: 759px) {
+  /* Help, privacy and terms: the name, and three buttons of the same size under it. */
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; padding: 18px 16px; }
+  .links img { grid-row: 1; grid-column: 1; }
+  .links h3 { grid-row: 1; grid-column: 1 / -1; margin: 0 0 0 58px; font-size: 1.1rem; }
+  .links a, .links a + a { justify-content: center; margin: 0; padding: 0 6px; border-radius: 22px; background: color-mix(in srgb, currentColor 9%, transparent); font-size: .95rem; font-weight: 600; transition: scale .5s var(--bouncy); }
+  .links a:active { scale: .95; }
+  .links .i, .links .more { display: none; }
   footer a { min-height: 44px; }  /* Room for a finger. */
   body:not(.home) footer { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
   body:not(.home) .back span { display: none; }

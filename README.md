@@ -31,7 +31,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 ## Add an app
 
 1. Copy the entry in `apps.json` and change it. `slug` becomes the address: `/<slug>/`, `/<slug>/privacy/`, `/<slug>/support/` and `/<slug>/terms/`.
-2. Make `apps/<slug>/` with the files from the table. Pictures are JPEG: iPhone 880 × 1912, iPad 1120 × 1493, Mac 1800 × 1125, Watch 416 × 496. `heroScreens` and `{screen: …}` use pictures of the screen alone, 972 × 2116, in `screens/`. `short` is the line on the home page's card, and `macScreen` the window on the home page's Mac desktop: 1600 × 1126, also in `screens/`. Every app gets a card of the same size, in the order of `apps.json`.
+2. Make `apps/<slug>/` with the files from the table. Pictures are JPEG: iPhone 880 × 1912, iPad 1120 × 1493, Mac 1800 × 1125, Watch 832 × 992 (made by `AppStore/watch-frames.swift` in each app's repository). `heroScreens` and `{screen: …}` use pictures of the screen alone, 972 × 2116, in `screens/`. `short` is the line on the home page's card, and `macScreen` the window on the home page's Mac desktop: 1600 × 1126, also in `screens/`. Every app gets a card of the same size, in the order of `apps.json`.
 3. In `details.md`, `## Title {screen: name}` makes a large section with a picture, `## Title {plan: price}` a price card, and a plain `## Title` a small card. What the app isn't, such as "A logbook, not a vet", is a small card with a sentence instead of a list, next to the features it's about.
 4. `python3 build.py`. It stops when a link leads nowhere, a page loads something from another server, a picture has no alt text, a link or button has no words, or an app's colors are hard to read.
 
