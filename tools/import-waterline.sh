@@ -14,6 +14,7 @@ mkdir -p "$out/screens"
 # The texts, word for word. The Waterline repository stays their original.
 cp "$repo/Waterline build package/website/privacy-policy.md" "$out/privacy.md"
 cp "$repo/Waterline build package/website/support.md" "$out/support.md"
+cp "$repo/Waterline build package/website/terms.md" "$out/terms.md"
 
 # The pictures with their captions, for the gallery. pro-screen-for-review.png is for Apple only.
 shrink() { # <device> <width>

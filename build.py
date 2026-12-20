@@ -4,6 +4,8 @@
     python3 build.py            build
     python3 build.py --serve    build, then show it on http://localhost:8123
     python3 build.py --release  build, and fail while a [PLACEHOLDER] is left
+    python3 build.py --draft ~/Developer/NewApp/website [--serve]
+                                adds apps that aren't released yet, into preview/, which never goes online
 
 It needs nothing but the Python that comes with Xcode. README.md says how to add an app.
 """
@@ -20,13 +22,19 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "docs"
+DRAFTS = [Path(folder).expanduser().resolve() for flag, folder in zip(sys.argv, sys.argv[1:]) if flag == "--draft"]
+OUT = ROOT / ("preview" if DRAFTS else "docs")
 DEVICES = {"iphone": ("iPhone", 880, 1912), "ipad": ("iPad", 1120, 1493), "mac": ("Mac", 1800, 1125), "watch": ("Watch", 416, 496)}
 SCREEN = (972, 2116)
+YEAR = 2026  # of the copyright line
 PLACEHOLDER = re.compile(r"\[[A-Z][A-Z ]+\]")
 
 site = json.loads((ROOT / "site.json").read_text("utf-8"))
 apps = json.loads((ROOT / "apps.json").read_text("utf-8"))
+folders = {app["slug"]: ROOT / "apps" / app["slug"] for app in apps}
+for folder in DRAFTS:  # A draft's folder has everything: app.json (its entry for apps.json), its texts and its icons.
+    apps.append(json.loads((folder / "app.json").read_text("utf-8")))
+    folders[apps[-1]["slug"]] = folder
 esc = html.escape
 
 ICONS = {  # drawn for this site, 24 × 24
@@ -59,7 +67,7 @@ def personal(text):
 
 def inline(text):
     """**bold**, _italic_ and [links](…). Links between the texts point to the pages made from them."""
-    pages = {"privacy-policy.md": "../privacy/", "support.md": "../support/"}
+    pages = {"privacy-policy.md": "../privacy/", "support.md": "../support/", "terms.md": "../terms/", "website.md": "../../website/"}
     text = esc(text, quote=False)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{pages.get(m[2], m[2])}">{m[1]}</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
@@ -140,6 +148,12 @@ def segmented(name, label, options, checked, icons=False):
     return f'<fieldset class="segmented n{len(options)}"><legend class="hidden">{label}</legend>{items}</fieldset>'
 
 
+def describe(app, screen):
+    """What a picture of a screen shows, for people who can't see it: the words of the same picture in the gallery."""
+    device, number = screen.split("-")
+    return dict(app.get("heroScreens", [])).get(screen) or app["screenshots"][device][int(number) - 1]
+
+
 def phone(app, root, screen, alt, lazy=True):
     return (f'<div class="phone"><img src="{root}{app["slug"]}/screens/{screen}.jpg" alt="{esc(alt)}" '
             f'width="{SCREEN[0]}" height="{SCREEN[1]}"{" loading=lazy" if lazy else ""}></div>')
@@ -147,16 +161,18 @@ def phone(app, root, screen, alt, lazy=True):
 
 def panel(app, root, home):
     """The large panel of an app: a card on the home page that grows into the top of the app's page."""
-    folder = ROOT / "apps" / app["slug"]
+    folder = folders[app["slug"]]
     art = (folder / "art.html").read_text("utf-8") if (folder / "art.html").exists() else ""
     phones = "".join(phone(app, root, screen, "" if home else alt, lazy=False) for screen, alt in app.get("heroScreens", []))
     title = "h2" if home else "h1"
     if home:
-        action = '<span class="button">See more</span>'
+        action = f'<span class="button">See {esc(app["name"])}</span>'
     elif app.get("appStore"):
         action = f'<a class="button" href="{esc(app["appStore"])}">View on the App Store</a>'
     else:
         action = ""
+    if phones:
+        phones = f'<div class="phones">{phones}</div>'
     inner = f"""<div class="art" aria-hidden="true">{art}</div>
 <div class="words">
 <img class="app-icon" src="{root}{app['slug']}/icon.png" alt="" width="512" height="512">
@@ -165,7 +181,7 @@ def panel(app, root, home):
 <p class="summary">{esc(app['summary'])}</p>
 {action}
 </div>
-<div class="phones">{phones}</div>"""
+{phones}"""
     if home:
         return f'<li class="holder"><a class="panel app-{app["slug"]}" href="{app["slug"]}/">{inner}</a></li>'
     return f'<div class="holder"><div class="panel app-{app["slug"]}">{inner}</div></div>'
@@ -192,11 +208,11 @@ def gallery(app):
 
 def details(app):
     spotlights, cards, plans, notes = [], [], [], []
-    for part in sections(ROOT / "apps" / app["slug"] / "details.md"):
+    for part in sections(folders[app["slug"]] / "details.md"):
         items = "<ul>" + "".join(f"<li>{inline(item)}</li>" for item in part["items"]) + "</ul>"
         heading = inline(part["title"])
         if part["kind"] == "screen":
-            spotlights.append(f'<section class="spotlight"><div class="stage">{phone(app, "../", part["value"], "")}</div><div class="words"><h2>{heading}</h2>{items}</div></section>')
+            spotlights.append(f'<section class="spotlight"><div class="stage">{phone(app, "../", part["value"], describe(app, part["value"]))}</div><div class="words"><h2>{heading}</h2>{items}</div></section>')
         elif part["kind"] == "plan":
             plans.append(f'<section class="card plan"><h2>{heading}</h2><p class="price">{esc(part["value"])}</p>{items}</section>')
         elif part["items"]:
@@ -216,20 +232,24 @@ def facts(app):
 def page(path, title, description, body, app=None, tab=None, bar_title=""):
     """Writes docs/<path>/index.html. All links are relative, so the site also works in a folder of a domain."""
     root = "../" * len(Path(path).parts)
+    left = f'<a class="back glass" href="{root}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
     address = f'{site["address"].rstrip("/")}/{path}'
-    look = f"app-{app['slug']}" if app else "home"
+    look = f"app-{app['slug']}" if app else "home" if not path else "plain"
     if app:
         here = "../" * (len(Path(path).parts) - 1)
         tabs = "".join(
             f'<a href="{here + target or "./"}"{" aria-current=page" if key == tab else ""}>{icon(key)}<span>{text}</span></a>'
             for key, text, target in (("overview", "Overview", ""), ("support", "Support", "support/"), ("privacy", "Privacy", "privacy/")))
-        left = f'<a class="back glass" href="{root}">{icon("back")}<span>{esc(site["title"])}</span></a>'
         tab_bar = f'<nav class="tabs glass" aria-label="{esc(app["name"])}">{tabs}</nav>'
         icon_links = f'<link rel="icon" href="{root}{app["slug"]}/icon-180.png"><link rel="apple-touch-icon" href="{root}{app["slug"]}/icon-180.png">'
         image = f'<meta property="og:image" content="{site["address"].rstrip("/")}/{app["slug"]}/icon.png">'
     else:
-        left, tab_bar, image = "", "", ""
+        tab_bar, image = "", ""
         icon_links = f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">'
+    legal = [("About This Website", "website/")]
+    if app:
+        legal = [("Privacy Policy", f"{app['slug']}/privacy/"), ("Terms of Use", f"{app['slug']}/terms/")] + legal
+    legal = "".join(f'<a href="{root}{target}"{" aria-current=page" if target == path + "/" else ""}>{text}</a>' for text, target in legal)
     theme = segmented("theme", "Appearance", [("auto", "Same as your device"), ("light", "Light"), ("dark", "Dark")], "auto", icons=True)
     text = f"""<!DOCTYPE html>
 <html lang="en">
@@ -258,7 +278,8 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
 <main id="main" tabindex="-1">
 {body}
 </main>
-<footer><p>© {personal("[YOUR NAME]")}</p><p>{personal("[SUPPORT EMAIL]")}</p></footer>
+<footer><p>© {YEAR} {personal("[YOUR NAME]")}</p><nav aria-label="Legal">{legal}</nav><p>{personal("[SUPPORT EMAIL]")}</p>
+<p class="marks">Apple, App Store, Apple Watch, iCloud, iPad, iPhone and Mac are trademarks of Apple Inc.</p></footer>
 </div>
 </body>
 </html>
@@ -271,10 +292,11 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
 def home():
     rows = "".join(
         f'<div class="links app-{a["slug"]}"><img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><h3>{esc(a["name"])}</h3>'
-        f'<a href="{a["slug"]}/support/">Support{icon("next")}</a><a href="{a["slug"]}/privacy/">Privacy Policy{icon("next")}</a></div>' for a in apps)
+        f'<a href="{a["slug"]}/support/">Support{icon("next")}</a><a href="{a["slug"]}/privacy/">Privacy Policy{icon("next")}</a>'
+        f'<a href="{a["slug"]}/terms/">Terms of Use{icon("next")}</a></div>' for a in apps)
     body = f"""<div class="large-title"><h1>{esc(site['title'])}</h1><p>{esc(site['intro'])}</p></div>
 <ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>
-<section class="help"><h2>Help and privacy</h2><div class="list">{rows}</div></section>"""
+<section class="help"><h2>Help, privacy and terms</h2><div class="list">{rows}</div></section>"""
     page("", site["title"], site["intro"], body)
 
 
@@ -283,9 +305,15 @@ def app_pages(app):
     full = f"{name}: {app['tagline']}"
     page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + gallery(app) + details(app), app, "overview", name)
     small = f'<img class="app-icon" src="../icon.png" alt="" width="512" height="512">'
-    for tab, title in (("privacy", "Privacy Policy"), ("support", "Support")):
-        text = article(ROOT / "apps" / slug / f"{tab}.md")
+    for tab, title in (("privacy", "Privacy Policy"), ("support", "Support"), ("terms", "Terms of Use")):
+        text = article(folders[slug] / f"{tab}.md")
         page(f"{slug}/{tab}", f"{name} {title}", f"{title} for {full}.", f'<article class="text {tab}">{small}{text}</article>', app, tab, tab.capitalize())
+
+
+def website():
+    """The page about the site itself: who makes it, what it stores, and how to say that something doesn't work."""
+    page("website", "About This Website", "Who makes this website, what it stores, and how to get help with it.",
+         f'<article class="text website">{article(ROOT / "website.md")}</article>', bar_title="Website")
 
 
 def colors():
@@ -300,7 +328,7 @@ def colors():
 .panel.app-{slug} {{ view-transition-name: {slug}-panel; }}
 .app-{slug} .app-icon {{ view-transition-name: {slug}-icon; }}
 """)
-        own = ROOT / "apps" / slug / "style.css"
+        own = folders[slug] / "style.css"
         if own.exists():
             css.append(own.read_text("utf-8"))
     return "\n".join(css)
@@ -309,25 +337,79 @@ def colors():
 # ---- Checks ---------------------------------------------------------------------------------------
 
 class Links(HTMLParser):
+    """Collects the links, and what a screen reader would stumble over."""
+
     def __init__(self):
         super().__init__()
-        self.links, self.ids = [], set()
+        self.links, self.ids, self.faults, self.headings, self.open = [], set(), [], [], []
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
         self.ids.add(attributes.get("id"))
+        if tag == "img":
+            if "alt" not in attributes:
+                self.faults.append(f"a picture without alt text: {attributes.get('src')}")
+            self.named(attributes.get("alt"))
+        if tag in ("form", "iframe", "video", "audio", "embed", "object"):
+            self.faults.append(f"<{tag}>: forms and things from elsewhere need words in the privacy policy first (website.md)")
+        if re.fullmatch("h[1-6]", tag):
+            level = int(tag[1])
+            if level > (self.headings[-1] if self.headings else 0) + 1:
+                self.faults.append(f"<{tag}> skips a level")
+            self.headings.append(level)
+        if tag in ("a", "button", "label", "legend", "h1", "h2", "h3"):
+            self.open.append([tag, bool(attributes.get("aria-label")), attributes.get("href", "")])
         for key in ("href", "src"):
             if key in attributes and attributes.get("rel") != "canonical":
                 self.links.append((tag, attributes[key]))
 
+    def named(self, text):
+        if text and text.strip():
+            for item in self.open:
+                item[1] = True
+
+    def handle_data(self, text):
+        self.named(text)
+
+    def handle_endtag(self, tag):
+        if self.open and self.open[-1][0] == tag:
+            _, name, link = self.open.pop()
+            if not name:
+                self.faults.append(f"<{tag}> {link} has no words")
+
+
+def contrast(one, other):
+    """WCAG's contrast between two #RRGGBB colors, from 1 to 21. Text needs 4.5."""
+    def light(color):
+        parts = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        parts = [part / 12.92 if part <= .04045 else ((part + .055) / 1.055) ** 2.4 for part in parts]
+        return .2126 * parts[0] + .7152 * parts[1] + .0722 * parts[2]
+    low, high = sorted((light(one), light(other)))
+    return (high + .05) / (low + .05)
+
+
+def check_colors():
+    """Every app's colors have to be readable wherever site.css puts them."""
+    for app in apps:
+        c = app["colors"]
+        for what, text, behind in (
+                ("links on the page", c["accent"], "#F3F4F6"), ("links on a card", c["accent"], "#FFFFFF"),
+                ("links on the dark page", c["accentDark"], "#0B0C0E"), ("links on a dark card", c["accentDark"], "#1A1C1F"),
+                ("white on a button", "#FFFFFF", c["accent"]), ("the panel", c["ink"], c["panel"]), ("the dark panel", c["inkDark"], c["panelDark"])):
+            if (ratio := contrast(text, behind)) < 4.5:
+                yield f"{app['name']}: {what} has a contrast of {ratio:.2f}, and text needs 4.5"
+
 
 def check():
-    """Every link must lead somewhere, and no page may load anything from another server."""
-    problems, missing = [], set()
+    """Every link must lead somewhere, no page may load anything from another server, and everyone must be able to use it."""
+    problems, missing = list(check_colors()), set()
     for file in sorted(OUT.rglob("*.html")):
         text, parser = file.read_text("utf-8"), Links()
         parser.feed(text)
         missing |= set(PLACEHOLDER.findall(text))
+        problems += [f"{file.relative_to(OUT)}: {fault}" for fault in parser.faults]
+        if file.name == "index.html" and parser.headings.count(1) != 1:
+            problems.append(f"{file.relative_to(OUT)} has {parser.headings.count(1)} <h1>, and needs one")
         for tag, link in parser.links:
             parts = urlsplit(link)
             if parts.scheme or parts.netloc:
@@ -358,8 +440,9 @@ for name, text in files.items():
     (OUT / "assets" / name).write_text(text, "utf-8")
 
 home()
+website()
 for app in apps:
-    source = ROOT / "apps" / app["slug"]
+    source = folders[app["slug"]]
     for folder in ("screens", "screenshots"):
         if (source / folder).exists():
             shutil.copytree(source / folder, OUT / app["slug"] / folder)

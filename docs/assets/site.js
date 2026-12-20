@@ -326,6 +326,7 @@ function load(path) {
 }
 function loadAhead() {
   for (const link of document.querySelectorAll('a[href]')) {
+    if (link.closest('.leaving, .gone')) continue;  // Their addresses belong to the page before.
     const url = new URL(link.href);
     if (isPage(url) && url.pathname !== shown) load(url.pathname).catch(() => {});
   }
@@ -333,7 +334,7 @@ function loadAhead() {
 
 const where = path => {
   const [app, tab = ''] = path.split('/').filter(Boolean);
-  return { app, at: ['', 'support', 'privacy'].indexOf(tab) };
+  return { app, at: ['', 'support', 'privacy', 'terms'].indexOf(tab) };
 };
 
 // The title, address and icon that the browser shows, with addresses that don't depend on where we are.

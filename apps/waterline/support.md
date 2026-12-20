@@ -26,6 +26,9 @@ Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited
 **I bought Pro on another device. How do I get it here?**
 Open Settings › Waterline Pro › Restore Purchase, signed in with the same Apple Account. Family Sharing members get Pro too.
 
+**Can I get a refund?**
+Apple sells Waterline Pro and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Pro turns off and your log stays.
+
 **How do I move my data to a new phone?**
 With Pro, iCloud sync does it for you, when both phones use the same Apple Account. Without Pro, use Settings › Backup & Restore › Export Backup, then Restore from Backup on the new phone. To be safe, pick a folder under Copy Backups To, such as one in iCloud Drive: Waterline then saves a copy there every week.
 
@@ -60,6 +63,9 @@ Yes. Pick Saltwater Fish or Reef as the tank's style. It then gets its own range
 **Is the advice in Waterline veterinary advice?**
 No. It's general guidance for home tanks, with fresh or salt water. If your animals seem unwell, check with an experienced keeper or an aquatic vet.
 
-## Privacy
+**Something is hard to use with VoiceOver, larger text or a keyboard. What can I do?**
+Please tell me, with the name of the screen and what you use. I treat it as a bug.
 
-Waterline collects no data. See the [Privacy Policy](privacy-policy.md).
+## Privacy and terms
+
+Waterline collects no data. See the [Privacy Policy](privacy-policy.md) and the [Terms of Use](terms.md).
