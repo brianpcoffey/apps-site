@@ -45,10 +45,9 @@ main:focus { outline: none; }
 .i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 main { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: calc(env(safe-area-inset-top) + 84px) var(--side) 72px; flex: 1; }
-/* The bottom, as on apple.com: the fine print, a hairline, and one quiet row. */
+/* The bottom, as on apple.com: a hairline and one quiet row. */
 footer { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: 0 var(--side) 34px; color: var(--text-2); font-size: .76rem; line-height: 1.45; }
-footer .fine { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-footer .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-top: 8px; }
+footer .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-top: 8px; border-top: 1px solid var(--line); }
 footer nav { display: flex; flex-wrap: wrap; }
 footer nav a { position: relative; padding: 0 12px; }
 footer nav a:first-child { padding-left: 0; }
@@ -198,6 +197,7 @@ a.panel:active { scale: .98; }
 .card { background: var(--card); border-radius: 30px; padding: 28px 26px; }
 .card h2 { font-size: 1.35rem; font-weight: 700; }
 .card ul { margin-top: 10px; }
+.card > p:not(.price) { margin-top: 20px; }
 .plans { margin-top: 32px; align-items: start; }
 .price { color: var(--accent); font-size: 1.12rem; font-weight: 600; margin-top: 6px; }
 

@@ -31,6 +31,10 @@
 - When something’s off, Waterline shows clear, practical next steps, with the sources behind them
 - Cycling mode tracks your new tank stage by stage, until it’s ready for fish
 
+## A logbook, not a vet
+
+Target ranges and tips are general guidance for home tanks, with fresh or salt water. If your animals seem unwell, check with an experienced keeper or an aquatic vet.
+
 ## A log of everything you do
 
 - Water changes, doses, medicine, feeding and notes, with one-tap repeats
@@ -72,7 +76,3 @@
 - Spreadsheet export, custom tests, and help reports over your full history
 - Alternate app icons, and share cards without the app name
 - One payment, not a subscription. Buy once for iPhone, iPad, Mac and Apple Watch. Works with Family Sharing.
-
-## Note
-
-Waterline is a logbook, not a vet. Target ranges and tips are general guidance for home tanks, with fresh or salt water. If your animals seem unwell, check with an experienced keeper or an aquatic vet.
