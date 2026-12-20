@@ -30,7 +30,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 
 1. Copy the entry in `apps.json` and change it. `slug` becomes the address: `/<slug>/`, `/<slug>/privacy/`, `/<slug>/support/` and `/<slug>/terms/`.
 2. Make `apps/<slug>/` with the files from the table. Pictures are JPEG: iPhone 880 × 1912, iPad 1120 × 1493, Mac 1800 × 1125, Watch 416 × 496. `heroScreens` and `{screen: …}` use pictures of the screen alone, 972 × 2116, in `screens/`.
-3. In `details.md`, `## Title {screen: name}` makes a large section with a picture, `## Title {plan: price}` a price card, and a plain `## Title` a small card.
+3. In `details.md`, `## Title {screen: name}` makes a large section with a picture, `## Title {plan: price}` a price card, and a plain `## Title` a small card. A section without a list, like `## Note`, goes into the fine print at the bottom of the page.
 4. `python3 build.py`. It stops when a link leads nowhere, a page loads something from another server, a picture has no alt text, a link or button has no words, or an app's colors are hard to read.
 
 An app that isn't released yet keeps these files in its own private repository, in `website/`, with its entry for `apps.json` as `app.json`. This repository is public, so they move here only when the app may be seen. To look at them before that:

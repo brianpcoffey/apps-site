@@ -45,11 +45,18 @@ main:focus { outline: none; }
 .i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 main { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: calc(env(safe-area-inset-top) + 84px) var(--side) 72px; flex: 1; }
-footer { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: 22px var(--side) 34px; color: var(--text-2); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; }
-footer { align-items: baseline; }
-footer nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-footer a { display: inline-block; padding: 4px 0; }
-footer .marks { flex-basis: 100%; }
+/* The bottom, as on apple.com: the fine print, a hairline, and one quiet row. */
+footer { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: 0 var(--side) 34px; color: var(--text-2); font-size: .76rem; line-height: 1.45; }
+footer .fine { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+footer .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-top: 8px; }
+footer nav { display: flex; flex-wrap: wrap; }
+footer nav a { position: relative; padding: 0 12px; }
+footer nav a:first-child { padding-left: 0; }
+footer nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; height: 1.1em; translate: 0 -50%; border-left: 1px solid var(--line); }
+footer a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; text-decoration: none; }
+footer a:hover, footer nav a[aria-current] { color: var(--text); }
+footer a:hover { text-decoration: underline; }
+footer .mail { margin-left: auto; }
 
 /* ---- Liquid Glass: only for the bar, the tabs and floating controls ---- */
 
@@ -193,7 +200,6 @@ a.panel:active { scale: .98; }
 .card ul { margin-top: 10px; }
 .plans { margin-top: 32px; align-items: start; }
 .price { color: var(--accent); font-size: 1.12rem; font-weight: 600; margin-top: 6px; }
-.note { max-width: 68ch; margin: 40px auto 0; color: var(--text-2); font-size: .95rem; }
 
 /* ---- Privacy, support, terms and the page about this site: plain, for reading ---- */
 
@@ -242,6 +248,9 @@ a.panel:active { scale: .98; }
   .card { padding: 32px 34px; }
 }
 @media (max-width: 759px) {
+  footer .line { flex-direction: column; align-items: flex-start; padding-top: 14px; }
+  footer .mail { margin-left: 0; }
+  footer a { min-height: 44px; }  /* Room for a finger. */
   body:not(.home) footer { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
   body:not(.home) .back span { display: none; }
   body:not(.home) .back { width: 46px; padding: 0; justify-content: center; }

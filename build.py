@@ -207,6 +207,7 @@ def gallery(app):
 
 
 def details(app):
+    """The sections of an app's page, and the note about what it isn't, which goes into the fine print at the bottom."""
     spotlights, cards, plans, notes = [], [], [], []
     for part in sections(folders[app["slug"]] / "details.md"):
         items = "<ul>" + "".join(f"<li>{inline(item)}</li>" for item in part["items"]) + "</ul>"
@@ -218,9 +219,10 @@ def details(app):
         elif part["items"]:
             cards.append(f'<section class="card"><h2>{heading}</h2>{items}</section>')
         else:
-            notes.append(f'<p class="note">{inline(part["text"])}</p>')
-    return (f'<div class="spotlights">{"".join(spotlights)}</div><div class="cards">{"".join(cards)}</div>'
-            f'<div class="plans">{"".join(plans)}</div>{"".join(notes)}')
+            notes.append(f'<p>{inline(part["text"])}</p>')
+    body = (f'<div class="spotlights">{"".join(spotlights)}</div><div class="cards">{"".join(cards)}</div>'
+            f'<div class="plans">{"".join(plans)}</div>')
+    return body, "".join(notes)
 
 
 def facts(app):
@@ -229,7 +231,7 @@ def facts(app):
 
 # ---- Pages ----------------------------------------------------------------------------------------
 
-def page(path, title, description, body, app=None, tab=None, bar_title=""):
+def page(path, title, description, body, app=None, tab=None, bar_title="", note=""):
     """Writes docs/<path>/index.html. All links are relative, so the site also works in a folder of a domain."""
     root = "../" * len(Path(path).parts)
     left = f'<a class="back glass" href="{root}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
@@ -278,8 +280,8 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
 <main id="main" tabindex="-1">
 {body}
 </main>
-<footer><p>© {YEAR} {personal("[YOUR NAME]")}</p><nav aria-label="Legal">{legal}</nav><p>{personal("[SUPPORT EMAIL]")}</p>
-<p class="marks">Apple, App Store, Apple Watch, iCloud, iPad, iPhone and Mac are trademarks of Apple Inc.</p></footer>
+<footer><div class="fine">{note}<p>Apple, App Store, Apple Watch, iCloud, iPad, iPhone and Mac are trademarks of Apple Inc.</p></div>
+<div class="line"><p>Copyright © {YEAR} {personal("[YOUR NAME]")}. All rights reserved.</p><nav aria-label="Legal">{legal}</nav><p class="mail">{personal("[SUPPORT EMAIL]")}</p></div></footer>
 </div>
 </body>
 </html>
@@ -303,7 +305,8 @@ def home():
 def app_pages(app):
     slug, name = app["slug"], app["name"]
     full = f"{name}: {app['tagline']}"
-    page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + gallery(app) + details(app), app, "overview", name)
+    body, note = details(app)
+    page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + gallery(app) + body, app, "overview", name, note)
     small = f'<img class="app-icon" src="../icon.png" alt="" width="512" height="512">'
     for tab, title in (("privacy", "Privacy Policy"), ("support", "Support"), ("terms", "Terms of Use")):
         text = article(folders[slug] / f"{tab}.md")
