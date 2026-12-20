@@ -20,7 +20,7 @@ Halfmoon calculates from the shifts and pay rules you enter. A difference doesn'
 ## Private by design
 
 - No account, no ads, no tracking
-- Your shifts and pay stay on your devices and in your own iCloud
+- Your shifts and pay stay on your devices
 
 ## Without Pro {plan: Free}
 
@@ -28,9 +28,9 @@ Halfmoon calculates from the shifts and pay rules you enter. A difference doesn'
 - The expected pay for every period, and the total of every check
 - Your first check, line by line
 
-## Halfmoon Pro {plan: A subscription, by the month or year}
+## Halfmoon Pro {plan: $4.99 once, in the US}
 
 - Every check, line by line, with a PDF to share
 - More than one job, and what you got back over time
-- iCloud sync, widgets and the watch face
-- Cancel at any time. Nothing you logged is deleted.
+- The Next Check widget and the watch face
+- One payment, not a subscription. Buy once for iPhone, iPad, Mac and Apple Watch. Works with Family Sharing.

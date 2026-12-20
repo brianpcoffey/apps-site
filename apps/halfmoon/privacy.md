@@ -31,7 +31,7 @@ Delete a shift, a check or a job in Halfmoon, and it's gone from the app. With P
 
 ## Purchases
 
-Subscriptions are handled by Apple through the App Store. I receive standard, anonymous sales reports from Apple. These don't identify you. Halfmoon asks Apple, on your device, whether Halfmoon Pro is active.
+Purchases are handled by Apple through the App Store. I receive standard, anonymous sales reports from Apple. These don't identify you. Halfmoon asks Apple, on your device, whether Halfmoon Pro is active.
 
 ## When you write to me
 

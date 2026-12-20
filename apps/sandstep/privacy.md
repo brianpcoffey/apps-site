@@ -6,7 +6,7 @@ Sandstep: Residency Day Log ("Sandstep") is made by [YOUR NAME]. This policy exp
 
 ## The short version
 
-Sandstep collects no data. Your days, places and proof are on your devices and, with Plus, in your own iCloud. I can't see any of it.
+Sandstep collects no data. Your days, places and proof are on your devices. I can't see any of it.
 
 ## Your location
 
@@ -20,7 +20,7 @@ Automatic logging is your choice, and Sandstep works without it.
 ## Where your data lives
 
 - **On your device.** Your days, places, notes, photos, receipts and files are stored on your iPhone, iPad or Mac. Your iPhone sends your Apple Watch a short summary (the days for each state, and where today counts) over Apple's connection between the two, and the Watch sends back where you say you are.
-- **In your iCloud, if you use Plus sync.** With Sandstep Plus and iCloud sync, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
+- **In your iCloud, if you turn on sync.** This version of Sandstep doesn't sync yet. Once it does, with Sandstep Plus, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
 - **In files you make.** Backups, reports and spreadsheets go where you save or send them. They aren't encrypted, so anyone who can open your files can read where you were. Sandstep also makes a backup on your device once a week and keeps the last four.
 
 ## Photos
@@ -40,7 +40,7 @@ Delete a day's record or a proof in Sandstep. Under Settings › Delete Data you
 
 ## Purchases
 
-Subscriptions are handled by Apple through the App Store. I receive standard, anonymous sales reports from Apple. These don't identify you. Sandstep asks Apple, on your device, whether Sandstep Plus is active.
+Purchases are handled by Apple through the App Store. I receive standard, anonymous sales reports from Apple. These don't identify you. Sandstep asks Apple, on your device, whether you own Sandstep Plus.
 
 ## When you write to me
 

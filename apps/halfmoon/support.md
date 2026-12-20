@@ -11,7 +11,7 @@ Check your shifts and pay rules first. Then ask payroll about that line: the PDF
 It depends on your state and your employer, and sometimes on a union contract. Job setup suggests one and says what to ask. If you're not sure, ask payroll which rule they use.
 
 **Does my employer see any of this?**
-No. Your shifts and pay are only on your devices and in your own iCloud.
+No. Your shifts and pay are only on your devices, and in your own iCloud if you use Pro sync.
 
 **Does Halfmoon check taxes and deductions?**
 No. It checks your pay before taxes.
@@ -20,15 +20,15 @@ No. It checks your pay before taxes.
 No. It's a calculation from the shifts and pay rules you entered.
 
 
-## Subscription
+## Halfmoon Pro
 
-**How do I cancel Halfmoon Pro?**
-In Halfmoon under Settings › Manage Subscription, or in the Settings app under your name › Subscriptions. [Apple explains the steps](https://support.apple.com/118428). Deleting the app doesn't cancel it. Nothing you logged is deleted.
+**Is Halfmoon Pro a subscription?**
+No. You pay once, and it doesn't renew. It works on your iPhone, iPad, Mac and Apple Watch, and with Family Sharing.
 
 **Can I get a refund?**
-Apple sells Halfmoon Pro and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223).
+Apple sells Halfmoon Pro and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Pro turns off and nothing you logged is deleted.
 
-**I subscribed on another device. How do I get it here?**
+**I bought Pro on another device. How do I get it here?**
 Open Settings › Halfmoon Pro › Restore Purchases, signed in with the same Apple Account.
 
 ## Accessibility

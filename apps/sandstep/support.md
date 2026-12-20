@@ -14,22 +14,22 @@ So that it notices another state even when it's closed. It works with "While Usi
 It waits for your iPhone to say that you've moved to another area, and doesn't follow you all the time.
 
 **Who can see where I was?**
-Only you, and the people you send a report to. Your days are on your devices and in your own iCloud. App Lock, in Settings, asks for Face ID, Touch ID or your passcode.
+Only you, and the people you send a report to. Your days are on your devices. App Lock, in Settings, asks for Face ID, Touch ID or your passcode.
 
 **Does Sandstep tell me where I'm a resident?**
 No. It counts days. States look at more than that, so ask a tax professional.
 
 
-## Subscription
+## Sandstep Plus
 
-**How do I cancel Sandstep Plus?**
-In Sandstep under Settings › Sandstep Plus › Manage Subscription, or in the Settings app under your name › Subscriptions. [Apple explains the steps](https://support.apple.com/118428). Deleting the app doesn't cancel it. Nothing you logged is deleted.
+**Is it a subscription?**
+No. You pay once, and nothing renews.
 
 **Can I get a refund?**
-Apple sells Sandstep Plus and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223).
+Apple sells Sandstep Plus and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Plus turns off and nothing you logged is deleted.
 
-**I subscribed on another device. How do I get it here?**
-Open Settings › Sandstep Plus › Restore Purchases, signed in with the same Apple Account.
+**I bought Plus on another device. How do I get it here?**
+Open Settings › Sandstep Plus › Restore Purchases, signed in with the same Apple Account. Family Sharing members get Plus too.
 
 ## Accessibility
 

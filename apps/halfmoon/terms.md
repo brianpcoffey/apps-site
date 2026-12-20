@@ -16,21 +16,15 @@ Halfmoon covers pay before taxes and deductions, for hourly work in the United S
 
 ## Free and Halfmoon Pro
 
-Halfmoon is free to use. Halfmoon Pro is a subscription, by the month or by the year, and the App Store shows the price in your currency before you buy.
-
-- **It renews by itself.** Apple charges your Apple Account when you confirm, and again for each new period, until you cancel at least a day before the period ends.
-- **A free trial, if the App Store offers you one,** turns into the paid subscription when it ends, unless you cancel at least a day before.
-- **You can cancel at any time** in Halfmoon under Settings › Manage Subscription, or in the Settings app under your name › Subscriptions. [Apple explains the steps](https://support.apple.com/118428). Deleting the app doesn't cancel it. Halfmoon Pro then stays on until the end of the period you paid for.
-- **If the price goes up,** Apple tells you first, and asks you to agree where that's required.
-- **When it ends, nothing is deleted.** Your shifts and finished checks stay readable.
+Halfmoon is free for one job, with every pay rule and the total of every check. Your first check is free line by line, too. Halfmoon Pro is a single purchase, not a subscription, and it doesn't renew. The App Store shows the price in your currency before you buy. Pro works on every device with the same Apple Account, and with Family Sharing.
 
 ## Refunds
 
-Apple sells Halfmoon Pro, takes the payment and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). I can't see or refund a payment myself.
+Apple sells Halfmoon Pro, takes the payment and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). I can't see or refund a payment myself. After a refund, Pro turns off. Nothing is deleted, and your finished checks stay readable.
 
 ## Your records
 
-Everything you enter is yours. It's on your devices and in your own iCloud, so I can't restore it for you. Make a backup now and then, and keep your pay stubs.
+Everything you enter is yours. It's on your devices, and in your own iCloud if you use Pro sync, so I can't restore it for you. Make a backup now and then, and keep your pay stubs.
 
 ## Your rights by law
 

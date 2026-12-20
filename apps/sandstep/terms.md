@@ -16,21 +16,15 @@ Location isn't always right, above all near a state line, in a plane, or when yo
 
 ## Free and Sandstep Plus
 
-Sandstep is free to use. Sandstep Plus is a subscription, by the month or by the year, and the App Store shows the price in your currency before you buy.
-
-- **It renews by itself.** Apple charges your Apple Account when you confirm, and again for each new period, until you cancel at least a day before the period ends.
-- **A free trial, if the App Store offers you one,** turns into the paid subscription when it ends, unless you cancel at least a day before.
-- **You can cancel at any time** in Sandstep under Settings › Sandstep Plus › Manage Subscription, or in the Settings app under your name › Subscriptions. [Apple explains the steps](https://support.apple.com/118428). Deleting the app doesn't cancel it. Sandstep Plus then stays on until the end of the period you paid for.
-- **If the price goes up,** Apple tells you first, and asks you to agree where that's required.
-- **When it ends, nothing is deleted.** Logging goes on, and all of your proof stays readable.
+Sandstep is free to use. Sandstep Plus is a single purchase, not a subscription, and it doesn't renew. The App Store shows the price in your currency before you buy. Plus works on every device with the same Apple Account, and with Family Sharing.
 
 ## Refunds
 
-Apple sells Sandstep Plus, takes the payment and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). I can't see or refund a payment myself.
+Apple sells Sandstep Plus, takes the payment and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). I can't see or refund a payment myself. After a refund, Plus turns off and nothing is deleted: logging goes on, and all of your proof stays readable.
 
 ## Your records
 
-Everything you enter is yours. It's on your devices and in your own iCloud, so I can't restore it for you. Make a backup now and then, and keep the original receipts.
+Everything you enter is yours. It's on your devices, so I can't restore it for you. Make a backup now and then, and keep the original receipts.
 
 ## Your rights by law
 

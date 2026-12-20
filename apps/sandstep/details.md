@@ -22,16 +22,16 @@ Sandstep can't tell you where you're a resident. Ask a tax professional.
 ## Private by design
 
 - No account, no ads, no tracking
-- The state is worked out on your device, and your places stay on your devices and in your own iCloud
+- The state is worked out on your device, and your places stay on your devices
 
 ## Without Plus {plan: Free}
 
 - Logging without an end, for every state and year
 - One state with a limit, ten proofs, and a spreadsheet of all days
 
-## Sandstep Plus {plan: A subscription, by the month or year}
+## Sandstep Plus {plan: $4.99 once, in the US}
 
 - More than one limit, and all the proof you need
 - The PDF report and the planner
-- iCloud sync, widgets and the watch face
-- Cancel at any time. Nothing you logged is deleted.
+- Widgets and the watch face
+- One payment, not a subscription. Works with Family Sharing.
