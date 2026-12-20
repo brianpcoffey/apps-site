@@ -316,13 +316,14 @@ a.panel:active { scale: .98; }
   .card { padding: 32px 34px; }
 }
 @media (max-width: 759px) {
-  /* Help, privacy and terms: the name, and three buttons of the same size under it. */
-  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; padding: 18px 16px; }
-  .links img { grid-row: 1; grid-column: 1; }
-  .links h3 { grid-row: 1; grid-column: 1 / -1; margin: 0 0 0 58px; font-size: 1.1rem; }
-  .links a, .links a + a { justify-content: center; margin: 0; padding: 0 6px; border-radius: 22px; background: color-mix(in srgb, currentColor 9%, transparent); font-size: .95rem; font-weight: 600; transition: scale .5s var(--bouncy); }
-  .links a:active { scale: .95; }
-  .links .i, .links .more { display: none; }
+  /* Help, privacy and terms: links as before, on their own line under the name, lined up with it. */
+  .links { gap: 0; padding: 14px 16px 4px; }
+  .links img { margin-right: 14px; }
+  .links h3 { flex: 1 0 calc(100% - 58px); margin: 0; }
+  .links a + a { margin-left: 16px; }
+  .links h3 + a { margin-left: 58px; }
+  .links .more { display: none; }
+  @media (max-width: 359px) { .links h3 + a { margin-left: 0; } }  /* The narrowest phones: the links start under the icon. */
   footer a { min-height: 44px; }  /* Room for a finger. */
   body:not(.home) footer { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
   body:not(.home) .back span { display: none; }
