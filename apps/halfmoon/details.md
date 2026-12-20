@@ -1,14 +1,14 @@
-## Log your shifts
+## Log your shifts {screen: iphone-3}
 
 - Start and end a shift on your iPhone or Apple Watch, or type it in later
 - Missed meals, call-backs, on-call time, and extra pay for nights and weekends
 
-## See what your check should be
+## See what your check should be {screen: iphone-2}
 
 - Overtime rules from the US Department of Labor and California, each with its official source
 - Every line shows its hours, its rate and why
 
-## Check the stub
+## See which line is short {screen: iphone-4}
 
 - Compare the total of every check
 - Scan the stub, read on your device, and see which line is different

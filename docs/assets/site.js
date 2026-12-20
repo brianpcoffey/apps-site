@@ -181,7 +181,7 @@ function setUp(page) {
       target.classList.remove('waits');
       target.addEventListener('transitionend', () => target.classList.remove('arrives'), { once: true });
     }), { rootMargin: '0px 0px -6% 0px' });
-    page.querySelectorAll('.spotlight, .card, .text .list, .help .list').forEach(card => {
+    page.querySelectorAll('.spotlight, .card, .desktop, .text .list, .help .list').forEach(card => {
       // What's on screen already stays as it is, so nothing flickers when the page opens.
       if (card.getBoundingClientRect().top < innerHeight) return;
       card.classList.add('waits');
@@ -189,6 +189,31 @@ function setUp(page) {
     });
     // Printing and "find in page" need everything.
     addEventListener('beforeprint', () => page.querySelectorAll('.waits').forEach(card => card.classList.remove('waits')), { signal });
+  }
+
+  // The Dock: icons near the pointer grow, like on a Mac, and the one you open hops.
+  const dock = page.querySelector('.dock');
+  if (dock && !calm.matches) {
+    const icons = [...dock.querySelectorAll('label')];
+    if (matchMedia('(hover: hover)').matches) {
+      dock.addEventListener('pointermove', event => {
+        dock.classList.add('near');
+        const size = parseFloat(getComputedStyle(dock).height) * .78, places = icons.map(icon => { const box = icon.getBoundingClientRect(); return box.left + box.width / 2; });
+        icons.forEach((icon, i) => {
+          const far = Math.min(Math.abs(event.clientX - places[i]) / (size * 2.2), 1);
+          icon.style.setProperty('--mag', (1 + .5 * Math.cos(far * Math.PI / 2) ** 2).toFixed(3));
+        });
+      }, { passive: true });
+      dock.addEventListener('pointerleave', () => {
+        dock.classList.remove('near');
+        icons.forEach(icon => icon.style.removeProperty('--mag'));
+      });
+    }
+    dock.addEventListener('change', event => {
+      const image = event.target.closest('label').querySelector('img');
+      image.classList.add('hops');
+      image.addEventListener('animationend', () => image.classList.remove('hops'), { once: true });
+    });
   }
 
   // Support: copy the address, for anyone without a mail app.
@@ -376,19 +401,27 @@ function updateBar(next) {
   bendBar();
 }
 
-// Waves and bubbles go on from where they were, so you don't see one drawing turn into another.
-const water = page => [...page.querySelectorAll('.panel .wave, .panel .bubbles i')].map(part => part.getAnimations?.() ?? []);
+// Each app's drawing goes on from where it was, so you don't see one turn into another. What's new has settled already.
+function drawings(page) {
+  const all = new Map();
+  for (const panel of page.querySelectorAll('.panel')) {
+    const app = [...panel.classList].find(name => name.startsWith('app-'));
+    panel.querySelector('.art')?.getAnimations?.({ subtree: true }).forEach((animation, i) => all.set(`${app} ${i} ${animation.animationName}`, animation));
+  }
+  return all;
+}
 function carryOn(times, page) {
-  water(page).forEach((parts, i) => parts.forEach((animation, j) => {
-    const time = times[i]?.[j];
-    if (time != null) animation.currentTime = time; else if (animation.animationName === 'water-settles') animation.finish();
-  }));
+  drawings(page).forEach((animation, part) => {
+    if (times.get(part) != null) animation.currentTime = times.get(part);
+    else if (/settles|rises$/.test(animation.animationName) && animation.animationName !== 'bubble-rises') animation.finish();
+  });
 }
 
 function replacePage(next, url, y) {
   const old = document.querySelector('.page:not(.leaving)'), page = document.adoptNode(next.querySelector('.page'));
-  const times = water(old).map(parts => parts.map(animation => animation.currentTime));
+  const times = new Map([...drawings(old)].map(([part, animation]) => [part, animation.currentTime]));
   leave.abort();
+  root.classList.remove('fresh');
   shown = url.pathname;
   updateHead(next, url);
   updateBar(next);
@@ -463,6 +496,20 @@ function grow(next, url, y) {
   root.classList.add('growing');
   if (seen(a) && seen(b)) {
     const size = a.width / b.width, timing = { duration: 520, easing };
+    // The card and the top of the page are laid out differently. A copy of the card's words and phones fades out while
+    // the new ones fade in, and only the color and the drawing grow.
+    const ghost = document.createElement('div');
+    ghost.className = 'holder ghost';
+    ghost.inert = true;
+    ghost.style.cssText = `left: ${a.left}px; top: ${a.top}px; width: ${a.width}px; height: ${a.height}px`;
+    // The address is the new page's by now, so the copy keeps the pictures that are already loaded and leads nowhere.
+    const copy = card.cloneNode(true), pictures = card.querySelectorAll('img');
+    copy.querySelectorAll('img').forEach((picture, i) => { picture.src = pictures[i].currentSrc; });
+    [copy, ...copy.querySelectorAll('[href]')].forEach(part => part.removeAttribute('href'));
+    ghost.append(copy);
+    document.body.append(ghost);
+    ghost.animate({ opacity: [1, 0] }, { duration: 170, easing: 'ease-out', fill: 'forwards' }).finished.finally(() => ghost.remove());
+    panel.querySelectorAll(':scope > .words, :scope > .phones').forEach(part => moves.push(part.animate({ opacity: [0, 1] }, { duration: 260, delay: 110, easing: 'ease-out', fill: 'backwards' })));
     card.style.visibility = 'hidden';
     panel.style.transformOrigin = '0 0';
     moves.push(panel.animate({ transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${size})`, 'none'] }, timing));
@@ -543,4 +590,5 @@ addEventListener('pagehide', () => {
 addEventListener('pageshow', event => { if (event.persisted) history.scrollRestoration = 'manual'; });
 
 setUp(document.querySelector('.page'));
+setTimeout(() => root.classList.remove('fresh'), 1800);
 ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadAhead);

@@ -4,6 +4,7 @@
     "name": "Waterline",
     "tagline": "Aquarium Log",
     "summary": "Keeps your aquarium’s water tests in one calm, simple log. Tap the value that matches your test, and Waterline saves it, charts it, and tells you what needs attention and what to do about it.",
+    "short": "Tap in a water test. See what needs attention, and what to do about it.",
     "appStore": "",
     "facts": [
       ["Price", "Free"],
@@ -19,6 +20,7 @@
       "ink": "#0B2530",
       "inkDark": "#EAF7F6"
     },
+    "macScreen": ["mac-1", "Waterline on a Mac: three tanks, and the nitrate chart of the Living Room tank"],
     "heroScreens": [
       ["iphone-3", "A tank’s nitrate chart, with the target range shaded"],
       ["iphone-1", "A new test, with a color picker for nitrate"]
@@ -62,24 +64,13 @@
     "name": "Halfmoon",
     "tagline": "Paycheck Checker",
     "summary": "Log your shifts, and Halfmoon works out what your check should be. Then compare it with your pay stub, line by line.",
+    "short": "Log your shifts. See what your check should be, and what’s missing from it.",
     "appStore": "",
     "facts": [
-      [
-        "Price",
-        "Free"
-      ],
-      [
-        "Halfmoon Pro",
-        "$4.99 once, in the US"
-      ],
-      [
-        "Works on",
-        "iPhone, iPad, Mac and Apple Watch"
-      ],
-      [
-        "Account",
-        "None needed"
-      ]
+      ["Price", "Free"],
+      ["Halfmoon Pro", "$4.99 once, in the US"],
+      ["Works on", "iPhone, iPad, Mac and Apple Watch"],
+      ["Account", "None needed"]
     ],
     "colors": {
       "accent": "#7A2E5D",
@@ -88,6 +79,28 @@
       "panelDark": "#2B0F21",
       "ink": "#2B0F21",
       "inkDark": "#F7E1EA"
+    },
+    "macScreen": ["mac-1", "Halfmoon on a Mac: a check with $36.00 missing, line by line"],
+    "heroScreens": [
+      ["iphone-1", "A check with $36.00 missing, compared line by line"],
+      ["iphone-2", "What the check should be: $1,948.00 for six shifts, with a line for regular, night and on-call pay"]
+    ],
+    "screenshots": {
+      "iphone": [
+        "See what’s missing from your check: $36.00 missing, with the Night line marked",
+        "Know what your check should be: $1,948.00 for six shifts",
+        "Log a shift in seconds: start, end, break, missed meal and call-back",
+        "See which line is short: 36 night hours paid at $2.00 instead of $3.00",
+        "Every shift in one list: six shifts of 12 hours",
+        "Know what’s still open: a check with $36.00 to ask about"
+      ],
+      "mac": [
+        "See which line is short: a check in a Mac window, line by line",
+        "Your check, worked out: the missing amount, and the next check beside it",
+        "Every shift in one list, with the sidebar",
+        "Your pay rules, with their sources: hourly rate, pay period and overtime",
+        "Know what’s still open: amounts received later and still missing"
+      ]
     }
   },
   {
@@ -95,24 +108,13 @@
     "name": "Sandstep",
     "tagline": "Residency Day Log",
     "summary": "Keeps a record of which state you were in on each day of the year, with your proof next to it, and counts the days for you.",
+    "short": "Know which state you were in, every day of the year, with the proof next to it.",
     "appStore": "",
     "facts": [
-      [
-        "Price",
-        "Free"
-      ],
-      [
-        "Sandstep Plus",
-        "$4.99 once, in the US"
-      ],
-      [
-        "Works on",
-        "iPhone, iPad, Mac and Apple Watch"
-      ],
-      [
-        "Account",
-        "None needed"
-      ]
+      ["Price", "Free"],
+      ["Sandstep Plus", "$4.99 once, in the US"],
+      ["Works on", "iPhone, iPad, Mac and Apple Watch"],
+      ["Account", "None needed"]
     ],
     "colors": {
       "accent": "#A65711",
@@ -121,6 +123,27 @@
       "panelDark": "#2E1A08",
       "ink": "#2E1A08",
       "inkDark": "#FFF0CF"
+    },
+    "macScreen": ["mac-1", "Sandstep on a Mac: 131 of 183 days in New York, and the days in each state"],
+    "heroScreens": [
+      ["iphone-1", "131 of 183 days in New York, with 52 days to spare"],
+      ["iphone-2", "New York up close: 52 days to spare, the days by month and the rule in plain words"]
+    ],
+    "screenshots": {
+      "iphone": [
+        "The days in each state, counted for you: 131 of 183 days in New York",
+        "Know how many days are left: New York by month, and its rule in plain words",
+        "Every day of the year: a calendar with the letters of each day’s state",
+        "Proof next to the day: receipts in a list by month",
+        "Plan the rest of the year: what the count will be on December 31",
+        "A report for your tax person: the states and details to put in it"
+      ],
+      "mac": [
+        "Where you stand, at a glance: the count in a Mac window",
+        "Every day of the year: the calendar with the sidebar",
+        "Plan the rest of the year: planned stays and the count on December 31",
+        "A report for your tax person: states, places and spreadsheets"
+      ]
     }
   }
 ]

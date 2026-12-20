@@ -26,6 +26,7 @@ DRAFTS = [Path(folder).expanduser().resolve() for flag, folder in zip(sys.argv, 
 OUT = ROOT / ("preview" if DRAFTS else "docs")
 DEVICES = {"iphone": ("iPhone", 880, 1912), "ipad": ("iPad", 1120, 1493), "mac": ("Mac", 1800, 1125), "watch": ("Watch", 416, 496)}
 SCREEN = (972, 2116)
+WINDOW = (1600, 1126)  # of a Mac window without its desktop
 YEAR = 2026  # of the copyright line
 PLACEHOLDER = re.compile(r"\[[A-Z][A-Z ]+\]")
 
@@ -44,6 +45,8 @@ ICONS = {  # drawn for this site, 24 × 24
     "overview": '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8 9.5h8M8 14h5"/>',
     "support": '<path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-.9 0-1.800-.1-2.600-.3L5 20.200l.8-3.700c-1.500-1.300-2.300-3.200-2.300-5.300C3.500 7.200 7.300 4 12 4Z"/>',
     "privacy": '<rect x="5" y="10.500" width="14" height="9.500" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',
+    "once": '<circle cx="12" cy="12" r="8.500"/><path d="M14.600 9.300c-.5-.9-1.500-1.400-2.600-1.400-1.500 0-2.700.8-2.700 2s1.100 1.700 2.700 2.100 2.700.9 2.700 2.100-1.200 2-2.700 2c-1.200 0-2.200-.5-2.700-1.500M12 6.400v11.200"/>',
+    "devices": '<rect x="3" y="5" width="13" height="9.500" rx="2"/><path d="M6.500 18h6"/><rect x="15.500" y="9.500" width="5.500" height="10" rx="1.800" fill="var(--card)"/>',
     "auto": '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>',
     "light": '<circle cx="12" cy="12" r="4"/><path d="M12 2.800v2M12 19.200v2M2.800 12h2M19.200 12h2M5.500 5.500l1.400 1.400M17.100 17.100l1.400 1.400M18.500 5.500l-1.400 1.400M6.900 17.100l-1.400 1.400"/>',
     "dark": '<path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z"/>',
@@ -159,32 +162,35 @@ def phone(app, root, screen, alt, lazy=True):
             f'width="{SCREEN[0]}" height="{SCREEN[1]}"{" loading=lazy" if lazy else ""}></div>')
 
 
+def art(app):
+    file = folders[app["slug"]] / "art.html"
+    return f'<div class="art" aria-hidden="true">{file.read_text("utf-8") if file.exists() else ""}</div>'
+
+
 def panel(app, root, home):
-    """The large panel of an app: a card on the home page that grows into the top of the app's page."""
-    folder = folders[app["slug"]]
-    art = (folder / "art.html").read_text("utf-8") if (folder / "art.html").exists() else ""
+    """The large panel of an app: a card on the home page that grows into the top of the app's page. Every app's has the
+    same size and the same parts."""
     phones = "".join(phone(app, root, screen, "" if home else alt, lazy=False) for screen, alt in app.get("heroScreens", []))
     title = "h2" if home else "h1"
-    soon = "" if app.get("appStore") else '<p class="soon">Coming soon to the App Store</p>'
     if home:
-        action = f'{soon}<span class="button">See {esc(app["name"])}</span>'
+        action = f'<span class="button">See {esc(app["name"])}</span>'
     elif app.get("appStore"):
         action = f'<a class="button" href="{esc(app["appStore"])}">View on the App Store</a>'
     else:
-        action = soon
+        action = ""
     if phones:
         phones = f'<div class="phones">{phones}</div>'
-    inner = f"""<div class="art" aria-hidden="true">{art}</div>
+    inner = f"""{art(app)}
 <div class="words">
 <img class="app-icon" src="{root}{app['slug']}/icon.png" alt="" width="512" height="512">
 <{title} class="app-name">{esc(app['name'])}</{title}>
 <p class="tagline">{esc(app['tagline'])}</p>
-<p class="summary">{esc(app['summary'])}</p>
+<p class="summary">{esc(app['short'] if home and app.get('short') else app['summary'])}</p>
 {action}
 </div>
 {phones}"""
     if home:
-        return f'<li class="holder"><a class="panel app-{app["slug"]}" href="{app["slug"]}/">{inner}</a></li>'
+        return f'<li class="holder"><a class="panel tile app-{app["slug"]}" href="{app["slug"]}/">{inner}</a></li>'
     return f'<div class="holder"><div class="panel app-{app["slug"]}">{inner}</div></div>'
 
 
@@ -288,13 +294,44 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
     target.write_text(text, "utf-8")
 
 
+def desktop():
+    """A Mac's desktop with the apps' windows. The Dock is made of radio buttons, so arrow keys work, and it needs no
+    JavaScript. colors() writes the rules that show the window of the chosen app."""
+    shown = [a for a in apps if a.get("macScreen")]
+    if not shown:
+        return ""
+    walls = "".join(f'<div class="wall app-{a["slug"]}">{art(a)}</div>' for a in shown)
+    names = "".join(f'<b class="app-{a["slug"]}">{esc(a["name"])}</b>' for a in shown)
+    windows = "".join(f'<img class="window app-{a["slug"]}" src="{a["slug"]}/screens/{a["macScreen"][0]}.jpg" alt="{esc(a["macScreen"][1])}" width="{WINDOW[0]}" height="{WINDOW[1]}" loading="lazy">' for a in shown)
+    dock = "".join(
+        f'<label><input type="radio" name="dock" value="{a["slug"]}" autocomplete="off"{"" if n else " checked"}>'
+        f'<img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><span class="tip">{esc(a["name"])}</span></label>' for n, a in enumerate(shown))
+    menus = "".join(f"<span>{menu}</span>" for menu in ("File", "Edit", "View", "Window", "Help"))
+    return f"""<section class="mac" aria-labelledby="mac">
+<div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with a sidebar, menus and keyboard shortcuts. Open one from the Dock.</p></div>
+<div class="desktop">{walls}<div class="menus" aria-hidden="true"><span class="names">{names}</span>{menus}<span class="clock">9:41</span></div>
+<div class="windows">{windows}</div>
+<fieldset class="dock glass"><legend class="hidden">The app on the desktop</legend>{dock}</fieldset></div>
+</section>"""
+
+
+PROMISES = [  # True for every app here. Check them when an app is added or changed.
+    ("once", "Pay once, or not at all", "Every app is free to use. Pro or Plus is $4.99 once, in the US, and works with Family Sharing. No subscriptions."),
+    ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what you log."),
+    ("devices", "On all your devices", "Every app is made for iPhone, iPad, Mac and Apple Watch. Buy its Pro or Plus on one, and it’s on the others, too."),
+]
+
+
 def home():
     rows = "".join(
         f'<div class="links app-{a["slug"]}"><img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><h3>{esc(a["name"])}</h3>'
         f'<a href="{a["slug"]}/support/">Support{icon("next")}</a><a href="{a["slug"]}/privacy/">Privacy Policy{icon("next")}</a>'
         f'<a href="{a["slug"]}/terms/">Terms of Use{icon("next")}</a></div>' for a in apps)
+    promises = "".join(f'<li class="card">{icon(shape)}<h3>{title}</h3><p>{text}</p></li>' for shape, title, text in PROMISES)
     body = f"""<div class="large-title"><h1>{esc(site['title'])}</h1><p>{esc(site['intro'])}</p></div>
 <ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>
+{desktop()}
+<section class="promises" aria-labelledby="promises"><h2 id="promises">The same in every app</h2><ul>{promises}</ul></section>
 <section class="help"><h2>Help, privacy and terms</h2><div class="list">{rows}</div></section>"""
     page("", site["title"], site["intro"], body)
 
@@ -326,6 +363,8 @@ def colors():
 }}
 .panel.app-{slug} {{ view-transition-name: {slug}-panel; }}
 .app-{slug} .app-icon {{ view-transition-name: {slug}-icon; }}
+.desktop:has([value={slug}]:checked) :is(.wall, .window, b).app-{slug} {{ --on: 1; }}
+.desktop:has([value={slug}]:checked) .window.app-{slug} {{ visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }}
 """)
         own = folders[slug] / "style.css"
         if own.exists():

@@ -29,7 +29,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 ## Add an app
 
 1. Copy the entry in `apps.json` and change it. `slug` becomes the address: `/<slug>/`, `/<slug>/privacy/`, `/<slug>/support/` and `/<slug>/terms/`.
-2. Make `apps/<slug>/` with the files from the table. Pictures are JPEG: iPhone 880 × 1912, iPad 1120 × 1493, Mac 1800 × 1125, Watch 416 × 496. `heroScreens` and `{screen: …}` use pictures of the screen alone, 972 × 2116, in `screens/`.
+2. Make `apps/<slug>/` with the files from the table. Pictures are JPEG: iPhone 880 × 1912, iPad 1120 × 1493, Mac 1800 × 1125, Watch 416 × 496. `heroScreens` and `{screen: …}` use pictures of the screen alone, 972 × 2116, in `screens/`. `short` is the line on the home page's card, and `macScreen` the window on the home page's Mac desktop: 1600 × 1126, also in `screens/`. Every app gets a card of the same size, in the order of `apps.json`.
 3. In `details.md`, `## Title {screen: name}` makes a large section with a picture, `## Title {plan: price}` a price card, and a plain `## Title` a small card. What the app isn't, such as "A logbook, not a vet", is a small card with a sentence instead of a list, next to the features it's about.
 4. `python3 build.py`. It stops when a link leads nowhere, a page loads something from another server, a picture has no alt text, a link or button has no words, or an app's colors are hard to read.
 
@@ -53,10 +53,10 @@ Never change the `slug` of a released app: the app and App Store Connect link to
 
 ## Halfmoon and Sandstep
 
-Their privacy, support and terms texts come from `website/` in their own repositories: copy them after a change there. `details.md` and the entries in `apps.json` are kept here. Neither has pictures yet.
+Their privacy, support and terms texts come from `website/` in their own repositories: copy them after a change there. `details.md` and the entries in `apps.json` are kept here. Their pictures are made from copies of the apps with sample data: nothing in them is a real person's.
 
 ## Waterline
 
 Its texts and pictures come from the Waterline repository. After a change there, run `tools/import-waterline.sh`, then `python3 build.py`. `details.md` is written here, from the App Store description.
 
-When it's in the App Store, put the address in `appStore` in `apps.json`. Until then the page says "Coming soon to the App Store".
+When it's in the App Store, put the address in `appStore` in `apps.json`. Until then the page shows no App Store button and says nothing about it. The other two apps work the same way.

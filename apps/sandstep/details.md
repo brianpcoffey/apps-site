@@ -1,10 +1,10 @@
-## Your days, logged
+## Your days, logged {screen: iphone-3}
 
 - Your iPhone notices when you're in another state, if you let it, and you can log by hand
 - Every day shows why it counts where it does
 - Corrections keep what was there before
 
-## See where you stand
+## See where you stand {screen: iphone-2}
 
 - The days in each state this year, and how many are left before a limit you follow
 - A reminder in the evening when today has no record
@@ -14,7 +14,7 @@
 
 Sandstep can't tell you where you're a resident. Ask a tax professional.
 
-## Keep the proof
+## Keep the proof {screen: iphone-4}
 
 - Photos, receipts, files and notes next to the day they belong to
 - A report for the person who does your taxes

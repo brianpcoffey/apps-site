@@ -111,12 +111,15 @@ footer .mail { margin-left: auto; }
 /* ---- Home ---- */
 
 .large-title { padding: 12px 0 26px; }
+.home .large-title { padding: 6px 0 32px; text-align: center; }
+.home .large-title h1 { font-size: clamp(2.8rem, 2rem + 4vw, 4.6rem); letter-spacing: -.04em; }
+.home .large-title p { font-size: clamp(1.15rem, 1.05rem + .6vw, 1.5rem); }
 .large-title h1, .text h1 { font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem); font-weight: 750; letter-spacing: -.03em; }
 .large-title p { color: var(--text-2); font-size: 1.12rem; margin-top: 8px; }
-.apps { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+/* Every app gets the same card: one below the other, or side by side where there's room for all of them. */
+.apps { display: grid; gap: var(--gap); }
+@media (min-width: 1000px) { .apps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
 .holder { container-type: inline-size; }
-/* An app with pictures takes the whole row. The ones without share the next. */
-.apps .holder:has(.phones) { grid-column: 1 / -1; }
 
 .panel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: 100%; border-radius: 36px; background: var(--panel); color: var(--ink); text-decoration: none; transition: scale .5s var(--bouncy); }
 a.panel:active { scale: .98; }
@@ -127,12 +130,23 @@ a.panel:active { scale: .98; }
 .panel:not(:has(.phones)) .words { padding-bottom: 30px; }
 .tagline { font-size: 1.25rem; font-weight: 600; margin-top: 6px; }
 .summary { margin-top: 14px; max-width: 46ch; }
-.soon { margin-top: 18px; font-weight: 600; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; margin-top: 24px; border-radius: 99px; background: var(--fill); color: #FFFFFF; font-weight: 600; text-decoration: none; transition: scale .5s var(--bouncy), filter .2s; }
 .button:active { scale: .95; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 36px 26px 0; height: 360px; margin-top: auto; }
 .phones .phone { width: 46%; max-width: 210px; }
 .phones .phone:nth-child(2) { margin-top: 44px; }
+
+/* The card on the home page: everything in the middle, and one phone that stands in front of the drawing. */
+@container (max-width: 759px) {
+  .tile .words { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 38px 24px 0; }
+  .tile .app-name { font-size: clamp(2.3rem, 11cqi, 2.900rem); margin-top: 18px; }
+  .tile .tagline { margin-top: 4px; }
+  .tile .summary { max-width: 30ch; min-height: 3em; margin-top: 10px; }
+  .tile .button { margin-top: 16px; min-height: 46px; padding: 0 22px; }
+  .tile .phones { height: 390px; padding: 34px 0 0; }
+  .tile .phone { width: 236px; max-width: 64%; }
+  .tile .phone:nth-child(2) { display: none; }
+}
 
 .phone { flex: none; padding: 2.6%; border-radius: 13.5% / 6.4%; background: #0B0B0C; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 18px 44px rgb(0 0 0 / .28); }
 .phone { padding: clamp(5px, .5vw, 8px); }
@@ -150,7 +164,46 @@ a.panel:active { scale: .98; }
   .phones .phone:nth-child(2) { margin-top: 96px; }
 }
 
-.help { margin-top: 56px; }
+/* ---- A Mac's desktop, with the apps' windows and a Dock ---- */
+
+.lead { max-width: 34rem; margin: 0 auto; text-align: center; }
+.lead h2, .promises h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); font-weight: 750; letter-spacing: -.035em; }
+.lead p { color: var(--text-2); font-size: 1.15rem; margin-top: 12px; }
+.mac { margin-top: clamp(72px, 10vw, 120px); }
+.desktop { container-type: inline-size; position: relative; isolation: isolate; overflow: hidden; margin-top: 34px; border-radius: clamp(18px, 2.600vw, 30px); padding: calc(26px + 2.2%) 0 calc(58px + 4.500%); box-shadow: 0 0 0 .5px var(--line); }
+.wall { position: absolute; z-index: -2; inset: 0; background: var(--panel); opacity: var(--on, 0); }
+.wall .art { height: 46%; z-index: auto; }
+.menus { position: absolute; inset: 0 0 auto; display: flex; gap: 20px; align-items: center; height: 26px; padding: 0 16px; font-size: .78rem; background: light-dark(rgb(255 255 255 / .34), rgb(0 0 0 / .28)); color: light-dark(#14171A, #F3F4F6); }
+.names { display: grid; justify-items: start; }
+.names b { grid-area: 1 / 1; opacity: var(--on, 0); font-weight: 700; }
+.clock { margin-left: auto; font-variant-numeric: tabular-nums; }
+.windows { display: grid; justify-items: center; }
+.window { --on: 0; grid-area: 1 / 1; width: 76%; border-radius: 1.500cqi; box-shadow: 0 0 0 .5px rgb(0 0 0 / .28), 0 2.200cqi 5.500cqi rgb(0 0 0 / .34); opacity: var(--on); visibility: hidden; transform-origin: 50% 108%; }
+/* Space for the icons when they grow, so the Dock doesn't push anything. */
+.dock { --icon: clamp(44px, 6cqi, 66px); position: absolute; left: 50%; bottom: 12px; translate: -50% 0; display: flex; align-items: flex-end; gap: 10px; height: calc(var(--icon) + 18px); border: 0; padding: 7px 10px 11px; border-radius: calc(var(--icon) * .36); }
+.dock label { position: relative; flex: none; width: calc(var(--icon) * var(--mag, 1)); cursor: pointer; }
+.dock label img { width: 100%; border-radius: 22.5%; box-shadow: 0 2px 7px rgb(0 0 0 / .2); }
+.dock input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* The dot under the app that's open. */
+.dock label::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: 0; }
+.dock label:has(:checked)::after { opacity: .8; }
+.dock label:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 22.5%; }
+.tip { position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; padding: 4px 12px; border-radius: 99px; background: var(--card); color: var(--text); font-size: .82rem; font-weight: 500; box-shadow: 0 2px 10px rgb(0 0 0 / .2); opacity: 0; pointer-events: none; }
+.dock label:has(:focus-visible) .tip { opacity: 1; }
+@media (hover: hover) { .dock label:hover .tip { opacity: 1; } }
+@container (max-width: 640px) {
+  .window { width: 93%; }
+  .menus span:not(.names, .clock) { display: none; }
+}
+
+.promises { margin-top: clamp(72px, 10vw, 120px); text-align: center; }
+.promises ul { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 34px; }
+.promises .card { padding: 34px 28px; border: 0; }
+.promises .i { width: 40px; height: 40px; stroke-width: 1.500; color: var(--text); }
+.promises h3 { font-size: 1.25rem; margin-top: 14px; }
+.promises .card p { color: var(--text-2); margin-top: 8px; }
+
+.help { margin-top: clamp(72px, 10vw, 120px); }
 .help h2, .section-head h2 { font-size: 1.5rem; font-weight: 700; }
 .list { background: var(--card); border-radius: 26px; margin-top: 16px; overflow: hidden; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 20px; }
@@ -302,7 +355,20 @@ a.panel:active { scale: .98; }
   }
   html { scroll-behavior: smooth; }
   /* While one page turns into another, the water holds still: redrawing it in every frame made the change stutter. */
-  html:active-view-transition :is(.wave, .bubbles i) { animation-play-state: paused; }
+  html:active-view-transition .art * { animation-play-state: paused; }
+  /* The first time, the cards land one after another, like the icons on a Home Screen. */
+  .fresh .apps > * { animation: lands .95s var(--bouncy) backwards; }
+  .fresh .apps > :nth-child(2) { animation-delay: .07s; }
+  .fresh .apps > :nth-child(3) { animation-delay: .14s; }
+  .fresh .large-title { animation: lands .8s var(--smooth) backwards; }
+  /* A window opens out of the Dock and goes back into it. */
+  .window { transform: translateY(26%) scale(.24); transition: transform .34s cubic-bezier(.5, 0, .75, .3), opacity .16s .16s, visibility 0s .34s; }
+  .wall { transition: opacity .5s; }
+  .names b { transition: opacity .2s; }
+  .dock label { transition: width .28s var(--smooth); }
+  .dock.near label { transition-duration: .07s; transition-timing-function: linear; }
+  .dock .tip { transition: opacity .15s; }
+  .dock img.hops { animation: hops .62s; }
   /* Moved by site.js. While that happens the old page stays behind, where it was scrolled to. */
   .page.leaving { position: fixed; left: 0; right: 0; pointer-events: none; }
   .moving { overflow-x: clip; }
@@ -321,6 +387,12 @@ a.panel:active { scale: .98; }
   .theming::view-transition-old(root), .theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 }
 @keyframes appear { from { opacity: 0; } }
+@keyframes lands { from { transform: translateY(70px) scale(.93); opacity: 0; } 35% { opacity: 1; } }
+@keyframes hops { 0%, 62%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 30% { transform: translateY(-46%); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } 80% { transform: translateY(-12%); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } }
+/* What the words and phones of a card do while it grows: a copy of the old ones fades over the new. */
+.ghost { position: fixed; z-index: 2; pointer-events: none; }
+.ghost .panel { background: none; }
+.ghost .art { visibility: hidden; }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { transform: translateY(110px) scale(.93); } }
 @keyframes drift { to { translate: 0 var(--far, -26px); } }

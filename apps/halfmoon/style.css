@@ -1,0 +1,24 @@
+/* Halfmoon's panel: the circle from its icon, cut by a level line. What was earned rises above the line, and its other half
+   comes down to meet it, so the two halves always match. With Reduce Motion the moon stands still. */
+.app-halfmoon .art { --level: 46%; --moon: 310px; --x: 50%; }
+.app-halfmoon .ground { position: absolute; inset: auto 0 0; height: var(--level); background: var(--fill); }
+.app-halfmoon .level { position: absolute; left: 0; right: 0; bottom: calc(var(--level) - 2px); height: 4px; background: #FFFFFF; }
+.app-halfmoon .moon { position: absolute; left: var(--x); bottom: var(--level); width: var(--moon); translate: -50% 0; }
+.app-halfmoon .moon i { position: absolute; left: 0; width: 100%; height: calc(var(--moon) / 2); overflow: hidden; }
+.app-halfmoon .moon i::before { content: ""; position: absolute; left: 0; width: 100%; height: 200%; border-radius: 50%; }
+.app-halfmoon .moon i:first-child { bottom: 0; }
+.app-halfmoon .moon i:first-child::before { top: 0; background: var(--fill); }
+.app-halfmoon .moon i:last-child { top: 0; }
+.app-halfmoon .moon i:last-child::before { bottom: 0; background: #F7E1EA; }
+.app-halfmoon.tile .art { height: 330px; }
+@container (min-width: 760px) {
+  div.app-halfmoon .art, a.app-halfmoon .art { height: 210px; --level: 48%; --moon: 176px; --x: 25%; }
+}
+/* On the Mac's desktop it stands next to the window. */
+.wall.app-halfmoon .art { height: 60%; --level: 42%; --moon: 30cqi; --x: 91%; }
+@media (prefers-reduced-motion: no-preference) {
+  .app-halfmoon .moon i::before { animation: moon-rises 1.5s var(--smooth) both, moon-breathes 7s 1.5s ease-in-out infinite alternate; }
+  .app-halfmoon .moon i:last-child::before { --way: -1; }
+}
+@keyframes moon-rises { from { transform: translateY(calc(var(--way, 1) * 50%)); } }
+@keyframes moon-breathes { to { transform: translateY(calc(var(--way, 1) * 7%)); } }
