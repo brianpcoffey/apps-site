@@ -14,13 +14,13 @@ Sandstep is a record, not tax advice. It can't tell you where you're a resident.
 
 Location isn't always right, above all near a state line, in a plane, or when your phone is off or left at home. Check your days, and correct the ones that are wrong, before you rely on them or send them to anyone. No tax office has approved Sandstep, and I can't promise that one will accept its reports.
 
-## Free and Sandstep Plus
+## Free and Sandstep Pro
 
-Sandstep is free to use. Sandstep Plus is a single purchase, not a subscription, and it doesn't renew. The App Store shows the price in your currency before you buy. Plus works on every device with the same Apple Account, and with Family Sharing.
+Sandstep is free to use. Sandstep Pro is a single purchase, not a subscription, and it doesn't renew. The App Store shows the price in your currency before you buy. Pro works on every device with the same Apple Account, and with Family Sharing.
 
 ## Refunds
 
-Apple sells Sandstep Plus, takes the payment and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). I can't see or refund a payment myself. After a refund, Plus turns off and nothing is deleted: logging goes on, and all of your proof stays readable.
+Apple sells Sandstep Pro, takes the payment and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). I can't see or refund a payment myself. After a refund, Pro turns off and nothing is deleted: logging goes on, and all of your proof stays readable.
 
 ## Your records
 

@@ -20,16 +20,16 @@ Only you, and the people you send a report to. Your days are on your devices. Ap
 No. It counts days. States look at more than that, so ask a tax professional.
 
 
-## Sandstep Plus
+## Sandstep Pro
 
 **Is it a subscription?**
 No. You pay once, and nothing renews.
 
 **Can I get a refund?**
-Apple sells Sandstep Plus and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Plus turns off and nothing you logged is deleted.
+Apple sells Sandstep Pro and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Pro turns off and nothing you logged is deleted.
 
-**I bought Plus on another device. How do I get it here?**
-Open Settings › Sandstep Plus › Restore Purchases, signed in with the same Apple Account. Family Sharing members get Plus too.
+**I bought Pro on another device. How do I get it here?**
+Open Settings › Sandstep Pro › Restore Purchases, signed in with the same Apple Account. Family Sharing members get Pro too.
 
 ## Accessibility
 

@@ -20,7 +20,7 @@ Automatic logging is your choice, and Sandstep works without it.
 ## Where your data lives
 
 - **On your device.** Your days, places, notes, photos, receipts and files are stored on your iPhone, iPad or Mac. Your iPhone sends your Apple Watch a short summary (the days for each state, and where today counts) over Apple's connection between the two, and the Watch sends back where you say you are.
-- **In your iCloud, if you turn on sync.** This version of Sandstep doesn't sync yet. Once it does, with Sandstep Plus, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
+- **In your iCloud, if you turn on sync.** This version of Sandstep doesn't sync yet. Once it does, with Sandstep Pro, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
 - **In files you make.** Backups, reports and spreadsheets go where you save or send them. They aren't encrypted, so anyone who can open your files can read where you were. Sandstep also makes a backup on your device once a week and keeps the last four.
 
 ## Photos
@@ -29,7 +29,7 @@ Find Photos looks through the photos you allow, on your device, for ones taken o
 
 ## Deleting your data
 
-Delete a day's record or a proof in Sandstep. Under Settings › Delete Data you can delete all places, everything before a day, or the whole log. Backups in the Files app stay until you delete them there. With Plus sync, what you delete also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Plus sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
+Delete a day's record or a proof in Sandstep. Under Settings › Delete Data you can delete all places, everything before a day, or the whole log. Backups in the Files app stay until you delete them there. With Pro sync, what you delete also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
 
 ## What Sandstep does not do
 
@@ -40,7 +40,7 @@ Delete a day's record or a proof in Sandstep. Under Settings › Delete Data you
 
 ## Purchases
 
-Purchases are handled by Apple through the App Store. I receive standard, anonymous sales reports from Apple. These don't identify you. Sandstep asks Apple, on your device, whether you own Sandstep Plus.
+Purchases are handled by Apple through the App Store. I receive standard, anonymous sales reports from Apple. These don't identify you. Sandstep asks Apple, on your device, whether you own Sandstep Pro.
 
 ## When you write to me
 

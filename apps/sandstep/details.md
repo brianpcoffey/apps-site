@@ -24,12 +24,12 @@ Sandstep can't tell you where you're a resident. Ask a tax professional.
 - No account, no ads, no tracking
 - The state is worked out on your device, and your places stay on your devices
 
-## Without Plus {plan: Free}
+## Without Pro {plan: Free}
 
 - Logging without an end, for every state and year
 - One state with a limit, ten proofs, and a spreadsheet of all days
 
-## Sandstep Plus {plan: $4.99 once, in the US}
+## Sandstep Pro {plan: $4.99 once, in the US}
 
 - More than one limit, and all the proof you need
 - The PDF report and the planner
