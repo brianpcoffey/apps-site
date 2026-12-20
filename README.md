@@ -12,7 +12,8 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 
 | What | Where |
 |---|---|
-| Your name, support email, the site's address | `site.json`, the only place |
+| Your name, the site's address, and the email address for pages that belong to no app | `site.json` |
+| Each app's support address | `email` in `apps.json`. It needs a forwarding rule for the domain before it's published |
 | The list of apps: name, colors, price, pictures, App Store link | `apps.json` |
 | An app's features, privacy policy, support text and terms | `apps/<slug>/details.md`, `privacy.md`, `support.md`, `terms.md` |
 | The page about the site: cookies, accessibility, who makes it | `website.md` |
@@ -20,7 +21,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 | Optional: a drawing for its panel | `apps/<slug>/art.html` and `style.css` |
 | Look and motion for all apps | `assets/site.css`, `assets/site.js` |
 
-`[YOUR NAME]` and `[SUPPORT EMAIL]` in the texts are filled in from `site.json`. While one is missing, the pages show it in yellow and `python3 build.py --release` fails.
+`[YOUR NAME]` and `[SUPPORT EMAIL]` in the texts are filled in from `site.json` and, on an app's pages, the app's `email`. While one is missing, the pages show it in yellow and `python3 build.py --release` fails.
 
 ## How pages change
 

@@ -1,6 +1,7 @@
 [
   {
     "slug": "waterline",
+    "email": "waterline@brianpcoffey.com",
     "name": "Waterline",
     "tagline": "Aquarium Log",
     "summary": "Keeps your aquarium’s water tests in one calm, simple log. Tap the value that matches your test, and Waterline saves it, charts it, and tells you what needs attention and what to do about it.",
@@ -61,6 +62,7 @@
   },
   {
     "slug": "halfmoon",
+    "email": "halfmoon@brianpcoffey.com",
     "name": "Halfmoon",
     "tagline": "Paycheck Checker",
     "summary": "Log your shifts, and Halfmoon works out what your check should be. Then compare it with your pay stub, line by line.",
@@ -115,6 +117,7 @@
   },
   {
     "slug": "sandstep",
+    "email": "sandstep@brianpcoffey.com",
     "name": "Sandstep",
     "tagline": "Residency Day Log",
     "summary": "Keeps a record of which state you were in on each day of the year, with your proof next to it, and counts the days for you.",

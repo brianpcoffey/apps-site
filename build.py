@@ -236,7 +236,7 @@ def facts(app):
 # ---- Pages ----------------------------------------------------------------------------------------
 
 def page(path, title, description, body, app=None, tab=None, bar_title=""):
-    """Writes docs/<path>/index.html. All links are relative, so the site also works in a folder of a domain."""
+    """Writes docs/<path>/index.html. An app's pages show the app's own email address. All links are relative, so the site also works in a folder of a domain."""
     root = "../" * len(Path(path).parts)
     left = f'<a class="back glass" href="{root}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
     address = f'{site["address"].rstrip("/")}/{path}'
@@ -289,6 +289,8 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
 </body>
 </html>
 """
+    if app and app.get("email"):
+        text = text.replace(esc(site["email"]), esc(app["email"]))
     target = OUT / path / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, "utf-8")
