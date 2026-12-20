@@ -216,6 +216,25 @@ function setUp(page) {
     });
   }
 
+  // The clock in the menu bar shows the visitor's time, with the hours the way their device writes them.
+  const clock = page.querySelector('.clock');
+  if (clock) {
+    const { hourCycle } = new Intl.DateTimeFormat([], { hour: 'numeric' }).resolvedOptions();
+    const day = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hourCycle });
+    let next;
+    const tick = () => {
+      const now = new Date();
+      clock.querySelector('.date').textContent = day.format(now).replace(',', '');
+      clock.querySelector('.time').textContent = time.format(now);
+      clearTimeout(next);
+      next = setTimeout(tick, 60_000 - now % 60_000 + 20);
+    };
+    tick();
+    // A page in the background may sleep past its minute.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); }, { signal });
+    signal.addEventListener('abort', () => clearTimeout(next));
+  }
+
   // Support: copy the address, for anyone without a mail app.
   const mail = page.querySelector('.text.support a[href^="mailto:"]');
   if (mail && navigator.clipboard) {

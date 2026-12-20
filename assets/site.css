@@ -47,15 +47,20 @@ main:focus { outline: none; }
 main { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: calc(env(safe-area-inset-top) + 84px) var(--side) 72px; flex: 1; }
 /* The bottom, as on apple.com: a hairline and one quiet row. */
 footer { width: 100%; max-width: calc(1120px + 2 * var(--side)); margin: 0 auto; padding: 0 var(--side) 34px; color: var(--text-2); font-size: .76rem; line-height: 1.45; }
-footer .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-top: 8px; border-top: 1px solid var(--line); }
-footer nav { display: flex; flex-wrap: wrap; }
+/* Three even parts: who, the pages, and the address. The middle one is in the middle of the page, whatever is next to it. */
+footer .line { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 28px; padding-top: 8px; border-top: 1px solid var(--line); }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; }
 footer nav a { position: relative; padding: 0 12px; }
-footer nav a:first-child { padding-left: 0; }
 footer nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; height: 1.1em; translate: 0 -50%; border-left: 1px solid var(--line); }
 footer a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; text-decoration: none; }
 footer a:hover, footer nav a[aria-current] { color: var(--text); }
 footer a:hover { text-decoration: underline; }
-footer .mail { margin-left: auto; }
+footer .mail { justify-self: end; }
+@media (max-width: 919px) {
+  footer .line { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-top: 12px; }
+  footer nav { order: -1; }
+  footer .mail { justify-self: center; }
+}
 
 /* ---- Liquid Glass: only for the bar, the tabs and floating controls ---- */
 
@@ -176,7 +181,8 @@ a.panel:active { scale: .98; }
 .menus { position: absolute; inset: 0 0 auto; display: flex; gap: 20px; align-items: center; height: 26px; padding: 0 16px; font-size: .78rem; background: light-dark(rgb(255 255 255 / .34), rgb(0 0 0 / .28)); color: light-dark(#14171A, #F3F4F6); }
 .names { display: grid; justify-items: start; }
 .names b { grid-area: 1 / 1; opacity: var(--on, 0); font-weight: 700; }
-.clock { margin-left: auto; font-variant-numeric: tabular-nums; }
+.clock { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.date:not(:empty) { margin-right: .5em; }
 .windows { display: grid; justify-items: center; }
 .window { --on: 0; grid-area: 1 / 1; width: 76%; border-radius: 1.500cqi; box-shadow: 0 0 0 .5px rgb(0 0 0 / .28), 0 2.200cqi 5.500cqi rgb(0 0 0 / .34); opacity: var(--on); visibility: hidden; transform-origin: 50% 108%; }
 /* Space for the icons when they grow, so the Dock doesn't push anything. */
@@ -193,15 +199,16 @@ a.panel:active { scale: .98; }
 @media (hover: hover) { .dock label:hover .tip { opacity: 1; } }
 @container (max-width: 640px) {
   .window { width: 93%; }
-  .menus span:not(.names, .clock) { display: none; }
+  .menus > span:not(.names, .clock), .date { display: none; }
 }
 
 .promises { margin-top: clamp(72px, 10vw, 120px); text-align: center; }
-.promises ul { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 34px; }
+.promises ul { display: grid; gap: var(--gap); margin-top: 34px; }
+@media (min-width: 760px) { .promises ul { grid-template-columns: repeat(3, 1fr); } }
 .promises .card { padding: 34px 28px; border: 0; }
 .promises .i { width: 40px; height: 40px; stroke-width: 1.500; color: var(--text); }
 .promises h3 { font-size: 1.25rem; margin-top: 14px; }
-.promises .card p { color: var(--text-2); margin-top: 8px; }
+.promises .card p { color: var(--text-2); margin-top: 8px; text-wrap: balance; }
 
 .help { margin-top: clamp(72px, 10vw, 120px); }
 .help h2, .section-head h2 { font-size: 1.5rem; font-weight: 700; }
@@ -307,8 +314,6 @@ a.panel:active { scale: .98; }
   .card { padding: 32px 34px; }
 }
 @media (max-width: 759px) {
-  footer .line { flex-direction: column; align-items: flex-start; padding-top: 14px; }
-  footer .mail { margin-left: 0; }
   footer a { min-height: 44px; }  /* Room for a finger. */
   body:not(.home) footer { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
   body:not(.home) .back span { display: none; }

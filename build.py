@@ -309,16 +309,16 @@ def desktop():
     menus = "".join(f"<span>{menu}</span>" for menu in ("File", "Edit", "View", "Window", "Help"))
     return f"""<section class="mac" aria-labelledby="mac">
 <div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with a sidebar, menus and keyboard shortcuts. Open one from the Dock.</p></div>
-<div class="desktop">{walls}<div class="menus" aria-hidden="true"><span class="names">{names}</span>{menus}<span class="clock">9:41</span></div>
+<div class="desktop">{walls}<div class="menus" aria-hidden="true"><span class="names">{names}</span>{menus}<span class="clock"><span class="date"></span> <span class="time">9:41</span></span></div>
 <div class="windows">{windows}</div>
 <fieldset class="dock glass"><legend class="hidden">The app on the desktop</legend>{dock}</fieldset></div>
 </section>"""
 
 
 PROMISES = [  # True for every app here. Check them when an app is added or changed.
-    ("once", "Pay once, or not at all", "Every app is free to use. Pro or Plus is $4.99 once, in the US, and works with Family Sharing. No subscriptions."),
+    ("once", "Pay once, or not at all", "Every app is free to use. The paid version is $4.99 once, in the US, and works with Family Sharing. No subscriptions."),
     ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what you log."),
-    ("devices", "On all your devices", "Every app is made for iPhone, iPad, Mac and Apple Watch. Buy its Pro or Plus on one, and it’s on the others, too."),
+    ("devices", "On all your devices", "Every app is made for iPhone, iPad, Mac and Apple Watch. Buy the paid version on one, and it’s on the others, too."),
 ]
 
 
