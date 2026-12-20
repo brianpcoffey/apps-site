@@ -250,7 +250,10 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
         icon_links = f'<link rel="icon" href="{root}{app["slug"]}/icon-180.png"><link rel="apple-touch-icon" href="{root}{app["slug"]}/icon-180.png">'
         image = f'<meta property="og:image" content="{site["address"].rstrip("/")}/{app["slug"]}/icon.png">'
     else:
-        tab_bar, image = "", ""
+        tab_bar = ""
+        image = (f'<meta property="og:image" content="{site["address"].rstrip("/")}/assets/preview.png"><meta property="og:image:width" content="1200">'
+                 f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(" and ".join([", ".join(a["name"] for a in apps[:-1]), apps[-1]["name"]]))}">'
+                 f'<meta name="twitter:card" content="summary_large_image">')
         icon_links = f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">'
     legal = [("About This Website", "website/")]
     if app:
@@ -478,6 +481,7 @@ files["site.css"] += "\n" + colors()
 versions = {name: hashlib.sha256(text.encode()).hexdigest()[:8] for name, text in files.items()}
 for name, text in files.items():
     (OUT / "assets" / name).write_text(text, "utf-8")
+shutil.copy(ROOT / "assets" / "preview.png", OUT / "assets" / "preview.png")  # made by tools/preview.swift
 
 home()
 website()
@@ -499,7 +503,9 @@ urls = "".join(f"<url><loc>{base}/{'' if p == '.' else p + '/'}</loc></url>" for
 prefix = urlsplit(base).path + "/"
 (OUT / "404.html").write_text(
     f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>'
-    f'<link rel="stylesheet" href="{prefix}assets/site.css"><body class="home"><main id="main"><div class="large-title"><h1>Page not found</h1>'
+    f'<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F4F6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0E">'
+    f'<link rel="icon" href="{prefix}assets/icon.svg" type="image/svg+xml">'
+    f'<link rel="stylesheet" href="{prefix}assets/site.css?v={versions["site.css"]}"><script src="{prefix}assets/theme.js?v={versions["theme.js"]}"></script><body class="home"><main id="main"><div class="large-title"><h1>Page not found</h1>'
     f'<p><a href="{prefix}">See all apps</a></p></div></main></body></html>\n')
 # For GitHub Pages: serve the files as they are, under this domain.
 (OUT / ".nojekyll").write_text("")

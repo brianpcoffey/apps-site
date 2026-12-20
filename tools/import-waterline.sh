@@ -11,10 +11,26 @@ out="$(cd "$(dirname "$0")/.." && pwd)/apps/waterline"
 quality=80
 mkdir -p "$out/screens"
 
-# The texts, word for word. The Waterline repository stays their original.
-cp "$repo/Waterline build package/website/privacy-policy.md" "$out/privacy.md"
-cp "$repo/Waterline build package/website/support.md" "$out/support.md"
-cp "$repo/Waterline build package/website/terms.md" "$out/terms.md"
+# The texts, word for word. The Waterline repository stays their original. Nothing is copied unless all three are there,
+# and none of them is older than the website's own text: compare the date at the top, and bring the original up to date first.
+texts="$repo/Waterline build package/website"
+for pair in privacy-policy:privacy support:support terms:terms; do
+    original="$texts/${pair%%:*}.md"
+    copy="$out/${pair##*:}.md"
+    if [ ! -f "$original" ]; then
+        echo "Stopped, nothing was changed: $original is missing." >&2
+        exit 1
+    fi
+    if [ -f "$copy" ] && [ "$copy" -nt "$original" ] && ! cmp -s "$original" "$copy" && [ "${2:-}" != "--replace" ]; then
+        echo "Stopped, nothing was changed: the website's $(basename "$copy") was changed after the original." >&2
+        echo "Compare them, bring the original up to date, and run this again. --replace as the second argument skips this check." >&2
+        diff "$original" "$copy" >&2 || true
+        exit 1
+    fi
+done
+cp "$texts/privacy-policy.md" "$out/privacy.md"
+cp "$texts/support.md" "$out/support.md"
+cp "$texts/terms.md" "$out/terms.md"
 
 # The pictures with their captions, for the gallery. pro-screen-for-review.png is for Apple only.
 shrink() { # <device> <width>

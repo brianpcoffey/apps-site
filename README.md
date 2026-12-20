@@ -20,6 +20,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 | Its icon and pictures | `apps/<slug>/icon.png` (512), `icon-180.png`, `screens/`, `screenshots/<iphone, ipad, mac or watch>/1.jpg` … |
 | Optional: a drawing for its panel | `apps/<slug>/art.html` and `style.css` |
 | Look and motion for all apps | `assets/site.css`, `assets/site.js` |
+| The picture shown when someone shares the home page | `assets/preview.png`, made by `swift tools/preview.swift` from the icons and names. Run it again after an icon changed or an app was added |
 
 `[YOUR NAME]` and `[SUPPORT EMAIL]` in the texts are filled in from `site.json` and, on an app's pages, the app's `email`. While one is missing, the pages show it in yellow and `python3 build.py --release` fails.
 
