@@ -22,7 +22,7 @@ Lilac's dates are estimates from your logs and research averages. It isn't a met
 ## Private by design
 
 - No account, no ads, no tracking, no servers
-- Your log stays on your devices
+- Your log stays on your devices, and in your own iCloud only if you turn on sync
 - App Lock, and widgets that hide what they show
 
 ## Without Pro {plan: Free}
@@ -38,4 +38,5 @@ Lilac's dates are estimates from your logs and research averages. It isn't a met
 - Insights: cycle lengths and which symptoms come when
 - Temperature charts, and a PDF report for your doctor
 - Pregnancy week by week with your due date, the perimenopause summary, and app icons
+- iCloud Sync across your iPhone, iPad and Mac, if you turn it on
 - One payment, not a subscription. Buy once for iPhone, iPad, Mac and Apple Watch. Works with Family Sharing.

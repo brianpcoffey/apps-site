@@ -6,18 +6,18 @@ Lilac: Private Period Tracker ("Lilac") is made by [YOUR NAME]. This policy expl
 
 ## The short version
 
-Lilac collects no data. Your periods, symptoms and everything else you log stay on your devices. I can't see them, so I can't share them, sell them or hand them to anyone, whoever asks.
+Lilac collects no data. Your periods, symptoms and everything else you log stay on your devices, and in your own iCloud if you turn on sync. I can't see them, so I can't share them, sell them or hand them to anyone, whoever asks.
 
 ## Where your data lives
 
 - **On your device.** Everything you log is stored on your iPhone, iPad or Mac, in the app's own storage. Your iPhone and your Apple Watch send each other what you log and a short summary over Apple's connection between the two.
-- **In your iCloud, if sync is ever turned on.** This version of Lilac doesn't sync. If a later version does, your data would be stored in your private iCloud account using Apple's CloudKit, with health fields encrypted, protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I'd have no access to it.
-- **In Apple Health, if you turn that on.** You can import from Apple Health, and choose to save your periods there. Apple Health is on your device and under your control. Lilac never sends Health data anywhere else.
+- **In your iCloud, if you turn on sync.** iCloud Sync comes with Lilac Pro and is off until you turn it on in Settings. Then what you log is stored in your private iCloud account using Apple's CloudKit, with health fields encrypted, protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/), so your iPhone, iPad and Mac show the same log. I have no access to it. Turn it off and your log stays on the device; Lilac's copy in iCloud can be deleted in your device's iCloud storage settings.
+- **In Apple Health, if you turn that on.** You can import from Apple Health, and choose to save your periods there. Apple Health is on your device and under your control. What Lilac imports from Health stays on the device that imported it: it's never synced with iCloud, not even with sync on, and it isn't in device backups. Lilac never sends Health data anywhere else.
 - **In files you make.** Backups, spreadsheets and doctor's reports go where you save or send them. They aren't encrypted, so anyone who can open your files can read them.
 
 ## Consumer health data
 
-What you log in Lilac is health data. Some laws, such as Washington's My Health My Data Act, give you rights over consumer health data that a company collects. Lilac doesn't collect, share or sell any: it never leaves your devices unless you send it somewhere yourself. There's nothing about you on my side to request, correct or delete.
+What you log in Lilac is health data. Some laws, such as Washington's My Health My Data Act, give you rights over consumer health data that a company collects. Lilac doesn't collect, share or sell any: it never leaves your devices and your own iCloud unless you send it somewhere yourself. There's nothing about you on my side to request, correct or delete.
 
 ## Requests from anyone else
 
@@ -25,7 +25,7 @@ I have no copy of your log, so I can't give one to an employer, an insurer, a da
 
 ## Deleting your data
 
-Delete a day in Lilac, or choose Settings › Delete Data, and it's gone from the app on that device. Deleting the app removes what's on that device. Periods you saved to Apple Health stay there until you delete them in the Health app. Files you saved keep what's in them until you delete them.
+Delete a day in Lilac, or choose Settings › Delete Data, and it's gone from the app on that device, and with iCloud Sync on from iCloud and your other devices too. Deleting the app removes what's on that device. Periods you saved to Apple Health stay there until you delete them in the Health app. Files you saved keep what's in them until you delete them.
 
 ## What Lilac does not do
 
