@@ -321,9 +321,9 @@ def desktop():
 
 
 PROMISES = [  # True for every app here. Check them when an app is added or changed.
-    ("once", "Pay once, or not at all", "Every app is free to use. The paid version is $4.99 once, in the US, and works with Family Sharing. No subscriptions."),
+    ("once", "Pay once, or not at all", "Every app is free to use. The upgrade is a one-time $4.99 in the US, and it works with Family Sharing. No subscriptions."),
     ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what you log."),
-    ("devices", "On all your devices", "Every app is made for iPhone, iPad, Mac and Apple Watch. Buy the paid version on one, and it’s on the others, too."),
+    ("devices", "On all your devices", "Every app is made for iPhone, iPad, Mac and Apple Watch. Buy the upgrade on one, and it’s unlocked on the rest."),
 ]
 
 

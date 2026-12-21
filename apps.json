@@ -4,8 +4,8 @@
     "email": "waterline@brianpcoffey.com",
     "name": "Waterline",
     "tagline": "Aquarium Log",
-    "summary": "Keeps your aquarium’s water tests in one calm, simple log. Tap the value that matches your test, and Waterline saves it, charts it, and tells you what needs attention and what to do about it.",
-    "short": "Tap in a water test. See what needs attention, and what to do about it.",
+    "summary": "Keep your aquarium’s water tests in one calm, simple log. Tap the value that matches your test kit, and Waterline saves it, charts it, and tells you what needs attention and what to do about it.",
+    "short": "Log a water test in a few taps. See what needs attention and what to do about it.",
     "appStore": "",
     "facts": [
       ["Price", "Free"],
@@ -21,7 +21,7 @@
       "ink": "#0B2530",
       "inkDark": "#EAF7F6"
     },
-    "macScreen": ["mac-1", "Waterline on a Mac: three tanks, and the nitrate chart of the Living Room tank"],
+    "macScreen": ["mac-1", "Waterline on a Mac: three tanks, with the Living Room tank’s nitrate chart"],
     "heroScreens": [
       ["iphone-3", "A tank’s nitrate chart, with the target range shaded"],
       ["iphone-1", "A new test, with a color picker for nitrate"]
@@ -31,7 +31,7 @@
         "Log a full test in seconds: the New Test screen with pH, ammonia, nitrite and nitrate",
         "Can I add this fish? Fish Check for an angelfish, with two things to check first",
         "See every trend at a glance: a nitrate chart over three months",
-        "Cycle a new tank with confidence: the stages of a new tank and a chart of its last 12 days",
+        "Cycle a new tank with confidence: a new tank’s stages and a chart of its last 12 days",
         "All your tanks in one place: three tanks and their upcoming jobs",
         "Share results, get help fast: a card with a tank’s latest results",
         "Timers that keep running for you: a guided test with its timer on the Tanks screen",
@@ -64,7 +64,7 @@
         "A tank at a glance, with its last water change",
         "Fish Check for a neon tetra: no problems found",
         "A running ammonia timer",
-        "Logging a water change of 25%"
+        "Logging a 25% water change"
       ]
     }
   },
@@ -103,9 +103,9 @@
         "See which line is short: 36 night hours paid at $2.00 instead of $3.00",
         "Every shift in one list: six shifts of 12 hours",
         "Know what’s still open: a check with $36.00 to ask about",
-        "Check a stub in a minute: the gross pay from the stub, typed in",
+        "Check a stub in a minute: typing in the gross pay from a stub",
         "Your pay rules, set once: hourly rate, pay period and payday",
-        "Rules from official sources: overtime rules, each with the date it was read",
+        "Rules from official sources: overtime rules, each with the date it was last checked",
         "Private, with no account or server: App Lock, and amounts hidden from widgets"
       ],
       "ipad": [
@@ -122,7 +122,7 @@
         "Your check, worked out: the missing amount, and the next check beside it",
         "Every shift in one list, with the sidebar",
         "Your pay rules, with their sources: hourly rate, pay period and overtime",
-        "Know what’s still open: amounts received later and still missing"
+        "Know what’s still open: amounts paid later, and amounts still missing"
       ],
       "watch": [
         "A running shift: 3 hours and 12 minutes, with a button to end it",
@@ -136,8 +136,8 @@
     "email": "sandstep@brianpcoffey.com",
     "name": "Sandstep",
     "tagline": "Residency Day Log",
-    "summary": "Keeps a record of which state you were in on each day of the year, with your proof next to it, and counts the days for you.",
-    "short": "Know which state you were in, every day of the year, with the proof next to it.",
+    "summary": "Keep a record of which state you were in each day of the year, with your proof attached, and let Sandstep count the days for you.",
+    "short": "Know which state you were in every day of the year, with proof to back it up.",
     "appStore": "",
     "facts": [
       ["Price", "Free"],
@@ -153,31 +153,31 @@
       "ink": "#2E1A08",
       "inkDark": "#FFF0CF"
     },
-    "macScreen": ["mac-1", "Sandstep on a Mac: 131 of 183 days in New York, and the days in each state"],
+    "macScreen": ["mac-1", "Sandstep on a Mac: 131 of 183 days in New York, and the count for each state"],
     "heroScreens": [
       ["iphone-1", "131 of 183 days in New York, with 52 days to spare"],
-      ["iphone-2", "New York up close: 52 days to spare, the days by month and the rule in plain words"]
+      ["iphone-2", "New York up close: 52 days to spare, the days by month, and the rule in plain English"]
     ],
     "screenshots": {
       "iphone": [
         "The days in each state, counted for you: 131 of 183 days in New York",
-        "Know how many days are left: New York by month, and its rule in plain words",
-        "Every day of the year: a calendar with the letters of each day’s state",
-        "Proof next to the day: receipts in a list by month",
+        "Know how many days are left: New York by month, and its rule in plain English",
+        "Every day of the year: a calendar marked with each day’s state",
+        "Proof next to the day: receipts listed by month",
         "Plan the rest of the year: what the count will be on December 31",
-        "A report for your tax person: the states and details to put in it",
-        "Answer a day’s question in a tap: a new record says New Jersey, with two answers to choose",
+        "A report for your tax person: choosing the states and details to include",
+        "Answer a day’s question in a tap: a new record says New Jersey, with two answers to choose from",
         "Check in with one tap: you’re in New York, and today is logged",
-        "Each state’s rule, with its source: the states with a limit and their number of days"
+        "Each state’s rule, with its source: the states with a day limit, and how many days each allows"
       ],
       "ipad": [
         "The days in each state, counted for you, on iPad",
-        "Every day of the year: a calendar with the letters of each day’s state",
+        "Every day of the year: a calendar marked with each day’s state",
         "Know how many days are left: New York by month",
         "Plan the rest of the year: planned stays and the count",
-        "Proof next to the day: receipts and photos in a list by month, on iPad",
-        "A report for your tax person: the states and details to put in it",
-        "Answer a day’s question in a tap: a new record says New Jersey, with two answers"
+        "Proof next to the day: receipts and photos listed by month, on iPad",
+        "A report for your tax person: choosing the states and details to include",
+        "Answer a day’s question in a tap: a new record says New Jersey, with two answers to choose from"
       ],
       "mac": [
         "Where you stand, at a glance: the count in a Mac window",
@@ -188,7 +188,7 @@
       "watch": [
         "131 of 183 days in New York, 52 days to spare, and a button to log where you are",
         "Tell it where you are: Florida, New York or New Jersey",
-        "A day’s question, answered: today already counts for Florida, and it can count for both"
+        "A day’s question, answered: today already counts for Florida, and it can count for both states"
       ]
     }
   },
@@ -197,8 +197,8 @@
     "email": "lilac@brianpcoffey.com",
     "name": "Lilac",
     "tagline": "Private Period Tracker",
-    "summary": "Log your period in one tap, and Lilac shows when the next one is likely, as an honest range. Symptoms, fertility signs and patterns, with no account and nothing on a server.",
-    "short": "Log your period in one tap. See when the next one is likely, privately.",
+    "summary": "Log your period in one tap, and Lilac shows when the next one is likely to start, as an honest range. Track symptoms, fertility signs and patterns, with no account and nothing on a server.",
+    "short": "Log your period in one tap. See when the next one is likely to start, and keep it all private.",
     "appStore": "",
     "facts": [
       ["Price", "Free"],

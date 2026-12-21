@@ -1,29 +1,29 @@
 # About This Website
 
-_Last updated: December 19, 2026_
+_Last updated: December 21, 2026_
 
-This is the website of [YOUR NAME], who makes the apps on it. Each app has its own privacy policy, terms of use and support page. This page is about the website alone.
+This is the website of [YOUR NAME], the developer of the apps shown here. Each app has its own privacy policy, terms of use and support page. This page is about the website alone.
 
 ## What it collects
 
-Nothing. There are no analytics, ads, trackers, forms or accounts, and no page loads anything from another company. Since nothing is tracked, a browser's Do Not Track setting changes nothing.
+Nothing. There are no analytics, ads, trackers, forms or accounts, and no page loads anything from another company. Because nothing is tracked, there's nothing for your browser's Do Not Track setting to block.
 
-The site is hosted by GitHub Pages. GitHub may record visitors' IP addresses for security, as [its privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) explains. I don't see them.
+The site is hosted by GitHub Pages. GitHub may record visitors' IP addresses for security, as [its privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) explains. I never see them.
 
 ## Cookies
 
-There are none, which is why no banner asks about them. Two things stay in your own browser and are never sent anywhere:
+There are none, which is why you won't see a cookie banner. Your browser keeps two things for itself and never sends them anywhere:
 
 - **Light or dark.** If you pick one with the buttons at the top, your browser remembers it until you choose "Same as your device" or clear the site's data.
-- **Where you were on a page.** Your browser keeps it until you close the tab, so that going back takes you to the same place.
+- **Your place on a page.** Your browser remembers it until you close the tab, so the back button returns you to the same spot.
 
 ## When you write to me
 
-If you send an email, I get your address and whatever you write. I use it only to answer you and to fix the problem. Ask, and I delete it.
+If you email me, I see your address and whatever you write. I use it only to reply and to fix the problem, and I'll delete it whenever you ask.
 
 ## Accessibility
 
-Everyone should be able to use this site. It's built to work with a keyboard, a screen reader, larger text, more contrast and reduced motion, and it aims for level AA of the [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/). If something doesn't work for you, please tell me which page it is and what you use. I treat it as a bug.
+Everyone should be able to use this site. It's built to work with a keyboard, a screen reader, larger text, more contrast and reduced motion, and it aims to meet level AA of the [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/). If something doesn't work for you, please tell me which page it is and what you're using. I treat it as a bug.
 
 ## What the pages say
 
@@ -31,7 +31,7 @@ The pictures show the apps with made-up sample data. The site has no reviews, ra
 
 ## Pictures and names
 
-The texts, drawings and pictures here are © [YOUR NAME]. Please ask before you use them somewhere else. Apple, App Store, Apple Watch, iCloud, iPad, iPhone and Mac are trademarks of Apple Inc., which has nothing to do with this site.
+The text, drawings and pictures here are © [YOUR NAME]. Please ask before using them elsewhere. Apple, App Store, Apple Watch, iCloud, iPad, iPhone and Mac are trademarks of Apple Inc., which isn't affiliated with this site.
 
 ## Contact
 

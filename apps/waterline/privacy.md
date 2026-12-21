@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Waterline Privacy Policy
 
-_Last updated: December 19, 2026_
+_Last updated: December 21, 2026_
 
 Waterline: Aquarium Log ("Waterline") is made by [YOUR NAME]. This policy explains what happens to your information when you use the app.
 
@@ -15,9 +15,9 @@ Waterline collects no data. I can't see your tanks, tests or anything else you e
 
 ## Where your data lives
 
-- **On your device.** Everything you enter (tanks, test results, notes, photos, reminders) is stored on your iPhone, iPad or Mac. If you use the Apple Watch app, your iPhone sends your Watch a short summary of your tanks over Apple's connection between the two.
+- **On your device.** Everything you enter (tanks, test results, notes, photos, reminders) is stored on your iPhone, iPad or Mac. If you use the Apple Watch app, your iPhone sends your Watch a short summary of your tanks over Apple's own connection between them.
 - **In your iCloud, if you use Pro sync.** If you buy Waterline Pro and use iCloud sync, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
-- **In backup files.** Waterline saves a backup every week in its own folder on your device, which you can see in the Files app, and a copy in a folder you pick under Copy Backups To, if you pick one. Backups you export go wherever you choose to save them. Backup files aren't encrypted, so anyone who can open your files can read them. If you use Share Tank, the file has that tank's whole log with its photos, and goes only to the person you send it to.
+- **In backup files.** Waterline saves a backup every week to its own folder on your device, which you can see in the Files app. If you choose a folder under Copy Backups To, it saves a copy there too. Backups you export go wherever you choose to save them. Backup files aren't encrypted, so anyone who can open your files can read them. If you use Share Tank, the file contains that tank's entire log, including photos, and goes only to the person you send it to.
 
 ## Deleting your data
 
@@ -28,7 +28,7 @@ Delete a tank in Waterline, and everything in it is gone. With Pro sync, it also
 - No account or sign-in.
 - No analytics, tracking or advertising.
 - No selling or sharing of data with anyone.
-- No use of your location or contacts. Waterline only sees photos you choose to add or take with its camera, and they stay in your log. The app uses the date a photo was taken, and nothing else about it.
+- No use of your location or contacts. Waterline only sees photos you choose to add or take with its camera, and they stay in your log. The app reads only the date a photo was taken, nothing else about it.
 
 ## Purchases
 
@@ -36,19 +36,19 @@ Purchases are handled by Apple through the App Store. I receive standard, anonym
 
 ## When you write to me
 
-If you send an email, I get your address and whatever you write or attach. I use it only to answer you and to fix the problem, and I don't add you to any list. Ask, and I delete it.
+If you email me, I see your address and whatever you write or attach. I use it only to reply and to fix the problem, and I never add you to a mailing list. I'll delete your messages whenever you ask.
 
 ## Diagnostics
 
-If you choose to share analytics with app developers in your device settings, Apple may provide me anonymous crash reports and usage statistics. You can turn this off in Settings › Privacy & Security › Analytics & Improvements.
+If you choose to share analytics with app developers in your device settings, Apple may share anonymous crash reports and usage statistics with me. You can turn this off in Settings › Privacy & Security › Analytics & Improvements.
 
 ## This website
 
-This website has no analytics, cookies or tracking, so there's nothing to agree to first, and a browser's Do Not Track setting changes nothing. It's hosted by GitHub Pages, and GitHub may record visitors' IP addresses for security, as [its privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) explains. [About This Website](website.md) says what your own browser remembers.
+This website has no analytics, cookies or tracking, so there's nothing to consent to, and nothing for your browser's Do Not Track setting to block. It's hosted by GitHub Pages, and GitHub may record visitors' IP addresses for security, as [its privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) explains. [About This Website](website.md) explains what your browser remembers.
 
 ## Your rights
 
-Depending on where you live, you may have the right to see, correct or delete what someone holds about you. I hold nothing from the app. If you've written to me, I can show you your emails or delete them.
+Depending on where you live, you may have the right to see, correct or delete the information someone holds about you. I hold nothing from the app. If you've emailed me, I can send you copies of your messages or delete them.
 
 ## Children
 
