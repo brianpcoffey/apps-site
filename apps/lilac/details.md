@@ -1,7 +1,7 @@
 ## Log in seconds {screen: iphone-2}
 
-- One tap for a period or spotting, from the app, a widget, Control Center, Siri or your Apple Watch
-- Flow, pain, 40 symptoms, moods, temperature, ovulation tests, your pill, tags and notes
+- A period in one tap from the app, a widget or Control Center, by asking Siri, or in two taps on your Apple Watch
+- Flow, pain, 34 symptoms, moods, temperature, ovulation tests, your pill, tags and notes
 
 ## Honest predictions {screen: iphone-4}
 
