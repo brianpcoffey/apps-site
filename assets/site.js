@@ -134,7 +134,7 @@ function setUp(page) {
     signal.addEventListener('abort', () => seen.disconnect());
   }
 
-  // The panel: phones that turn to the pointer, and bubbles where you tap.
+  // The panel: phones that turn to the pointer.
   page.querySelectorAll('.panel').forEach(panel => {
     const phones = panel.querySelector('.phones');
     if (phones && matchMedia('(hover: hover)').matches && !calm.matches) {
@@ -146,25 +146,6 @@ function setUp(page) {
       }, { passive: true });
       panel.addEventListener('pointerleave', () => phones.classList.remove('turning'));
     }
-    if (panel.matches('a') || !panel.querySelector('.bubbles')) return;
-    panel.addEventListener('click', event => {
-      if (calm.matches) return;
-      const box = panel.getBoundingClientRect();
-      for (let i = 0; i < 6; i++) {
-        const bubble = document.createElement('span'), size = 7 + Math.random() * 15, side = (Math.random() - .5) * 70;
-        bubble.className = 'bubble';
-        bubble.setAttribute('aria-hidden', 'true');
-        bubble.style.setProperty('--wide', `${size}px`);
-        bubble.style.left = `${event.clientX - box.left - size / 2}px`;
-        bubble.style.top = `${event.clientY - box.top - size / 2}px`;
-        panel.append(bubble);
-        bubble.animate([
-          { transform: 'scale(.3)', opacity: 0 },
-          { transform: `translate(${side * .7}px, ${-20 - Math.random() * 30}px)`, opacity: 1, offset: .3 },
-          { transform: `translate(${side}px, ${-110 - Math.random() * 90}px)`, opacity: 0 }
-        ], { duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.2, .7, .4, 1)' }).finished.finally(() => bubble.remove());
-      }
-    });
   });
 
   // Water that can't be seen stands still.
@@ -433,7 +414,7 @@ function drawings(page) {
 function carryOn(times, page) {
   drawings(page).forEach((animation, part) => {
     if (times.get(part) != null) animation.currentTime = times.get(part);
-    else if (/settles|rises$/.test(animation.animationName) && animation.animationName !== 'bubble-rises') animation.finish();
+    else if (/settles|rises$/.test(animation.animationName)) animation.finish();
   });
 }
 

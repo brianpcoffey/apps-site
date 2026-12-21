@@ -1,47 +1,14 @@
-/* Waterline's panel: the water and bubbles from its icon. Both waves repeat after half their width, so they roll on
+/* Waterline's panel: the water from its icon. Both waves repeat after half their width, so they roll on
    without a seam. With Reduce Motion everything stays still. */
 .app-waterline .wave { position: absolute; left: -100%; width: 200%; bottom: 0; fill: var(--fill); transform-origin: bottom; }
 .app-waterline .far { height: 100%; opacity: .3; }
 .app-waterline .near { height: 86%; }
 .app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
-/* The three bubbles from the icon, drawn like it: the largest on top, the middle one a little to the right, the smallest
-   at the bottom. Like Sandstep's footsteps they appear one after another from the bottom, stay a while, burst and
-   start over. Only a few groups, each in open water, so a bubble never passes behind a phone. With Reduce Motion
-   all of them are there. */
-.app-waterline .bubbles { position: absolute; inset: 0; }
-.app-waterline .bubbles i, .bubble { position: absolute; width: var(--wide); height: var(--wide); border-radius: 50%; }
-.app-waterline .bubbles i {
-  --wide: calc(var(--s) * var(--k)); left: calc(var(--gx) + var(--dx) * var(--s)); bottom: calc(var(--gy) + var(--dy) * var(--s));
-  margin: calc(var(--wide) / -2); background: #E4F7F5;
-}
-/* Sizes and places from the icon, in parts of the largest bubble. */
-.app-waterline .bubbles i:nth-child(3n+1) { --k: .55; --dx: 0; --dy: 0; --r: 0; }
-.app-waterline .bubbles i:nth-child(3n+2) { --k: .73; --dx: .36; --dy: 1.05; --r: 1; }
-.app-waterline .bubbles i:nth-child(3n) { --k: 1; --dx: 0; --dy: 2.32; --r: 2; }
-/* On a phone: one group left of the phones, one right of them. */
-.app-waterline .bubbles i:nth-child(-n+3) { --gx: 18px; --gy: 14%; --s: 15px; --g: 0; }
-.app-waterline .bubbles i:nth-child(n+4) { --gx: calc(100% - 22px); --gy: 10%; --s: 13px; --g: 1; }
-.app-waterline .bubbles i:nth-child(n+7) { display: none; }
-@container (min-width: 760px) {
-  .app-waterline .bubbles i:nth-child(-n+3) { --gx: 14%; --gy: 12%; --s: 26px; }
-  .app-waterline .bubbles i:nth-child(n+4) { --gx: 30%; --gy: 18%; --s: 18px; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both, water-rolls 24s linear infinite; }
   .app-waterline .far { animation-duration: 2.8s, 37s; animation-direction: normal, reverse; }
-  .app-waterline .bubbles i { animation: bubble-pops 9s calc(.5s + (var(--g) * 3 + var(--r)) * .45s) infinite backwards; }
   /* Out of sight, out of work. */
-  .panel.away :is(.wave, .bubbles i) { animation-play-state: paused; }
+  .panel.away .wave { animation-play-state: paused; }
 }
 @keyframes water-settles { from { scale: 1 .8; } }
 @keyframes water-rolls { to { transform: translateX(50%); } }
-/* It pops up with a little overshoot, stays, then floats a touch higher as it bursts. */
-@keyframes bubble-pops {
-  0% { transform: scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
-  5% { transform: none; opacity: 1; }
-  70% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  80%, 100% { transform: translateY(-8px) scale(1.25); opacity: 0; }
-}
-
-/* A bubble from a tap stays behind the text and never takes the next tap. On the pale panel it needs the app's color to show. */
-.panel > .bubble { z-index: -1; pointer-events: none; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .95), transparent 26%), radial-gradient(closest-side, color-mix(in srgb, var(--fill) 10%, transparent) 50%, color-mix(in srgb, var(--fill) 45%, rgb(255 255 255 / .6))); }

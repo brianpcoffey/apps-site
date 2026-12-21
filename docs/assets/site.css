@@ -428,53 +428,20 @@ a.panel:active { scale: .98; }
 .desktop:has([value=waterline]:checked) :is(.wall, .window, b).app-waterline { --on: 1; }
 .desktop:has([value=waterline]:checked) .window.app-waterline { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
 
-/* Waterline's panel: the water and bubbles from its icon. Both waves repeat after half their width, so they roll on
+/* Waterline's panel: the water from its icon. Both waves repeat after half their width, so they roll on
    without a seam. With Reduce Motion everything stays still. */
 .app-waterline .wave { position: absolute; left: -100%; width: 200%; bottom: 0; fill: var(--fill); transform-origin: bottom; }
 .app-waterline .far { height: 100%; opacity: .3; }
 .app-waterline .near { height: 86%; }
 .app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
-/* The three bubbles from the icon, drawn like it: the largest on top, the middle one a little to the right, the smallest
-   at the bottom. Like Sandstep's footsteps they appear one after another from the bottom, stay a while, burst and
-   start over. Only a few groups, each in open water, so a bubble never passes behind a phone. With Reduce Motion
-   all of them are there. */
-.app-waterline .bubbles { position: absolute; inset: 0; }
-.app-waterline .bubbles i, .bubble { position: absolute; width: var(--wide); height: var(--wide); border-radius: 50%; }
-.app-waterline .bubbles i {
-  --wide: calc(var(--s) * var(--k)); left: calc(var(--gx) + var(--dx) * var(--s)); bottom: calc(var(--gy) + var(--dy) * var(--s));
-  margin: calc(var(--wide) / -2); background: #E4F7F5;
-}
-/* Sizes and places from the icon, in parts of the largest bubble. */
-.app-waterline .bubbles i:nth-child(3n+1) { --k: .55; --dx: 0; --dy: 0; --r: 0; }
-.app-waterline .bubbles i:nth-child(3n+2) { --k: .73; --dx: .36; --dy: 1.05; --r: 1; }
-.app-waterline .bubbles i:nth-child(3n) { --k: 1; --dx: 0; --dy: 2.32; --r: 2; }
-/* On a phone: one group left of the phones, one right of them. */
-.app-waterline .bubbles i:nth-child(-n+3) { --gx: 18px; --gy: 14%; --s: 15px; --g: 0; }
-.app-waterline .bubbles i:nth-child(n+4) { --gx: calc(100% - 22px); --gy: 10%; --s: 13px; --g: 1; }
-.app-waterline .bubbles i:nth-child(n+7) { display: none; }
-@container (min-width: 760px) {
-  .app-waterline .bubbles i:nth-child(-n+3) { --gx: 14%; --gy: 12%; --s: 26px; }
-  .app-waterline .bubbles i:nth-child(n+4) { --gx: 30%; --gy: 18%; --s: 18px; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both, water-rolls 24s linear infinite; }
   .app-waterline .far { animation-duration: 2.8s, 37s; animation-direction: normal, reverse; }
-  .app-waterline .bubbles i { animation: bubble-pops 9s calc(.5s + (var(--g) * 3 + var(--r)) * .45s) infinite backwards; }
   /* Out of sight, out of work. */
-  .panel.away :is(.wave, .bubbles i) { animation-play-state: paused; }
+  .panel.away .wave { animation-play-state: paused; }
 }
 @keyframes water-settles { from { scale: 1 .8; } }
 @keyframes water-rolls { to { transform: translateX(50%); } }
-/* It pops up with a little overshoot, stays, then floats a touch higher as it bursts. */
-@keyframes bubble-pops {
-  0% { transform: scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
-  5% { transform: none; opacity: 1; }
-  70% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  80%, 100% { transform: translateY(-8px) scale(1.25); opacity: 0; }
-}
-
-/* A bubble from a tap stays behind the text and never takes the next tap. On the pale panel it needs the app's color to show. */
-.panel > .bubble { z-index: -1; pointer-events: none; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .95), transparent 26%), radial-gradient(closest-side, color-mix(in srgb, var(--fill) 10%, transparent) 50%, color-mix(in srgb, var(--fill) 45%, rgb(255 255 255 / .6))); }
 
 .app-halfmoon {
   --accent: light-dark(#7A2E5D, #E58FB8); --fill: #7A2E5D;
@@ -519,39 +486,20 @@ a.panel:active { scale: .98; }
 .desktop:has([value=sandstep]:checked) :is(.wall, .window, b).app-sandstep { --on: 1; }
 .desktop:has([value=sandstep]:checked) .window.app-sandstep { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
 
-/* Sandstep's panel: the dunes and the footsteps from its icon. Somebody walks up the dune, and the steps stay for a while.
-   With Reduce Motion all of them are there. */
+/* Sandstep's panel: the dunes from its icon. They settle into place once; with Reduce Motion they stand still. */
 .app-sandstep .dune { position: absolute; inset: auto 0 0; width: 100%; height: 100%; transform-origin: bottom; }
 .app-sandstep .far { fill: #E9B66F; }
 .app-sandstep .near { fill: var(--fill); }
 .app-sandstep .edge { fill: none; stroke: #FFFFFF; stroke-width: 5; vector-effect: non-scaling-stroke; }
-.app-sandstep .steps i { position: absolute; left: var(--x); bottom: var(--y); width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2); border-radius: 50%; background: #FFF0CF; }
-.app-sandstep .steps i:nth-child(1) { --x: 6%; --y: 9%; --wide: 22px; --n: 0; }
-.app-sandstep .steps i:nth-child(2) { --x: 12%; --y: 20%; --wide: 17px; --n: 1; }
-.app-sandstep .steps i:nth-child(3) { --x: 92%; --y: 13%; --wide: 20px; --n: 2; }
-.app-sandstep .steps i:nth-child(4) { --x: 95.500%; --y: 27%; --wide: 15px; --n: 3; }
-.app-sandstep .steps i:nth-child(5) { --x: 93%; --y: 40%; --wide: 11px; --n: 4; }
 .app-sandstep.tile .art { height: 330px; }
 @container (min-width: 760px) {
   div.app-sandstep .art, a.app-sandstep .art { height: 210px; }
-  .app-sandstep .steps i:nth-child(1) { --x: 22%; --y: 12%; --wide: 26px; }
-  .app-sandstep .steps i:nth-child(2) { --x: 29%; --y: 26%; --wide: 21px; }
-  .app-sandstep .steps i:nth-child(3) { --x: 34.500%; --y: 41%; --wide: 17px; }
-  .app-sandstep .steps i:nth-child(4) { --x: 39.500%; --y: 56%; --wide: 13px; }
-  .app-sandstep .steps i:nth-child(5) { --x: 44%; --y: 70%; --wide: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .app-sandstep .dune { animation: dune-settles 1.7s var(--smooth) both; }
   .app-sandstep .near { animation-delay: .06s; }
-  .app-sandstep .steps i { animation: step-lands 9s calc(.5s + var(--n) * .55s) infinite backwards; }
 }
 @keyframes dune-settles { from { transform: translateY(24%) scaleY(.8); } }
-@keyframes step-lands {
-  0% { transform: scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
-  5% { transform: none; opacity: 1; }
-  70% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  80%, 100% { transform: scale(.8); opacity: 0; }
-}
 
 .app-lilac {
   --accent: light-dark(#6E4BB3, #C9A2F2); --fill: #6E4BB3;
@@ -568,41 +516,3 @@ a.panel:active { scale: .98; }
 .app-lilac .wash { position: absolute; inset: 0;
   background: linear-gradient(150deg, light-dark(#D8C6F4, #2B1D4D), light-dark(#E9D6F6, #2A1B40) 50%, light-dark(#FFD9E6, #3B1E36)); }
 .wall.app-lilac .art { height: 100%; }
-
-/* The ring of beads from the icon, like Sandstep's footsteps: one after another they appear around the ring, each a
-   little larger, until the pink one closes it. They stay a while, fade in the same order and start over. On a phone a small
-   ring sits in the open space left of the phones; on a wide screen a larger one has the space under the words.
-   With Reduce Motion all of them are there. */
-.app-lilac .beads { position: absolute; inset: 0; --cx: 24px; --cy: 64px; --rx: 16px; --ry: 16px; --z: .68; }
-.app-lilac .beads i {
-  --a: calc(-70deg + var(--n) * 24deg); --wide: calc((5px + var(--n) * .75px) * var(--z));
-  position: absolute; left: calc(var(--cx) + cos(var(--a)) * var(--rx)); bottom: calc(var(--cy) - sin(var(--a)) * var(--ry));
-  width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2); border-radius: 50%; background: light-dark(#A68BDD, #B9A3EE);
-}
-.app-lilac .beads i:nth-child(1) { --n: 0; }
-.app-lilac .beads i:nth-child(2) { --n: 1; }
-.app-lilac .beads i:nth-child(3) { --n: 2; }
-.app-lilac .beads i:nth-child(4) { --n: 3; }
-.app-lilac .beads i:nth-child(5) { --n: 4; }
-.app-lilac .beads i:nth-child(6) { --n: 5; }
-.app-lilac .beads i:nth-child(7) { --n: 6; }
-.app-lilac .beads i:nth-child(8) { --n: 7; }
-.app-lilac .beads i:nth-child(9) { --n: 8; }
-.app-lilac .beads i:nth-child(10) { --n: 9; }
-.app-lilac .beads i:nth-child(11) { --n: 10; }
-.app-lilac .beads i:nth-child(12) { --n: 11; }
-.app-lilac .beads i:nth-child(13) { --n: 12; }
-.app-lilac .beads i:last-child { --a: 236deg; --wide: calc(19px * var(--z)); background: light-dark(#EE8FB3, #F4A7C4); }
-@container (min-width: 760px) {
-  .app-lilac .beads { --cx: 21%; --cy: 112px; --rx: 62px; --ry: 62px; --z: 1; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .app-lilac .beads i { animation: bead-appears 10s calc(.5s + var(--n) * .28s) infinite backwards; }
-  .panel.away .beads i { animation-play-state: paused; }
-}
-@keyframes bead-appears {
-  0% { transform: scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
-  5% { transform: none; opacity: 1; }
-  68% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  78%, 100% { transform: scale(.8); opacity: 0; }
-}

@@ -1,33 +1,14 @@
-/* Sandstep's panel: the dunes and the footsteps from its icon. Somebody walks up the dune, and the steps stay for a while.
-   With Reduce Motion all of them are there. */
+/* Sandstep's panel: the dunes from its icon. They settle into place once; with Reduce Motion they stand still. */
 .app-sandstep .dune { position: absolute; inset: auto 0 0; width: 100%; height: 100%; transform-origin: bottom; }
 .app-sandstep .far { fill: #E9B66F; }
 .app-sandstep .near { fill: var(--fill); }
 .app-sandstep .edge { fill: none; stroke: #FFFFFF; stroke-width: 5; vector-effect: non-scaling-stroke; }
-.app-sandstep .steps i { position: absolute; left: var(--x); bottom: var(--y); width: var(--wide); height: var(--wide); margin: calc(var(--wide) / -2); border-radius: 50%; background: #FFF0CF; }
-.app-sandstep .steps i:nth-child(1) { --x: 6%; --y: 9%; --wide: 22px; --n: 0; }
-.app-sandstep .steps i:nth-child(2) { --x: 12%; --y: 20%; --wide: 17px; --n: 1; }
-.app-sandstep .steps i:nth-child(3) { --x: 92%; --y: 13%; --wide: 20px; --n: 2; }
-.app-sandstep .steps i:nth-child(4) { --x: 95.500%; --y: 27%; --wide: 15px; --n: 3; }
-.app-sandstep .steps i:nth-child(5) { --x: 93%; --y: 40%; --wide: 11px; --n: 4; }
 .app-sandstep.tile .art { height: 330px; }
 @container (min-width: 760px) {
   div.app-sandstep .art, a.app-sandstep .art { height: 210px; }
-  .app-sandstep .steps i:nth-child(1) { --x: 22%; --y: 12%; --wide: 26px; }
-  .app-sandstep .steps i:nth-child(2) { --x: 29%; --y: 26%; --wide: 21px; }
-  .app-sandstep .steps i:nth-child(3) { --x: 34.500%; --y: 41%; --wide: 17px; }
-  .app-sandstep .steps i:nth-child(4) { --x: 39.500%; --y: 56%; --wide: 13px; }
-  .app-sandstep .steps i:nth-child(5) { --x: 44%; --y: 70%; --wide: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .app-sandstep .dune { animation: dune-settles 1.7s var(--smooth) both; }
   .app-sandstep .near { animation-delay: .06s; }
-  .app-sandstep .steps i { animation: step-lands 9s calc(.5s + var(--n) * .55s) infinite backwards; }
 }
 @keyframes dune-settles { from { transform: translateY(24%) scaleY(.8); } }
-@keyframes step-lands {
-  0% { transform: scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
-  5% { transform: none; opacity: 1; }
-  70% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  80%, 100% { transform: scale(.8); opacity: 0; }
-}
