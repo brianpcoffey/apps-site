@@ -11,10 +11,13 @@ Check your shifts and pay rules first. Then ask payroll about that line: the PDF
 It depends on your state and your employer, and sometimes on a union contract. Job setup suggests one and says what to ask. If you're not sure, ask payroll which rule they use.
 
 **Is my log on all my devices?**
-Not yet. iPhone, iPad and Mac each keep their own log, and the Watch sends its shifts to your iPhone. To move a log, choose Settings › Backup › Save a Backup, and open that file on the other device with Restore From a Backup. It replaces what's there.
+Not yet. iPhone, iPad and Mac each keep their own log, and the Watch sends its shifts to your iPhone. To move a log, choose Settings › Backup & Restore › Save a Backup, and open that file on the other device with Restore From a Backup. It replaces what's there.
 
 **Does my employer see any of this?**
 No. Your shifts and pay are only on your devices.
+
+**Can I lock Halfmoon, or delete everything?**
+Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Halfmoon shows your log. Settings › Delete Data deletes every job, shift, check and stub picture. Backups you saved stay until you delete them.
 
 **Does Halfmoon check taxes and deductions?**
 No. It checks your pay before taxes.
@@ -29,7 +32,7 @@ No. It's a calculation from the shifts and pay rules you entered.
 No. You pay once, and it doesn't renew. It works on your iPhone, iPad, Mac and Apple Watch, and with Family Sharing.
 
 **Can I get a refund?**
-Apple sells Halfmoon Pro and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Pro turns off and nothing you logged is deleted.
+Apple sells Halfmoon Pro and decides about refunds. In Halfmoon, choose Settings › Request a Refund. Or sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Pro turns off and nothing you logged is deleted.
 
 **I bought Pro on another device. How do I get it here?**
 Open Settings › Halfmoon Pro › Restore Purchases, signed in with the same Apple Account.

@@ -33,7 +33,11 @@
         "See every trend at a glance: a nitrate chart over three months",
         "Cycle a new tank with confidence: the stages of a new tank and a chart of its last 12 days",
         "All your tanks in one place: three tanks and their upcoming jobs",
-        "Share results, get help fast: a card with a tank’s latest results"
+        "Share results, get help fast: a card with a tank’s latest results",
+        "Timers that keep running for you: a guided test with its timer on the Tanks screen",
+        "Routines that remind you: water changes and tests for each tank",
+        "See how your tank has grown: then and now, side by side",
+        "Private, with no account or server: App Lock, Delete Data and backups in Settings"
       ],
       "ipad": [
         "Log a full test in seconds: the New Test screen on iPad",
@@ -41,7 +45,11 @@
         "See every trend at a glance: a tank with its chart and latest test",
         "Cycle a new tank with confidence: stages, chart and daily reminder",
         "All your tanks in one place: a shrimp tank with a little ammonia, and what to do about it",
-        "Share results, get help fast: a card with a tank’s latest results"
+        "Share results, get help fast: a card with a tank’s latest results",
+        "Timers that keep running for you: a running timer next to a tank’s chart",
+        "Routines that remind you, on iPad",
+        "See how your tank has grown: then and now, side by side",
+        "Private, with no account or server: App Lock and Delete Data in Settings"
       ],
       "mac": [
         "See every trend at a glance: a tank’s chart in the Mac app",
@@ -111,7 +119,8 @@
       ],
       "watch": [
         "A running shift: 3 hours and 12 minutes, with a button to end it",
-        "Start a shift at City Hospital with one tap"
+        "Start a shift at City Hospital with one tap",
+        "Your check, so far: $300.00 expected for 12 hours, paid on January 7"
       ]
     }
   },
@@ -149,13 +158,19 @@
         "Every day of the year: a calendar with the letters of each day’s state",
         "Proof next to the day: receipts in a list by month",
         "Plan the rest of the year: what the count will be on December 31",
-        "A report for your tax person: the states and details to put in it"
+        "A report for your tax person: the states and details to put in it",
+        "Answer a day’s question in a tap: a new record says New Jersey, with two answers to choose",
+        "Check in with one tap: you’re in New York, and today is logged",
+        "Each state’s rule, with its source: the states with a limit and their number of days"
       ],
       "ipad": [
         "The days in each state, counted for you, on iPad",
         "Every day of the year: a calendar with the letters of each day’s state",
         "Know how many days are left: New York by month",
-        "Plan the rest of the year: planned stays and the count"
+        "Plan the rest of the year: planned stays and the count",
+        "Proof next to the day: receipts and photos in a list by month, on iPad",
+        "A report for your tax person: the states and details to put in it",
+        "Answer a day’s question in a tap: a new record says New Jersey, with two answers"
       ],
       "mac": [
         "Where you stand, at a glance: the count in a Mac window",
@@ -164,7 +179,9 @@
         "A report for your tax person: states, places and spreadsheets"
       ],
       "watch": [
-        "131 of 183 days in New York, 52 days to spare, and a button to log where you are"
+        "131 of 183 days in New York, 52 days to spare, and a button to log where you are",
+        "Tell it where you are: Florida, New York or New Jersey",
+        "A day’s question, answered: today already counts for Florida, and it can count for both"
       ]
     }
   }

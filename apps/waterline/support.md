@@ -24,13 +24,16 @@ Cycling grows the bacteria that turn ammonia into nitrate. If you just set up yo
 Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited tests, charts, timers, guidance, reminders, fish and plant records, photos, calculators, share cards and backups. Waterline Pro is a single purchase, not a subscription, for unlimited tanks, the tools for several tanks, your tanks on the Apple Watch face, widgets, export and custom tests. The Apple Watch app itself is free. One purchase covers iPhone, iPad, Mac and Apple Watch. There's no subscription.
 
 **I bought Pro on another device. How do I get it here?**
-Open Settings › Waterline Pro › Restore Purchase, signed in with the same Apple Account. Family Sharing members get Pro too.
+Open Settings › Waterline Pro › Restore Purchases, signed in with the same Apple Account. Family Sharing members get Pro too.
 
 **Can I get a refund?**
-Apple sells Waterline Pro and decides about refunds. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Pro turns off and your log stays.
+Apple sells Waterline Pro and decides about refunds. In Waterline, choose Settings › Request a Refund. Or sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com) with the Apple Account that paid, and choose Request a Refund. [Apple explains the steps](https://support.apple.com/118223). After a refund, Pro turns off and your log stays.
 
 **How do I move my data to a new phone?**
 With Pro, iCloud sync does it for you, when both phones use the same Apple Account. Without Pro, use Settings › Backup & Restore › Export Backup, then Restore from Backup on the new phone. To be safe, pick a folder under Copy Backups To, such as one in iCloud Drive: Waterline then saves a copy there every week.
+
+**Can I lock Waterline, or delete everything?**
+Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Waterline shows your log. Settings › Delete Data deletes every tank, test, photo, fish, kit and piece of equipment. Backups you saved stay until you delete them.
 
 **My tanks don't appear on my other device.**
 iCloud sync is part of Pro. On both devices, check that Settings shows iCloud Sync as On, and that they use the same Apple Account. "Storage Full" means that your iCloud has no room for new entries. "Not Syncing" means that iCloud reported a problem, and Waterline keeps trying. Settings such as units, and the vacation pause, stay on each device.
