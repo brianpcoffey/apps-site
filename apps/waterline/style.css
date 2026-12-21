@@ -1,50 +1,47 @@
 /* Waterline's panel: the water and bubbles from its icon. Both waves repeat after half their width, so they roll on
-   without a seam. With Reduce Motion everything stays still, and the bubbles rest in the water. */
+   without a seam. With Reduce Motion everything stays still. */
 .app-waterline .wave { position: absolute; left: -100%; width: 200%; bottom: 0; fill: var(--fill); transform-origin: bottom; }
 .app-waterline .far { height: 100%; opacity: .3; }
 .app-waterline .near { height: 86%; }
 .app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
-/* The three bubbles from the icon, over and over: the largest first, the smallest last. Each stream of three has a place
-   of its own in open water, so a bubble never passes behind a phone and is never cut off. */
-.app-waterline .bubbles { position: absolute; inset: 0; --top: 148px; --size: 10px; --sway: 2px; }
-.app-waterline .bubbles i, .bubble {
-  position: absolute; width: var(--wide); height: var(--wide); border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .95), transparent 24%), radial-gradient(closest-side, rgb(255 255 255 / .14) 50%, rgb(255 255 255 / .6));
+/* The three bubbles from the icon, drawn like it: the largest on top, the middle one a little to the right, the smallest
+   at the bottom. Like Sandstep's footsteps they appear one after another from the bottom, stay a while, burst and
+   start over. Only a few groups, each in open water, so a bubble never passes behind a phone. With Reduce Motion
+   all of them are there. */
+.app-waterline .bubbles { position: absolute; inset: 0; }
+.app-waterline .bubbles i, .bubble { position: absolute; width: var(--wide); height: var(--wide); border-radius: 50%; }
+.app-waterline .bubbles i {
+  --wide: calc(var(--s) * var(--k)); left: calc(var(--gx) + var(--dx) * var(--s)); bottom: calc(var(--gy) + var(--dy) * var(--s));
+  margin: calc(var(--wide) / -2); background: #E4F7F5;
 }
-.app-waterline .bubbles i { left: calc(var(--x) - var(--wide) / 2); bottom: calc(var(--top) * var(--rest)); --time: 7s; --start: 0s; }
-.app-waterline .bubbles i:nth-child(3n+1) { --wide: var(--size); --rest: .62; --after: 0s; --climb: 1; }
-.app-waterline .bubbles i:nth-child(3n+2) { --wide: calc(var(--size) * .7); --rest: .42; --after: .55s; --climb: .9; }
-.app-waterline .bubbles i:nth-child(3n) { --wide: calc(var(--size) * .5); --rest: .27; --after: 1s; --climb: .8; }
-/* On a phone: left of the phones, between them, and right of them. */
-.app-waterline .bubbles i:nth-child(-n+3) { --x: 14px; }
-.app-waterline .bubbles i:nth-child(n+4) { --x: 50%; --time: 8.6s; --start: -3.4s; }
-.app-waterline .bubbles i:nth-child(n+7) { --x: calc(100% - 14px); --time: 7.8s; --start: -5.6s; }
-.app-waterline .bubbles i:nth-child(n+10) { display: none; }
+/* Sizes and places from the icon, in parts of the largest bubble. */
+.app-waterline .bubbles i:nth-child(3n+1) { --k: .55; --dx: 0; --dy: 0; --r: 0; }
+.app-waterline .bubbles i:nth-child(3n+2) { --k: .73; --dx: .36; --dy: 1.05; --r: 1; }
+.app-waterline .bubbles i:nth-child(3n) { --k: 1; --dx: 0; --dy: 2.32; --r: 2; }
+/* On a phone: one group left of the phones, one right of them. */
+.app-waterline .bubbles i:nth-child(-n+3) { --gx: 18px; --gy: 14%; --s: 15px; --g: 0; }
+.app-waterline .bubbles i:nth-child(n+4) { --gx: calc(100% - 22px); --gy: 10%; --s: 13px; --g: 1; }
+.app-waterline .bubbles i:nth-child(n+7) { display: none; }
 @container (min-width: 760px) {
-  .app-waterline .bubbles { --top: 112px; --size: 18px; --sway: 4px; }
-  .app-waterline .bubbles i:nth-child(-n+3) { --x: 7%; }
-  .app-waterline .bubbles i:nth-child(n+4) { --x: 21%; }
-  .app-waterline .bubbles i:nth-child(n+7) { --x: 35%; }
-  .app-waterline .bubbles i:nth-child(n+10) { display: block; --x: calc(100% - 20px); --size: 14px; --time: 9.2s; --start: -1.8s; }
+  .app-waterline .bubbles i:nth-child(-n+3) { --gx: 14%; --gy: 12%; --s: 26px; }
+  .app-waterline .bubbles i:nth-child(n+4) { --gx: 30%; --gy: 18%; --s: 18px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both, water-rolls 24s linear infinite; }
   .app-waterline .far { animation-duration: 2.8s, 37s; animation-direction: normal, reverse; }
-  /* Only movement and fading, which the graphics chip does alone. */
-  .app-waterline .bubbles i { bottom: 0; will-change: transform, translate, opacity; animation: bubble-rises var(--time) linear calc(var(--start) + var(--after)) infinite backwards, bubble-sways 1.9s ease-in-out calc(var(--after) * -1) infinite alternate; }
+  .app-waterline .bubbles i { animation: bubble-pops 9s calc(.5s + (var(--g) * 3 + var(--r)) * .45s) infinite backwards; }
   /* Out of sight, out of work. */
   .panel.away :is(.wave, .bubbles i) { animation-play-state: paused; }
 }
 @keyframes water-settles { from { scale: 1 .8; } }
 @keyframes water-rolls { to { transform: translateX(50%); } }
-/* It lets go slowly, rises evenly, and swells a little as it fades just below the surface. Then a pause before the next three. */
-@keyframes bubble-rises {
-  0% { transform: translateY(0) scale(.4); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .75, .6); }
-  14% { transform: translateY(calc(var(--top) * var(--climb) * -.14)) scale(.85); opacity: 1; }
-  62% { transform: translateY(calc(var(--top) * var(--climb) * -.88)) scale(1); opacity: 1; animation-timing-function: ease-out; }
-  74%, 100% { transform: translateY(calc(var(--top) * var(--climb) * -1)) scale(1.18); opacity: 0; }
+/* It pops up with a little overshoot, stays, then floats a touch higher as it bursts. */
+@keyframes bubble-pops {
+  0% { transform: scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+  5% { transform: none; opacity: 1; }
+  70% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+  80%, 100% { transform: translateY(-8px) scale(1.25); opacity: 0; }
 }
-@keyframes bubble-sways { from { translate: calc(-1 * var(--sway)); } to { translate: var(--sway); } }
 
 /* A bubble from a tap stays behind the text and never takes the next tap. On the pale panel it needs the app's color to show. */
 .panel > .bubble { z-index: -1; pointer-events: none; background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .95), transparent 26%), radial-gradient(closest-side, color-mix(in srgb, var(--fill) 10%, transparent) 50%, color-mix(in srgb, var(--fill) 45%, rgb(255 255 255 / .6))); }
