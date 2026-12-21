@@ -191,5 +191,69 @@
         "A day’s question, answered: today already counts for Florida, and it can count for both"
       ]
     }
+  },
+  {
+    "slug": "lilac",
+    "email": "lilac@brianpcoffey.com",
+    "name": "Lilac",
+    "tagline": "Private Period Tracker",
+    "summary": "Log your period in one tap, and Lilac shows when the next one is likely, as an honest range. Symptoms, fertility signs and patterns, with no account and nothing on a server.",
+    "short": "Log your period in one tap. See when the next one is likely, privately.",
+    "appStore": "",
+    "facts": [
+      ["Price", "Free"],
+      ["Lilac Pro", "$4.99 once"],
+      ["Works on", "iPhone, iPad, Mac and Apple Watch"],
+      ["Account", "None needed"]
+    ],
+    "colors": {
+      "accent": "#6E4BB3",
+      "accentDark": "#C9A2F2",
+      "panel": "#F3EDFC",
+      "panelDark": "#1C1430",
+      "ink": "#1C1430",
+      "inkDark": "#EDE5FA"
+    },
+    "macScreen": ["mac-1", "Lilac on a Mac: the calendar with past, predicted and fertile days"],
+    "heroScreens": [
+      ["iphone-1", "Today: the cycle ring, and the next period likely in 14 days"],
+      ["iphone-3", "The calendar, with period days, the fertile window and the predicted period"]
+    ],
+    "screenshots": {
+      "iphone": [
+        "Today: the cycle ring and the next period, likely in 14 days",
+        "Logging a day: bleeding, pain and symptoms in a few taps",
+        "The calendar with period days, the fertile window and the predicted period",
+        "The fertile window, estimated from a positive ovulation test",
+        "Insights: cycle and period lengths over the last nine cycles",
+        "Symptom patterns across each part of the cycle",
+        "A temperature chart with a confirmed rise and its cover line",
+        "Adding past periods so your history comes with you",
+        "Perimenopause mode, with wider ranges and a symptom summary",
+        "Settings: Pro, app icon, Apple Health, reminders and your data"
+      ],
+      "ipad": [
+        "Today on iPad: the cycle ring, the next period and the fertile window",
+        "Logging a day on iPad",
+        "The calendar with past, predicted and fertile days",
+        "Insights: cycle and period lengths and symptom patterns",
+        "A temperature chart with a confirmed rise",
+        "Every cycle, with its period and estimated ovulation",
+        "Adding past periods",
+        "Perimenopause mode with a symptom summary",
+        "Settings on iPad"
+      ],
+      "mac": [
+        "Today in a Mac window: the cycle ring, with the period in 14 days and the fertile window now",
+        "The calendar beside the sidebar: period days, the fertile window and the predicted period",
+        "Insights on a Mac: cycle and period lengths over the year, and symptom patterns by phase",
+        "Logging a day on a Mac: bleeding, pain and symptoms in one sheet"
+      ],
+      "watch": [
+        "Lilac on Apple Watch: cycle day 14 in the fertile window, the period likely in 16 days",
+        "Logging a symptom from the wrist: cramps, headache, back pain and more",
+        "On day 2 of a period, with Log Flow one tap away"
+      ]
+    }
   }
 ]

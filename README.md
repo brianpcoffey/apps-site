@@ -53,7 +53,7 @@ That builds into `preview/`, which git ignores. `docs/` stays as it is.
 
 Never change the `slug` of a released app: the app and App Store Connect link to it.
 
-## Halfmoon and Sandstep
+## Halfmoon, Sandstep and Lilac
 
 Their privacy, support and terms texts come from `website/` in their own repositories: copy them after a change there. `details.md` and the entries in `apps.json` are kept here. Their pictures are made from copies of the apps with sample data: nothing in them is a real person's.
 

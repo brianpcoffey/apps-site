@@ -555,3 +555,19 @@ a.panel:active { scale: .98; }
   70% { transform: none; opacity: 1; animation-timing-function: ease-in; }
   80%, 100% { transform: scale(.8); opacity: 0; }
 }
+
+.app-lilac {
+  --accent: light-dark(#6E4BB3, #C9A2F2); --fill: #6E4BB3;
+  --panel: light-dark(#F3EDFC, #1C1430); --ink: light-dark(#1C1430, #EDE5FA);
+}
+.panel.app-lilac { view-transition-name: lilac-panel; }
+.app-lilac .app-icon { view-transition-name: lilac-icon; }
+.desktop:has([value=lilac]:checked) :is(.wall, .window, b).app-lilac { --on: 1; }
+.desktop:has([value=lilac]:checked) .window.app-lilac { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
+
+/* Lilac's panel: a plain wash from the icon's lilac into its blush, the same as the App Store pictures.
+   It fills the whole panel, behind the words and the phones. */
+.app-lilac .art { inset: 0; height: auto; }
+.app-lilac .wash { position: absolute; inset: 0;
+  background: linear-gradient(150deg, light-dark(#D8C6F4, #2B1D4D), light-dark(#E9D6F6, #2A1B40) 50%, light-dark(#FFD9E6, #3B1E36)); }
+.wall.app-lilac .art { height: 100%; }
