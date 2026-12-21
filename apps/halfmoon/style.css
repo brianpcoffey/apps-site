@@ -14,8 +14,15 @@
 @container (min-width: 760px) {
   div.app-halfmoon .art, a.app-halfmoon .art { height: 210px; --level: 48%; --moon: 176px; --x: 25%; }
 }
-/* On the Mac's desktop it stands next to the window. */
-.wall.app-halfmoon .art { height: 60%; --level: 42%; --moon: 30cqi; --x: 91%; }
+/* On the Mac's desktop: a wallpaper of its own, a dusk sky from blush into the icon's plum with two soft glows, like
+   the Mac's own. Light at the top, so the menu bar stays easy to read. */
+.wall.app-halfmoon .art { inset: 0; height: auto;
+  background:
+    radial-gradient(70% 55% at 82% 92%, light-dark(rgb(255 196 220 / .85), rgb(178 70 128 / .55)), transparent 70%),
+    radial-gradient(60% 60% at 8% 78%, light-dark(rgb(186 84 142 / .55), rgb(120 36 92 / .7)), transparent 70%),
+    radial-gradient(80% 50% at 50% -8%, light-dark(rgb(255 240 246 / .95), rgb(92 40 82 / .6)), transparent 75%),
+    linear-gradient(180deg, light-dark(#F8DCE8, #3A1531) 0%, light-dark(#E7A9C6, #5A1F4A) 45%, light-dark(#9E3F78, #2A0E24) 100%); }
+.wall.app-halfmoon .art > * { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .app-halfmoon .moon i::before { animation: moon-rises 1.5s var(--smooth) both, moon-breathes 7s 1.5s ease-in-out infinite alternate; }
   .app-halfmoon .moon i:last-child::before { --way: -1; }
