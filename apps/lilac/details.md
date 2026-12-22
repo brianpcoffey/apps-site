@@ -2,6 +2,7 @@
 
 - Log a period in one tap from the app, a widget or Control Center, by asking Siri, or with two taps on your Apple Watch
 - Flow, pain, 34 symptoms, moods, temperature, ovulation tests, your pill, tags and notes
+- On iPhone Duo, open it up to see Today and your calendar side by side
 
 ## Honest predictions {screen: iphone-4}
 
