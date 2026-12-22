@@ -14,7 +14,7 @@ So it can notice you've entered another state even when the app is closed. It al
 It shouldn't. Sandstep doesn't follow you all the time: it waits for your iPhone to report that you've moved to another area.
 
 **Is my log on all my devices?**
-Not yet. Your iPhone, iPad and Mac each keep their own log, and your Watch sends its answers to your iPhone. To move a log, choose Settings › Backup & Restore › Export Backup, then open that file on the other device with Restore from Backup. This replaces whatever is already there.
+With Sandstep Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its answers to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Export Backup, then open that file on the other device with Restore from Backup. This replaces whatever is already there.
 
 **Who can see where I was?**
 Only you, and anyone you send a report to. Your days are stored on your devices. App Lock, in Settings, asks for Face ID, Touch ID or your passcode. Settings › Delete Data can delete your places, part of your log or all of it.

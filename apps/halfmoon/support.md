@@ -11,7 +11,7 @@ Check your shifts and pay rules first. Then ask payroll about that line: the PDF
 It depends on your state and your employer, and sometimes on a union contract. When you set up a job, Halfmoon suggests one and tells you what to ask. If you're not sure, ask payroll which rule they use.
 
 **Is my log on all my devices?**
-Not yet. Your iPhone, iPad and Mac each keep their own log, and your Watch sends its shifts to your iPhone. To move a log, choose Settings › Backup & Restore › Save a Backup, then open that file on the other device with Restore From a Backup. This replaces whatever is already there.
+With Halfmoon Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its shifts to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Save a Backup, then open that file on the other device with Restore From a Backup. This replaces whatever is already there.
 
 **Can my employer see any of this?**
 No. Your shifts and pay are only on your devices.
