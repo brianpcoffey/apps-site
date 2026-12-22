@@ -34,4 +34,5 @@ Sandstep can't tell you where you're a resident for tax purposes. For that, ask 
 - Day limits for more than one state, and unlimited proof
 - The PDF report and the planner
 - Widgets and the watch face
+- iCloud Sync across your iPhone, iPad and Mac
 - One payment, not a subscription. Works with Family Sharing.

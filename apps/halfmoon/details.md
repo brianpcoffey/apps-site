@@ -20,7 +20,7 @@ Halfmoon's math is based on the shifts and pay rules you enter. A difference doe
 ## Private by design
 
 - No account, no ads, no tracking
-- Your shifts and pay stay on your devices
+- Your shifts and pay stay on your devices and, with Pro, in your own iCloud
 
 ## Without Pro {plan: Free}
 
@@ -33,4 +33,5 @@ Halfmoon's math is based on the shifts and pay rules you enter. A difference doe
 - Every check, line by line, with a PDF to share
 - More than one job, and how much you've recovered over time
 - The Next Check widget and the watch face
+- iCloud Sync across your iPhone, iPad and Mac
 - One payment, not a subscription. Buy once and use it on iPhone, iPad, Mac and Apple Watch. Works with Family Sharing.
