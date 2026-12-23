@@ -313,7 +313,7 @@ def desktop():
         f'<img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><span class="tip">{esc(a["name"])}</span></label>' for n, a in enumerate(shown))
     menus = "".join(f"<span>{menu}</span>" for menu in ("File", "Edit", "View", "Window", "Help"))
     return f"""<section class="mac" aria-labelledby="mac">
-<div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with a sidebar, menus and keyboard shortcuts. Open one from the Dock.</p></div>
+<div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with menus and keyboard shortcuts. Open one from the Dock.</p></div>
 <div class="desktop">{walls}<div class="menus" aria-hidden="true"><span class="names">{names}</span>{menus}<span class="clock"><span class="date"></span> <span class="time">9:41</span></span></div>
 <div class="windows">{windows}</div>
 <fieldset class="dock glass"><legend class="hidden">The app on the desktop</legend>{dock}</fieldset></div>
@@ -322,8 +322,8 @@ def desktop():
 
 PROMISES = [  # True for every app here. Check them when an app is added or changed.
     ("once", "Pay once, or not at all", "Every app is free to use. The upgrade is a one-time $4.99 in the US, and it works with Family Sharing. No subscriptions."),
-    ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what you log."),
-    ("devices", "On all your devices", "Every app is made for iPhone, iPad, Mac and Apple Watch. Buy the upgrade on one, and it’s unlocked on the rest."),
+    ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what’s in your apps."),
+    ("devices", "On all your devices", "Every app is made for iPhone, iPad and Mac, and all but the game for Apple Watch too. Buy the upgrade on one, and it’s unlocked on the rest."),
 ]
 
 

@@ -24,7 +24,7 @@ func draw(_ text: String, size: CGFloat, weight: NSFont.Weight, gray: CGFloat, c
 NSGradient(starting: NSColor(white: 1, alpha: 1), ending: NSColor(red: 0.91, green: 0.92, blue: 0.94, alpha: 1))!
     .draw(in: NSRect(origin: .zero, size: size), angle: -90)
 
-let side: CGFloat = 220, gap: CGFloat = 90
+let side: CGFloat = apps.count > 4 ? 170 : 220, gap: CGFloat = apps.count > 4 ? 56 : 90 // Five would run off the picture otherwise.
 let width = CGFloat(apps.count) * side + CGFloat(apps.count - 1) * gap
 for (index, app) in apps.enumerated() {
     let x = (size.width - width) / 2 + CGFloat(index) * (side + gap)
@@ -33,7 +33,7 @@ for (index, app) in apps.enumerated() {
     NSBezierPath(roundedRect: box, xRadius: side * 0.225, yRadius: side * 0.225).addClip()
     NSImage(contentsOf: root.appending(path: "apps/\(app.slug)/icon.png"))!.draw(in: box)
     NSGraphicsContext.restoreGraphicsState()
-    draw(app.name, size: 34, weight: .semibold, gray: 0.1, center: box.midX, y: 206)
+    draw(app.name, size: apps.count > 4 ? 24 : 34, weight: .semibold, gray: 0.1, center: box.midX, y: 206)
 }
 draw("For iPhone, iPad, Mac and Apple Watch", size: 30, weight: .regular, gray: 0.35, center: size.width / 2, y: 96)
 

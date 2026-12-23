@@ -255,5 +255,56 @@
         "On day 2 of a period, with Log Flow one tap away"
       ]
     }
+  },
+  {
+    "slug": "cozymeadowfarms",
+    "name": "Cozy Meadow Farms",
+    "tagline": "A Little Farm That Waits for You",
+    "summary": "A cozy cartoon farm to grow at your own pace. Plant, cook, sell, decorate and explore. Nothing withers, there are no ads, and coming back is always good news.",
+    "short": "A cozy cartoon farm to grow at your own pace. Nothing withers while you’re away.",
+    "appStore": "",
+    "facts": [
+    ["Price", "Free"],
+    ["Cozy Meadow Pro", "$4.99 once, in the US"],
+    ["Works on", "iPhone, iPad and Mac"],
+    ["Account", "None needed"]
+  ],
+    "colors": {"accent": "#3F7A2B", "accentDark": "#A5D86F", "panel": "#DDF1F8", "panelDark": "#14301F", "ink": "#4A2F1C", "inkDark": "#FFF3DC"},
+    "macScreen": ["mac-1", "Cozy Meadow Farms on a Mac: a farm with a creek, a barn and fields"],
+    "heroScreens": [
+    ["iphone-1", "A grown farm with a farmhouse, crops and a creek"],
+    ["iphone-2", "The wardrobe, with the player’s own farmer and a pet"]
+  ],
+    "screenshots": {
+    "iphone": [
+      "The farm by day, with crops, a creek, a railway and visiting neighbors",
+      "The wardrobe, with clothes, hats, hair and pets for your own farmer",
+      "The farmers market, with goods on the stall and coins to collect",
+      "A minecart ride through the old mine, collecting gems",
+      "The nursery, with an egg ready to hatch and three baby animals",
+      "A living room in the farmhouse, with furniture to choose from",
+      "Cake stack, one of the games at the fair",
+      "A framed photo of the farm, ready to share",
+      "Toadstool Woods, one of eleven more lands with Pro"
+    ],
+    "ipad": [
+      "The farm by day, with crops, a creek, a railway and visiting neighbors",
+      "The wardrobe, with clothes, hats, hair and pets for your own farmer",
+      "The farmers market, with goods on the stall and coins to collect",
+      "A minecart ride through the old mine, collecting gems",
+      "The nursery, with an egg ready to hatch and three baby animals",
+      "A living room in the farmhouse, with furniture to choose from",
+      "Cake stack, one of the games at the fair",
+      "A framed photo of the farm, ready to share",
+      "Toadstool Woods, one of eleven more lands with Pro"
+    ],
+    "mac": [
+      "The farm in a Mac window, with emotes to dance",
+      "The café, with neighbors at the tables",
+      "The wardrobe on a Mac",
+      "The farmers market on a Mac",
+      "The museum, with critters found so far"
+    ]
+  }
   }
 ]

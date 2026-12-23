@@ -123,7 +123,12 @@ footer .mail { justify-self: end; }
 .large-title p { color: var(--text-2); font-size: 1.12rem; margin-top: 8px; }
 /* Every app gets the same card: one below the other, or side by side where there's room for all of them. */
 .apps { display: grid; gap: var(--gap); }
-@media (min-width: 1000px) { .apps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+@media (min-width: 1000px) {
+  .apps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  /* Five don't fit next to each other: the fifth gets a row of its own, laid out like the top of its page. */
+  .apps:has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .apps > :nth-child(5):last-child { grid-column: 1 / -1; }
+}
 .holder { container-type: inline-size; }
 
 .panel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: 100%; border-radius: 36px; background: var(--panel); color: var(--ink); text-decoration: none; transition: scale .5s var(--bouncy); }
