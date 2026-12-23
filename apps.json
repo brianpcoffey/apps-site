@@ -99,13 +99,13 @@
       "iphone": [
         "See what’s missing from your check: $36.00 missing, with the Night line marked",
         "Know what your check should be: $1,948.00 for six shifts",
-        "Log a shift in seconds: start, end, break, missed meal and call-back",
+        "Log a shift in seconds: start, end, break and call-back, and what it would pay",
         "See which line is short: 36 night hours paid at $2.00 instead of $3.00",
         "Your shifts, planned and worked: a month of day and night shifts",
         "Your year of pay, month by month: earnings and hours",
         "Check a stub in a minute: typing in the gross pay from a stub",
         "Your pay rules, set once: hourly rate, pay period and overtime",
-        "Rules from official sources: overtime rules, each with the date it was last checked",
+        "Rules from official sources: overtime rules, and the states with rules of their own",
         "Private, with no account or server: App Lock and Private Widgets in Settings"
       ],
       "ipad": [
@@ -113,7 +113,7 @@
         "See which line is short: each line of the check, with the Night line marked",
         "Your shifts, planned and worked, on iPad",
         "Your pay rules: hourly rate, pay period and overtime",
-        "Log a shift in seconds: start, end, break, missed meal and call-back, on iPad",
+        "Log a shift in seconds: start, end, break and call-back, and what it would pay, on iPad",
         "Know what your check should be: $1,948.00 for six shifts",
         "Rules from official sources: overtime rules by state, with their sources"
       ],
