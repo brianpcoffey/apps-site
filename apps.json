@@ -101,12 +101,12 @@
         "Know what your check should be: $1,948.00 for six shifts",
         "Log a shift in seconds: start, end, break, missed meal and call-back",
         "See which line is short: 36 night hours paid at $2.00 instead of $3.00",
-        "Every shift in one list: six shifts of 12 hours",
-        "Know what’s still open: a check with $36.00 to ask about",
+        "Your shifts, planned and worked: a month of day and night shifts",
+        "Your year of pay, month by month: earnings and hours",
         "Check a stub in a minute: typing in the gross pay from a stub",
-        "Your pay rules, set once: hourly rate, pay period and payday",
+        "Your pay rules, set once: hourly rate, pay period and overtime",
         "Rules from official sources: overtime rules, each with the date it was last checked",
-        "Private, with no account or server: App Lock, and amounts hidden from widgets"
+        "Private, with no account or server: App Lock and Private Widgets in Settings"
       ],
       "ipad": [
         "See what’s missing from your check: $36.00 missing, on iPad",
@@ -156,12 +156,12 @@
     "macScreen": ["mac-1", "Sandstep on a Mac: 131 of 183 days in New York, and the count for each state"],
     "heroScreens": [
       ["iphone-1", "131 of 183 days in New York, with 52 days to spare"],
-      ["iphone-2", "New York up close: 52 days to spare, the days by month, and the rule in plain English"]
+      ["iphone-2", "New York up close: 52 days to spare, the days by month, and when it would reach 183"]
     ],
     "screenshots": {
       "iphone": [
         "The days in each state, counted for you: 131 of 183 days in New York",
-        "Know how many days are left: New York by month, and its rule in plain English",
+        "Know how many days are left: New York by month, and when it would reach 183 days",
         "Every day of the year: a calendar marked with each day’s state",
         "Proof next to the day: receipts listed by month",
         "Plan the rest of the year: what the count will be on December 31",
@@ -224,7 +224,7 @@
         "Today: the cycle ring and the next period, likely in 14 days",
         "Logging a day: bleeding, pain and symptoms in a few taps",
         "The calendar with period days, the fertile window and the predicted period",
-        "The fertile window, estimated from a positive ovulation test",
+        "The fertile window, as an estimate, under the ring and the next period",
         "Insights: cycle and period lengths over the last nine cycles",
         "Symptom patterns across each part of the cycle",
         "A temperature chart with a confirmed rise and its cover line",
