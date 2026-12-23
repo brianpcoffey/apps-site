@@ -127,7 +127,7 @@
       "watch": [
         "A running shift: 3 hours and 12 minutes, with a button to end it",
         "Start a shift at City Hospital with one tap",
-        "Your check, so far: $300.00 expected for 12 hours, paid on January 7"
+        "Your check, so far: $1,240.00 expected for 48 hours, and 24 hours this week"
       ]
     }
   },
@@ -188,7 +188,7 @@
       "watch": [
         "131 of 183 days in New York, 52 days to spare, and a button to log where you are",
         "Tell it where you are: Florida, New York or New Jersey",
-        "A day’s question, answered: today already counts for Florida, and it can count for both states"
+        "A day’s question, answered: today already counts for Florida. Choose both states, or only New York"
       ]
     }
   },
@@ -250,7 +250,7 @@
         "Logging a day on a Mac: bleeding, pain and symptoms in one sheet"
       ],
       "watch": [
-        "Lilac on Apple Watch: cycle day 14 in the fertile window, the period likely in 16 days",
+        "Lilac on Apple Watch: cycle day 14, and the next period in 16 days",
         "Logging a symptom from the wrist: cramps, headache, back pain and more",
         "On day 2 of a period, with Log Flow one tap away"
       ]
