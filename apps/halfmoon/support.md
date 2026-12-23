@@ -14,7 +14,7 @@ It depends on your state and your employer, and sometimes on a union contract. W
 With Halfmoon Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its shifts to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Save a Backup, then open that file on the other device with Restore From a Backup. This replaces whatever is already there.
 
 **Can my employer see any of this?**
-No. Your shifts and pay are only on your devices.
+No. Your shifts and pay are only on your devices and, with Pro, in your own iCloud.
 
 **Can I lock Halfmoon, or delete everything?**
 Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Halfmoon shows your log. Settings › Delete Data deletes every job, shift, check and stub picture. Backups you saved stay until you delete them.

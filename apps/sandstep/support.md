@@ -17,7 +17,7 @@ It shouldn't. Sandstep doesn't follow you all the time: it waits for your iPhone
 With Sandstep Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its answers to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Export Backup, then open that file on the other device with Restore from Backup. This replaces whatever is already there.
 
 **Who can see where I was?**
-Only you, and anyone you send a report to. Your days are stored on your devices. App Lock, in Settings, asks for Face ID, Touch ID or your passcode. Settings › Delete Data can delete your places, part of your log or all of it.
+Only you, and anyone you send a report to. Your days are on your devices and, with Pro, in your own iCloud. App Lock, in Settings, asks for Face ID, Touch ID or your passcode. Settings › Delete Data can delete your places, part of your log or all of it.
 
 **Does Sandstep tell me where I'm a resident?**
 No. It counts days, but states look at more than that, so ask a tax professional.

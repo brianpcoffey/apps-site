@@ -6,7 +6,7 @@ Sandstep: Residency Day Log ("Sandstep") is made by [YOUR NAME]. This policy exp
 
 ## The short version
 
-Sandstep collects no data. Your days, places and proof are on your devices. I can't see any of it.
+Sandstep collects no data. Your days, places and proof are on your devices and, with Pro, in your own iCloud. I can't see any of it.
 
 ## Your location
 

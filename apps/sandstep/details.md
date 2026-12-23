@@ -22,7 +22,7 @@ Sandstep can't tell you where you're a resident for tax purposes. For that, ask 
 ## Private by design
 
 - No account, no ads, no tracking
-- The state is worked out on your device, and your places stay on your devices
+- The state is worked out on your device, and your places stay on your devices and, with Pro, in your own iCloud
 
 ## Without Pro {plan: Free}
 
