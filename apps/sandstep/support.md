@@ -7,6 +7,9 @@ Questions, bugs or ideas: **[SUPPORT EMAIL]**. I read every message.
 **A day is wrong or missing. How do I fix it?**
 Open the day and choose the right state. Sandstep saves your correction along with what was there before. Days without a record are listed under Days to Check.
 
+**I started in the middle of the year. Are the days before missing?**
+Fill them in, also from your photos, or choose Settings › States and Limits › Start on a Later Day.
+
 **Why does Sandstep ask for location "Always"?**
 So it can notice you've entered another state even when the app is closed. It also works with "While Using", or with no location access at all, in which case you log days by hand.
 
