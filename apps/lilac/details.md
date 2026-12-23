@@ -26,18 +26,19 @@ Lilac's dates are estimates based on your logs and research averages. It isn't a
 - Your log stays on your devices, and in your own iCloud only if you turn on sync
 - App Lock, plus widgets that can hide their details
 
-## Without Pro {plan: Free}
+## Free and Pro {compare: $4.99 once, in the US}
 
-- Full logging, predictions and the calendar
-- Your full history, health notes and reminders
-- Every goal: tracking, trying to conceive, pregnancy and perimenopause
-- Widgets, Apple Watch, Siri and Apple Health
-- Import, export and App Lock
+- Logging, predictions and calendar | yes | yes
+- Every goal, from tracking to pregnancy | yes | yes
+- Health notes and reminders | yes | yes
+- Import, export and Apple Health | yes | yes
+- Apple Watch app | yes | yes
+- Widgets | Cycle, Quick Log and Pill | All of them
+- Insights and cycle strips | | yes
+- Temperature charts | | yes
+- PDF for your doctor | | yes
+- Pregnancy week by week | | yes
+- iCloud Sync, if you want it | | yes
+- App icons | | yes
 
-## Lilac Pro {plan: $4.99 once}
-
-- Insights: your cycle lengths, and which symptoms show up when
-- Temperature charts, and a PDF report for your doctor
-- Pregnancy week by week with your due date, the perimenopause summary, and alternate app icons
-- iCloud Sync across your iPhone, iPad and Mac, if you turn it on
-- One payment, not a subscription. Buy once and use it on iPhone, iPad, Mac and Apple Watch. Works with Family Sharing.
+One payment, not a subscription. It works on iPhone, iPad, Mac and Apple Watch, and with Family Sharing.

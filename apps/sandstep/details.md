@@ -24,15 +24,17 @@ Sandstep can't tell you where you're a resident for tax purposes. For that, ask 
 - No account, no ads, no tracking
 - The state is worked out on your device, and your places stay on your devices and, with Pro, in your own iCloud
 
-## Without Pro {plan: Free}
+## Free and Pro {compare: $4.99 once, in the US}
 
-- Unlimited logging, for every state and every year
-- A day limit for one state, up to ten pieces of proof, and a spreadsheet of every day
+- Logging, for every state and year | yes | yes
+- Day limits | One state | Every state
+- Proof | Ten pieces | Unlimited
+- Spreadsheet of every day | yes | yes
+- Apple Watch app | yes | yes
+- Widgets | Today and Days to Check | All of them
+- PDF report and planner | | yes
+- Work days, and limits over 12 months | | yes
+- iCloud Sync | | yes
+- App icons | | yes
 
-## Sandstep Pro {plan: $4.99 once, in the US}
-
-- Day limits for more than one state, and unlimited proof
-- The PDF report and the planner
-- Widgets and the watch face
-- iCloud Sync across your iPhone, iPad and Mac
-- One payment, not a subscription. Works with Family Sharing.
+One payment, not a subscription. It works on iPhone, iPad, Mac and Apple Watch, and with Family Sharing.

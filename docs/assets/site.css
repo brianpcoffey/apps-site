@@ -259,15 +259,25 @@ a.panel:active { scale: .98; }
 .spotlight li, .card li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .spotlight li:last-child, .card li:last-child { border: 0; padding-bottom: 0; }
 .spotlight ul { margin-top: 14px; }
-.plans { display: grid; gap: var(--gap); }
 .cards { columns: 2 400px; column-gap: var(--gap); margin-top: var(--gap); }
 .cards .card { break-inside: avoid; margin-bottom: var(--gap); }
 .card { background: var(--card); border-radius: 30px; padding: 28px 26px; }
 .card h2 { font-size: 1.35rem; font-weight: 700; }
 .card ul { margin-top: 10px; }
 .card > p:not(.price) { margin-top: 20px; }
-.plans { margin-top: 32px; align-items: start; }
-.price { color: var(--accent); font-size: 1.12rem; font-weight: 600; margin-top: 6px; }
+/* Free and Pro, side by side. Two even columns, wide enough for "Unlimited" on the narrowest phone. */
+.compare { margin-top: 32px; }
+.compare table { width: 100%; margin-top: 14px; border-collapse: collapse; table-layout: fixed; }
+.compare thead td { width: 44%; }
+.compare th, .compare td { padding: 11px 6px; vertical-align: middle; line-height: 1.3; }
+.compare thead th { font-weight: 700; }
+.compare .price { color: var(--accent); font-weight: 600; margin-top: 6px; }
+.compare tbody th { padding-left: 0; text-align: left; font-weight: 500; }
+.compare tbody td { text-align: center; font-size: .95rem; color: var(--text-2); }
+@media (max-width: 359px) { .compare tbody td { font-size: .86rem; } }
+.compare tbody tr { border-top: 1px solid var(--line); }
+.compare td .i { display: block; margin: 0 auto; color: var(--accent); stroke-width: 2.4; }
+.compare table + p { color: var(--text-2); font-size: .95rem; }
 
 /* ---- Privacy, support, terms and the page about this site: plain, for reading ---- */
 
@@ -283,6 +293,22 @@ a.panel:active { scale: .98; }
 .text .row + .row { border-top: 1px solid var(--line); }
 .text h3 { font-size: 1.06rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
 .text .row p { margin-top: 6px; }
+/* Answers open with a tap, like a list in Settings. */
+.text details.row { padding: 0; }
+.text summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 16px 24px; cursor: pointer; list-style: none; }
+.text summary::-webkit-details-marker { display: none; }
+.text summary:focus-visible { outline-offset: -3px; border-radius: 26px; }
+.text summary .i { width: 17px; height: 17px; stroke-width: 2.4; color: var(--text-2); transition: rotate .4s var(--snappy); }
+.text details[open] summary .i { rotate: 90deg; }
+.text details.row > :not(summary) { margin-inline: 24px; }
+.text details.row > summary + * { margin-top: -4px; }
+.text details.row > :last-child { padding-bottom: 20px; }
+@media (hover: hover) { .text summary:hover { background: var(--line); } }
+@supports (interpolate-size: allow-keywords) {
+  .text details { interpolate-size: allow-keywords; }
+  .text details::details-content { height: 0; overflow: clip; transition: height .4s var(--snappy), content-visibility .4s allow-discrete; }
+  .text details[open]::details-content { height: auto; }
+}
 
 .copy { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--fill); color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; transition: scale .5s var(--bouncy); }
 .copy:active { scale: .95; }
@@ -312,7 +338,6 @@ a.panel:active { scale: .98; }
   .stage { height: auto; max-height: 600px; padding-top: 60px; }
   .stage .phone { width: 300px; }
   .spotlight .words { padding: 48px 52px; }
-  .plans { grid-template-columns: 1fr 1fr; }
   .card { padding: 32px 34px; }
 }
 @media (max-width: 759px) {

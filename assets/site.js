@@ -171,6 +171,7 @@ function setUp(page) {
     // Printing and "find in page" need everything.
     addEventListener('beforeprint', () => page.querySelectorAll('.waits').forEach(card => card.classList.remove('waits')), { signal });
   }
+  addEventListener('beforeprint', () => page.querySelectorAll('details').forEach(answer => { answer.open = true; }), { signal });
 
   // The Dock: icons near the pointer grow, like on a Mac, and the one you open hops.
   const dock = page.querySelector('.dock');

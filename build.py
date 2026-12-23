@@ -49,6 +49,7 @@ ICONS = {  # drawn for this site, 24 × 24
     "devices": '<rect x="3" y="5" width="13" height="9.500" rx="2"/><path d="M6.500 18h6"/><rect x="15.500" y="9.500" width="5.500" height="10" rx="1.800" fill="var(--card)"/>',
     "auto": '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>',
     "light": '<circle cx="12" cy="12" r="4"/><path d="M12 2.800v2M12 19.200v2M2.800 12h2M19.200 12h2M5.500 5.500l1.400 1.400M17.100 17.100l1.400 1.400M18.500 5.500l-1.400 1.400M6.900 17.100l-1.400 1.400"/>',
+    "yes": '<path d="M5.500 12.500l4.300 4.300L18.500 8"/>',
     "dark": '<path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z"/>',
 }
 
@@ -95,14 +96,14 @@ def blocks(path):
             yield "p", " ".join(lines)
 
 
-def article(path):
-    """A privacy or support text. Questions with their answers become the rows of a list."""
+def article(path, folded=False):
+    """A privacy or support text. Questions with their answers become the rows of a list, which open with a tap if folded."""
     out, in_list, in_row = [], False, False
 
     def close(whole_list):
         nonlocal in_list, in_row
         if in_row:
-            out.append("</div>")
+            out.append("</details>" if folded else "</div>")
             in_row = False
         if in_list and whole_list:
             out.append("</div>")
@@ -116,8 +117,11 @@ def article(path):
             if not in_list:
                 out.append('<div class="list">')
                 in_list = True
-            out.append('<div class="row">')
             in_row = True
+            if folded:
+                out.append(f'<details class="row"><summary><h3>{inline(text)}</h3>{icon("next")}</summary>')
+                continue
+            out.append('<div class="row">')
         if kind == "ul":
             out.append("<ul>" + "".join(f"<li>{inline(item)}</li>" for item in text) + "</ul>")
         else:
@@ -127,7 +131,7 @@ def article(path):
 
 
 def sections(path):
-    """details.md as a list of sections. {screen: …} or {plan: …} after a heading chooses the layout."""
+    """details.md as a list of sections. {screen: …} or {compare: …} after a heading chooses the layout."""
     result = []
     for kind, text in blocks(path):
         if kind == "h2":
@@ -213,6 +217,22 @@ def gallery(app):
 </section>"""
 
 
+def compare(app, part):
+    """What's free and what Pro adds, side by side. Each line of the text is "what | free | Pro": words, yes, or nothing."""
+    def cell(value):
+        if value == "yes":
+            return f'<td>{icon("yes")}<span class="hidden">Included</span></td>'
+        return f"<td>{inline(value)}</td>" if value else '<td><span aria-hidden="true">–</span><span class="hidden">Not included</span></td>'
+
+    rows = []
+    for line in part["items"]:
+        what, free, pro = (text.strip() for text in line.split("|"))
+        rows.append(f'<tr><th scope="row">{inline(what)}</th>{cell(free)}{cell(pro)}</tr>')
+    return (f'<section class="card compare"><h2>{inline(part["title"])}</h2><p class="price">Pro is {esc(part["value"])}</p><table><thead><tr><td></td><th scope="col">Free</th>'
+            f'<th scope="col">Pro</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            f'<p>{inline(part["text"])}</p></section>')
+
+
 def details(app):
     spotlights, cards, plans = [], [], []
     for part in sections(folders[app["slug"]] / "details.md"):
@@ -220,13 +240,12 @@ def details(app):
         heading = inline(part["title"])
         if part["kind"] == "screen":
             spotlights.append(f'<section class="spotlight"><div class="stage">{phone(app, "../", part["value"], describe(app, part["value"]))}</div><div class="words"><h2>{heading}</h2>{items}</div></section>')
-        elif part["kind"] == "plan":
-            plans.append(f'<section class="card plan"><h2>{heading}</h2><p class="price">{esc(part["value"])}</p>{items}</section>')
+        elif part["kind"] == "compare":
+            plans.append(compare(app, part))
         else:
             text = items if part["items"] else f'<p>{inline(part["text"])}</p>'
             cards.append(f'<section class="card"><h2>{heading}</h2>{text}</section>')
-    return (f'<div class="spotlights">{"".join(spotlights)}</div><div class="cards">{"".join(cards)}</div>'
-            f'<div class="plans">{"".join(plans)}</div>')
+    return f'<div class="spotlights">{"".join(spotlights)}</div><div class="cards">{"".join(cards)}</div>{"".join(plans)}'
 
 
 def facts(app):
@@ -347,7 +366,7 @@ def app_pages(app):
     page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + gallery(app) + details(app), app, "overview", name)
     small = f'<img class="app-icon" src="../icon.png" alt="" width="512" height="512">'
     for tab, title in (("privacy", "Privacy Policy"), ("support", "Support"), ("terms", "Terms of Use")):
-        text = article(folders[slug] / f"{tab}.md")
+        text = article(folders[slug] / f"{tab}.md", folded=tab == "support")
         page(f"{slug}/{tab}", f"{name} {title}", f"{title} for {full}.", f'<article class="text {tab}">{small}{text}</article>', app, tab, tab.capitalize())
 
 
