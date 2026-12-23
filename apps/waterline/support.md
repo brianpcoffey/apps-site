@@ -36,10 +36,10 @@ With Pro, iCloud sync does it for you when both phones use the same Apple Accoun
 Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Waterline shows your log. Settings › Delete Data deletes every tank, test, photo, fish, kit and piece of equipment. The weekly backups in the app go too. Backups you exported stay until you delete them.
 
 **My tanks don't show up on my other device.**
-iCloud sync is part of Pro. On both devices, check that Settings shows iCloud Sync as On, and that they use the same Apple Account. "Storage Full" means your iCloud has no room for new entries. "Not Syncing" means iCloud reported a problem; Waterline keeps retrying. Settings such as units and the vacation pause are kept separately on each device.
+iCloud sync is part of Pro. On both devices, check that Settings shows iCloud Sync as On, and that they use the same Apple Account. "Storage Full" means your iCloud has no room for new entries. "Not Syncing" means iCloud reported a problem; Waterline keeps retrying. Settings such as units are kept separately on each device.
 
 **I signed out of iCloud, or changed my Apple Account. Where are my tanks?**
-Synced entries are safe in your previous account's iCloud. Sign back in to it, and they'll come back. Before Waterline loads another account's log, it saves a copy of yours. To get it back, choose Settings › Backup & Restore and look under Kept on This Device.
+When you sign out, your tanks stay on this device. Before Waterline loads another account's log, it saves a copy of yours. To get it back, choose Settings › Backup & Restore and look under Kept on This Device. Synced entries also stay in the first account's iCloud.
 
 **After I bought Pro, every tank is there twice.**
 This happens if you restored the same backup on two devices before they started syncing, or restored a backup while your log was still loading from iCloud. Archive one of the two copies, then delete it under Archived Tanks. The other one stays complete.
