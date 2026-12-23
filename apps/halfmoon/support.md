@@ -11,13 +11,13 @@ Check your shifts and pay rules first. Then ask payroll about that line: the PDF
 It depends on your state and your employer, and sometimes on a union contract. When you set up a job, Halfmoon suggests one and tells you what to ask. If you're not sure, ask payroll which rule they use.
 
 **Is my log on all my devices?**
-With Halfmoon Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its shifts to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Save a Backup, then open that file on the other device with Restore From a Backup. This replaces whatever is already there.
+With Halfmoon Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its shifts to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Export Backup, then open that file on the other device with Restore from Backup. This replaces whatever is already there.
 
 **Can my employer see any of this?**
 No. Your shifts and pay are only on your devices and, with Pro, in your own iCloud.
 
 **Can I lock Halfmoon, or delete everything?**
-Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Halfmoon shows your log. Settings › Delete Data deletes every job, shift, check and stub picture. Backups you saved stay until you delete them.
+Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Halfmoon shows your log. Settings › Delete Data deletes every job, shift, check and stub picture, and the weekly backups in the app. Backups you exported stay until you delete them.
 
 **Does Halfmoon check taxes and deductions?**
 No. It checks your pay before taxes.

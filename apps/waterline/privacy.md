@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Waterline Privacy Policy
 
-_Last updated: December 21, 2026_
+_Last updated: [RELEASE DATE]_
 
 Waterline: Aquarium Log ("Waterline") is made by [YOUR NAME]. This policy explains what happens to your information when you use the app.
 
@@ -17,7 +17,7 @@ Waterline collects no data. I can't see your tanks, tests or anything else you e
 
 - **On your device.** Everything you enter (tanks, test results, notes, photos, reminders) is stored on your iPhone, iPad or Mac. If you use the Apple Watch app, your iPhone sends your Watch a short summary of your tanks over Apple's own connection between them.
 - **In your iCloud, if you use Pro sync.** If you buy Waterline Pro and use iCloud sync, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
-- **In backup files.** Waterline saves a backup every week to its own folder on your device, which you can see in the Files app. If you choose a folder under Copy Backups To, it saves a copy there too. Backups you export go wherever you choose to save them. Backup files aren't encrypted, so anyone who can open your files can read them. If you use Share Tank, the file contains that tank's entire log, including photos, and goes only to the person you send it to.
+- **In backup files.** Waterline keeps weekly backups inside the app, on your device. If you choose a folder under Copy Backups To, it saves a copy there too. Backups you export go wherever you choose to save them. Backup files can be read by anyone who has them, unless you turn on Protect with a Password before you export one. If you use Share Tank, the file contains that tank's entire log, including photos, and goes only to the person you send it to.
 
 ## Deleting your data
 

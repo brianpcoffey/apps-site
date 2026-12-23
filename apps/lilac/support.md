@@ -17,10 +17,10 @@ No. Lilac isn't a method of birth control. Its fertile window is an estimate; ov
 Yes. Choose your method in Settings › My Cycle. Lilac then predicts your bleed from your pack and doesn't show a fertile window, because a hormonal method changes your cycle.
 
 **Is my log on all my devices?**
-With Lilac Pro, yes, if you want: turn on Settings › iCloud Sync on each iPhone, iPad and Mac, and your own iCloud keeps your log the same on all of them, encrypted. Days imported from Apple Health stay on the device that imported them, because Health already keeps them. Your Watch sends what you log to your iPhone. Without Pro, choose Settings › Backup & Export › Save a Backup, then open that file on the other device.
+With Lilac Pro, yes, if you want: turn on Settings › iCloud Sync on each iPhone, iPad and Mac, and your own iCloud keeps your log the same on all of them, encrypted. Days imported from Apple Health stay on the device that imported them, because Health already keeps them. Your Watch sends what you log to your iPhone. Without Pro, choose Settings › Backup & Export › Export Backup, then open that file on the other device.
 
 **Can I lock Lilac, or delete everything?**
-Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode. Private Widgets hides the details on your Home Screen and Lock Screen. Settings › Delete Data deletes everything you logged.
+Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode. Private Widgets hides the details on your Home Screen and Lock Screen. Settings › Delete Data deletes everything you logged, and the weekly backups in the app.
 
 **Lilac says something is worth mentioning to a clinician. Is something wrong?**
 Not necessarily. Lilac points out patterns that guidelines say are worth a conversation, like very long gaps between periods. It can't diagnose anything. If you're worried, talk to a healthcare professional.

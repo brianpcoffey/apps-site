@@ -33,13 +33,13 @@ Apple sells Waterline Pro and decides on refunds. In Waterline, choose Settings 
 With Pro, iCloud sync does it for you when both phones use the same Apple Account. Without Pro, use Settings › Backup & Restore › Export Backup, then Restore from Backup on the new phone. To be safe, pick a folder under Copy Backups To, such as one in iCloud Drive: Waterline then saves a copy there every week.
 
 **Can I lock Waterline, or delete everything?**
-Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Waterline shows your log. Settings › Delete Data deletes every tank, test, photo, fish, kit and piece of equipment. Backups you saved stay until you delete them.
+Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Waterline shows your log. Settings › Delete Data deletes every tank, test, photo, fish, kit and piece of equipment. The weekly backups in the app go too. Backups you exported stay until you delete them.
 
 **My tanks don't show up on my other device.**
 iCloud sync is part of Pro. On both devices, check that Settings shows iCloud Sync as On, and that they use the same Apple Account. "Storage Full" means your iCloud has no room for new entries. "Not Syncing" means iCloud reported a problem; Waterline keeps retrying. Settings such as units and the vacation pause are kept separately on each device.
 
 **I signed out of iCloud, or changed my Apple Account. Where are my tanks?**
-Synced entries are safe in your previous account's iCloud. Sign back in to it, and they'll come back. Before Waterline loads another account's log, it saves a copy of yours: in the Files app, in the Waterline folder, look for a name that starts with "Waterline Before iCloud Change". You can restore it under Settings › Backup & Restore. If you signed out while Waterline was open, the newest weekly backup is in the same folder.
+Synced entries are safe in your previous account's iCloud. Sign back in to it, and they'll come back. Before Waterline loads another account's log, it saves a copy of yours. To get it back, choose Settings › Backup & Restore and look under Kept on This Device.
 
 **After I bought Pro, every tank is there twice.**
 This happens if you restored the same backup on two devices before they started syncing, or restored a backup while your log was still loading from iCloud. Archive one of the two copies, then delete it under Archived Tanks. The other one stays complete.

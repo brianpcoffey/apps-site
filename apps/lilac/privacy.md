@@ -1,6 +1,6 @@
 # Lilac Privacy Policy
 
-_Last updated: December 21, 2026_
+_Last updated: [RELEASE DATE]_
 
 Lilac: Private Period Tracker ("Lilac") is made by [YOUR NAME]. This policy explains what happens to your information when you use the app.
 
@@ -13,7 +13,7 @@ Lilac collects no data. Your periods, symptoms and everything else you log stay 
 - **On your device.** Everything you log is stored on your iPhone, iPad or Mac, in the app's own storage. Your iPhone and Apple Watch exchange what you log and a short summary over Apple's own connection between them.
 - **In your iCloud, if you turn on sync.** iCloud Sync comes with Lilac Pro and stays off until you turn it on in Settings. When it's on, what you log is stored in your private iCloud account using Apple's CloudKit, so your iPhone, iPad and Mac show the same log. The health fields are encrypted, and your data is protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it. If you turn sync off, your log stays on the device, and you can delete Lilac's copy in iCloud from your device's iCloud storage settings.
 - **In Apple Health, if you turn that on.** You can import data from Apple Health, and choose to save your periods there. Apple Health lives on your device and is under your control. Anything Lilac imports from Health stays on the device that imported it: it's never synced to iCloud, even with sync on, and it isn't included in device backups. Lilac never sends Health data anywhere else.
-- **In files you make.** Backups, spreadsheets and doctor's reports go wherever you save or send them. They aren't encrypted, so anyone who can open your files can read them.
+- **In files you make.** Backups, spreadsheets and doctor's reports go wherever you save or send them, and anyone who has the file can read it. You can protect a backup with a password. Days from Apple Health are left out of a backup unless you add them. Lilac also keeps weekly backups inside the app, on your device, without anything from Apple Health.
 
 ## Consumer health data
 
