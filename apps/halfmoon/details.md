@@ -28,10 +28,9 @@ Halfmoon's math is based on the shifts and pay rules you enter. A difference doe
 - Shifts, calendar and pay rules | yes | yes
 - Expected pay for every period | yes | yes
 - The total of every check | yes | yes
-- Checks, line by line | Your first | Every one
+- Checks, line by line, with a PDF | Your first | Every one
 - Apple Watch app | yes | yes
 - Widgets | Shift and This Week | All of them
-- A PDF of a check | | yes
 - Your Year | | yes
 - iCloud Sync | | yes
 - App icons | | yes

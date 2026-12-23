@@ -2,6 +2,7 @@
 
 - If you allow it, your iPhone notices when you're in another state, and you can always log by hand
 - Every day shows why it counts for that state
+- Missing days can be filled in from your photos
 - Corrections keep a record of what was there before
 
 ## See where you stand {screen: iphone-2}

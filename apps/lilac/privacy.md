@@ -25,7 +25,7 @@ I have no copy of your log, so I can't give one to an employer, an insurer, a da
 
 ## Deleting your data
 
-Delete a day in Lilac, or choose Settings › Delete Data, and it's gone from the app on that device. With iCloud Sync on, it's also removed from iCloud and your other devices. Deleting the app removes what's on that device. Periods you saved to Apple Health stay there until you delete them in the Health app. Files you saved keep what's in them until you delete them.
+Delete a day in Lilac, or choose Settings › Delete Data, and it's gone from the app on that device. With iCloud Sync on, it's also removed from iCloud and your other devices. Deleting the app removes what's on that device. Periods you saved to Apple Health stay there until you delete them in the Health app. The weekly backups in the app keep a day you deleted until newer ones replace them. Delete Data deletes them too. Files you saved keep what's in them until you delete them.
 
 ## What Lilac does not do
 

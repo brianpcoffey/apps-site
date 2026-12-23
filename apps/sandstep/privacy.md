@@ -25,11 +25,11 @@ Automatic logging is optional, and Sandstep works without it.
 
 ## Photos
 
-Find Photos searches the photos you give it access to, on your device, for ones taken on a given day and at a given place. Sandstep copies only those you choose. Sandstep's copy of a photo doesn't include the location where it was taken; Sandstep records the date and state alongside it. A PDF is kept as is, with everything in it.
+Find Photos searches the photos you give it access to, on your device, for ones taken on a given day and at a given place. Sandstep copies only those you choose. Fill In from Photos reads their dates and places to suggest your missing days, and copies none. Sandstep's copy of a photo doesn't include the location where it was taken; Sandstep records the date and state alongside it. A PDF is kept as is, with everything in it.
 
 ## Deleting your data
 
-You can delete a day's record or a piece of proof in Sandstep. Under Settings › Delete Data you can delete all places, everything before a day, or the whole log. The app's own backups are deleted with the whole log. Backups you exported stay until you delete them. With Pro sync, what you delete also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
+You can delete a day's record or a piece of proof in Sandstep. Under Settings › Delete Data you can delete all places, everything before a day, or the whole log. The weekly backups in the app are deleted with the whole log. Otherwise they keep what was in them until newer ones replace them. Backups you exported stay until you delete them. With Pro sync, what you delete also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
 
 ## What Sandstep does not do
 

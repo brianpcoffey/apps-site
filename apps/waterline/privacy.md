@@ -21,7 +21,7 @@ Waterline collects no data. I can't see your tanks, tests or anything else you e
 
 ## Deleting your data
 
-Delete a tank in Waterline, and everything in it is gone. With Pro sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Deleting it there also empties Waterline on the devices that sync with it. Backups and files you saved keep what's in them until you delete them.
+Delete a tank in Waterline, and everything in it is gone from the app. The weekly backups in the app keep it until newer ones replace them, or until you choose Settings › Delete Data. With Pro sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Deleting it there also empties Waterline on the devices that sync with it. Backups and files you saved keep what's in them until you delete them.
 
 ## What Waterline does not do
 

@@ -20,7 +20,7 @@ You can type in a stub or scan it. A scan is read on your device and isn't sent 
 
 ## Deleting your data
 
-Delete a shift, a check or a job in Halfmoon, and it's gone from the app. With Pro sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With sync, your data then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
+Delete a shift, a check or a job in Halfmoon, and it's gone from the app. The weekly backups in the app keep it until newer ones replace them, or until you choose Settings › Delete Data. With Pro sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With sync, your data then stays in your iCloud until you delete it in your iCloud storage settings. Files you saved keep what's in them until you delete them.
 
 ## What Halfmoon does not do
 
