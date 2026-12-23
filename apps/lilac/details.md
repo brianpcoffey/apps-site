@@ -1,14 +1,14 @@
 ## Log in seconds {screen: iphone-2}
 
 - Log a period in one tap from the app, a widget or Control Center, by asking Siri, or with two taps on your Apple Watch
-- Flow, pain, 34 symptoms, moods, temperature, ovulation tests, your pill, tags and notes
+- Flow, pain, symptoms, moods, temperature, tests, your pill, tags and notes
 - On iPhone Duo, open it up to see Today and your calendar side by side
 
-## Honest predictions {screen: iphone-4}
+## Predictions from your own cycles {screen: iphone-4}
 
-- Your next period as a range that's only as wide as your cycles actually vary
-- "Learning your cycle" until there's enough to go on, instead of a guess dressed up as a date
+- Your next period as a range: regular cycles get a narrow one
 - Your fertile window, estimated from your cycles, ovulation tests and temperature
+- It tells you while it's still learning
 
 ## Bring your history {screen: iphone-8}
 
