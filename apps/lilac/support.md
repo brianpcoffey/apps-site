@@ -19,6 +19,9 @@ Yes. Choose your method in Settings › My Cycle. Lilac then predicts your bleed
 **Is my log on all my devices?**
 With Lilac Pro, yes, if you want: turn on Settings › iCloud Sync on each iPhone, iPad and Mac, and your own iCloud keeps your log the same on all of them, encrypted. Days imported from Apple Health stay on the device that imported them, because Health already keeps them. Your Watch sends what you log to your iPhone. Without Pro, choose Settings › Backup & Restore › Export Backup, then open that file on the other device.
 
+**I was pregnant. When do predictions start again?**
+With your first period afterwards. Bleeding in the first weeks isn't counted as one: six weeks after a birth, eight while you breastfeed, four after an early loss. If it was a period, open that day in the Calendar and turn on New Period Starts This Day.
+
 **Can I lock Lilac, or delete everything?**
 Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode. Private Widgets hides the details on your Home Screen and Lock Screen. Settings › Delete Data deletes everything you logged, and the weekly backups in the app.
 
