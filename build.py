@@ -184,7 +184,7 @@ def panel(app, root, home):
     inner = f"""{art(app)}
 <div class="words">
 <img class="app-icon" src="{root}{app['slug']}/icon.png" alt="" width="512" height="512">
-<{title} class="app-name">{esc(app['name'])}</{title}>
+<{title} class="app-name{" long" if len(app["name"]) > 12 else ""}">{esc(app['name'])}</{title}>
 <p class="tagline">{esc(app['tagline'])}</p>
 <p class="summary">{esc(app['short'] if home and app.get('short') else app['summary'])}</p>
 {action}

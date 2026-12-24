@@ -177,7 +177,10 @@ a.panel:active { scale: .98; }
 /* The card on the home page: everything in the middle, and one phone that stands in front of the drawing. */
 @container (max-width: 759px) {
   .tile .words { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 38px 24px 0; }
-  .tile .app-name { font-size: clamp(2.3rem, 11cqi, 2.900rem); margin-top: 18px; }
+  .tile .app-name { --name: clamp(2.3rem, 11cqi, 2.900rem); font-size: var(--name); margin-top: 18px; }
+  /* A long name on one line, as tall as the others', so what's below it stays where it is on every card. */
+  .tile .app-name.long { font-size: min(var(--name), (100cqi - 48px) / 9.2); line-height: calc(1.12 * var(--name)); }
+  .tile .app-name.long + .tagline { font-size: min(1.25rem, (100cqi - 48px) / 15.4); line-height: 1.875rem; }
   .tile .tagline { margin-top: 4px; }
   .tile .summary { max-width: 30ch; min-height: 3em; margin-top: 10px; }
   .tile .button { margin-top: 16px; min-height: 46px; padding: 0 22px; }
@@ -205,7 +208,9 @@ a.panel:active { scale: .98; }
 /* On the stage a card is only as tall as the screen has room for. */
 @container (min-width: 760px) {
   .tile { min-height: var(--tall); }
-  .tile .words { align-self: center; padding: 0 0 116px 60px; }
+  /* From the top, not in the middle: then every app's icon stands in the same place, whatever its words need. */
+  .tile .words { align-self: flex-start; padding: max(52px, (var(--tall) - 491px) / 2) 0 116px 60px; }
+  .tile .app-name.long { font-size: min(4.2rem, (48cqi - 60px) / 9.2); line-height: calc(1.12 * 4.2rem); }
   .tile .app-icon { width: 92px; }
   .tile .art { height: 132px; }
   .tile .phones { flex: none; height: var(--tall); padding-top: 52px; }
