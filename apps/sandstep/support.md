@@ -19,6 +19,9 @@ It shouldn't. Sandstep doesn't follow you all the time: it waits for your iPhone
 **Is my log on all my devices?**
 With Sandstep Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its answers to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Export Backup, then open that file on the other device with Restore from Backup. This replaces whatever is already there.
 
+**I signed out of iCloud, or changed my Apple Account. Where is my log?**
+When you sign out, your days stay on this device. Before Sandstep loads another account's log, it saves a copy of yours. To get it back, choose Settings › Backup & Restore and look under Kept on This Device.
+
 **Who can see where I was?**
 Only you, and anyone you send a report to. Your days are on your devices and, with Pro, in your own iCloud. App Lock, in Settings, asks for Face ID, Touch ID or your passcode. Settings › Delete Data can delete your places, part of your log or all of it.
 

@@ -13,6 +13,9 @@ It depends on your state and your employer, and sometimes on a union contract. W
 **Is my log on all my devices?**
 With Halfmoon Pro, yes: iCloud Sync keeps your log the same on your iPhone, iPad and Mac when they use the same Apple Account, and your Watch sends its shifts to your iPhone. Without Pro, each device keeps its own log. To move one, choose Settings › Backup & Restore › Export Backup, then open that file on the other device with Restore from Backup. This replaces whatever is already there.
 
+**I signed out of iCloud, or changed my Apple Account. Where is my log?**
+When you sign out, your shifts stay on this device. Before Halfmoon loads another account's log, it saves a copy of yours. To get it back, choose Settings › Backup & Restore and look under Kept on This Device.
+
 **Can my employer see any of this?**
 No. Your shifts and pay are only on your devices and, with Pro, in your own iCloud.
 
