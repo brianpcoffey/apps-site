@@ -28,10 +28,16 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 
 `assets/site.js` fetches the other pages ahead and swaps only `.page`, so the bar stays where it is and nothing waits for the network. Addresses, the back button and plain links work as usual. What a page needs from JavaScript goes in `setUp(page)`, which runs again for every page. A new build is noticed by the `?v=` of the stylesheet, and then the page loads normally.
 
+## The home page's stage
+
+`showcase()` in `build.py` makes it: a row of cards that scrolls sideways and stops at every app, and a glass bar of icons that links to them (`/#<slug>` opens the page at that app). That much works without JavaScript. `stage()` in `assets/site.js` keeps the bar in step and goes on to the next app every seven seconds (`runs` in `assets/site.css`), until someone swipes, clicks or presses the pause button. With Reduce Motion it never moves by itself.
+
+A drawing in `art.html` also stands behind the titles of the privacy, support and terms pages (`.head`), on the cards under *Help, privacy and terms* (`.sheet`) and on the Mac's desktop (`.wall`). On the stage's wide cards (`.tile`) it stays below 150 px, clear of the words.
+
 ## Add an app
 
 1. Copy the entry in `apps.json` and change it. `slug` becomes the address: `/<slug>/`, `/<slug>/privacy/`, `/<slug>/support/` and `/<slug>/terms/`.
-2. Make `apps/<slug>/` with the files from the table. Pictures are JPEG: iPhone 880 × 1912, iPad 1120 × 1493, Mac 1800 × 1125, Watch 832 × 992 (made by `AppStore/watch-frames.swift` in each app's repository). `heroScreens` and `{screen: …}` use pictures of the screen alone, 972 × 2116, in `screens/`. `short` is the line on the home page's card, and `macScreen` the window on the home page's Mac desktop: 1600 × 1126, also in `screens/`. Every app gets a card of the same size, in the order of `apps.json`.
+2. Make `apps/<slug>/` with the files from the table. Pictures are JPEG: iPhone 880 × 1912, iPad 1120 × 1493, Mac 1800 × 1125, Watch 832 × 992 (made by `AppStore/watch-frames.swift` in each app's repository). `heroScreens` and `{screen: …}` use pictures of the screen alone, 972 × 2116, in `screens/`. `short` is the line on the home page's card, and `macScreen` the window on the home page's Mac desktop: 1600 × 1126, also in `screens/`. Every app gets a card on the stage, an icon in the bar below it, one in the Mac's Dock and a row under *Help, privacy and terms*, all in the order of `apps.json`. The home page stays as long as it is, tried with ten apps.
 3. In `details.md`, `## Title {screen: name}` makes a large section with a picture, `## Title {plan: price}` a price card, and a plain `## Title` a small card. What the app isn't, such as "A logbook, not a vet", is a small card with a sentence instead of a list, next to the features it's about.
 4. `python3 build.py`. It stops when a link leads nowhere, a page loads something from another server, a picture has no alt text, a link or button has no words, or an app's colors are hard to read.
 

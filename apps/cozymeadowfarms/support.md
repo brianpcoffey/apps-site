@@ -5,7 +5,7 @@ Questions, bugs or ideas: **[SUPPORT EMAIL]**. I read every message.
 ## Common questions
 
 **I haven't played for a while. Did I lose anything?**
-No. Nothing withers, runs away or expires. Your crops wait, and your stall and café may even have earned something.
+No. Your crops and animals wait for you, and your stall and café may even have earned something.
 
 **Is my farm on all my devices?**
 Yes, if they use the same Apple Account and iCloud is on. Check Settings › Sync with iCloud in the game. If you played on two devices without a connection, the game asks which farm to keep.

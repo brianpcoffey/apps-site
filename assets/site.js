@@ -107,7 +107,7 @@ bendBar();
 
 // ---- Round glass buttons ----
 const svg = path => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-const shapes = { back: 'M15 4.5 7.5 12l7.5 7.5', next: 'M9 4.5l7.5 7.5L9 19.5', close: 'M6 6l12 12M18 6 6 18' };
+const shapes = { back: 'M15 4.5 7.5 12l7.5 7.5', next: 'M9 4.5l7.5 7.5L9 19.5', close: 'M6 6l12 12M18 6 6 18', pause: 'M8.5 6.500v11M15.500 6.500v11', play: 'M8.500 6.500l9 5.500-9 5.500Z' };
 function roundButton(shape, label, action) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -116,6 +116,92 @@ function roundButton(shape, label, action) {
   button.innerHTML = svg(shapes[shape]);
   button.addEventListener('click', action);
   return button;
+}
+
+// ---- The stage on the home page: one app at a time ----
+// The row scrolls by itself, like any other. This only keeps the bar of icons in step, marks the card in the middle, and
+// goes on to the next app until someone takes over. How long an app stays is up to the animation in the stylesheet.
+let lastApp;
+function stage(show, signal) {
+  const row = show.querySelector('.apps'), cards = [...row.children], strip = show.querySelector('.strip'), picks = [...strip.children];
+  const middle = (part, box) => part.offsetLeft + part.offsetWidth / 2 - box.clientWidth / 2;
+  let at = -1, going = false, landed;
+  const mark = i => {
+    if (i === at) return;
+    at = i;
+    cards.forEach((card, n) => card.firstElementChild.classList.toggle('on', n === i));
+    picks.forEach((pick, n) => { if (n === i) pick.setAttribute('aria-current', 'true'); else pick.removeAttribute('aria-current'); });
+    strip.scrollTo({ left: middle(picks[i], strip), behavior: calm.matches ? 'instant' : 'smooth' });
+  };
+  const nearest = () => cards.reduce((best, card, i) => Math.abs(middle(card, row) - row.scrollLeft) < Math.abs(middle(cards[best], row) - row.scrollLeft) ? i : best, 0);
+  const land = () => { clearTimeout(landed); going = false; };
+  const go = (i, behavior = calm.matches ? 'instant' : 'smooth') => {
+    going = true;
+    clearTimeout(landed);
+    landed = setTimeout(land, 1600);
+    row.scrollTo({ left: middle(cards[i], row), behavior });
+  };
+
+  // It plays by itself. The button stops it, and so does anyone who swipes, clicks or types.
+  let button;
+  const play = plays => {
+    if (!button || plays === show.classList.contains('plays')) return;
+    show.classList.toggle('plays', plays);
+    button.setAttribute('aria-label', plays ? 'Pause' : 'Play');
+    button.innerHTML = svg(shapes[plays ? 'pause' : 'play']);
+  };
+  if (!calm.matches && cards.length > 1) {
+    button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'plays-button';
+    button.addEventListener('click', () => play(!show.classList.contains('plays')));
+    strip.after(button);
+    play(true);
+    strip.addEventListener('animationend', event => { if (event.animationName === 'runs') go((at + 1) % cards.length); });
+    const seen = new IntersectionObserver(([entry]) => show.classList.toggle('waits-here', entry.intersectionRatio < .5), { threshold: [0, .5] });
+    seen.observe(row);
+    signal.addEventListener('abort', () => seen.disconnect());
+  }
+
+  let drawn;
+  row.addEventListener('scroll', () => {
+    if (!going) play(false);
+    drawn ??= requestAnimationFrame(() => { drawn = null; mark(nearest()); });
+  }, { passive: true });
+  row.addEventListener('scrollend', land);
+  strip.addEventListener('click', event => {
+    const i = picks.indexOf(event.target.closest('.pick'));
+    if (i < 0 || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    play(false);
+    go(i);
+  });
+  strip.addEventListener('keydown', event => {
+    const way = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!way) return;
+    event.preventDefault();
+    const i = Math.max(0, Math.min(cards.length - 1, picks.indexOf(document.activeElement) + way));
+    play(false);
+    picks[i].focus({ preventScroll: true });
+    go(i);
+  });
+  // A neighbor at the side comes to the middle first. The card in the middle opens.
+  row.addEventListener('click', event => {
+    const i = cards.indexOf(event.target.closest('.apps > li'));
+    if (i < 0 || i === at || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    play(false);
+    go(i);
+  });
+  row.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) go(cards.indexOf(event.target.closest('.apps > li'))); });
+  let width = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; go(at, 'instant'); } }, { signal });
+
+  // Coming back from an app, its card is on the stage again.
+  const start = Math.max(0, cards.findIndex(card => card.id === (location.hash.slice(1) || lastApp)));
+  if (start) go(start, 'instant');
+  mark(start);
+  show.classList.add('live');
 }
 
 // ---- What each page needs. It runs again for every page you go to ----
@@ -132,6 +218,21 @@ function setUp(page) {
     }, { rootMargin: '-40px 0px 0px' });
     seen.observe(title);
     signal.addEventListener('abort', () => seen.disconnect());
+  }
+
+  const show = page.querySelector('.show');
+  if (show) stage(show, signal);
+
+  // Help, privacy and terms open at the app you come from. On a phone the chosen icon moves into view.
+  const side = page.querySelector('.side');
+  if (side) {
+    const choice = lastApp && side.querySelector(`[value="${lastApp}"]`), strip = side.querySelector('.strip');
+    const center = (behavior = 'smooth') => {
+      const label = side.querySelector(':checked').closest('label');
+      strip.scrollTo({ left: label.offsetLeft - strip.offsetLeft + label.offsetWidth / 2 - strip.clientWidth / 2, behavior: calm.matches ? 'instant' : behavior });
+    };
+    if (choice) { choice.checked = true; center('instant'); }
+    side.addEventListener('change', () => center());
   }
 
   // The panel: phones that turn to the pointer.
@@ -162,7 +263,7 @@ function setUp(page) {
       target.classList.remove('waits');
       target.addEventListener('transitionend', () => target.classList.remove('arrives'), { once: true });
     }), { rootMargin: '0px 0px -6% 0px' });
-    page.querySelectorAll('.spotlight, .card, .desktop, .text .list, .help .list').forEach(card => {
+    page.querySelectorAll('.spotlight, .card, .desktop, .text .list, .split').forEach(card => {
       // What's on screen already stays as it is, so nothing flickers when the page opens.
       if (card.getBoundingClientRect().top < innerHeight) return;
       card.classList.add('waits');
@@ -422,6 +523,7 @@ function replacePage(next, url, y) {
   const old = document.querySelector('.page:not(.leaving)'), page = document.adoptNode(next.querySelector('.page'));
   const times = new Map([...drawings(old)].map(([part, animation]) => [part, animation.currentTime]));
   leave.abort();
+  lastApp = where(shown).app ?? lastApp;
   root.classList.remove('fresh');
   shown = url.pathname;
   updateHead(next, url);
@@ -484,7 +586,7 @@ function slide(next, url, y, way) {
 // picture of it, so nothing has to be drawn twice. The rest fades in around it.
 function grow(next, url, y) {
   const look = `.panel.app-${where(shown).app ?? where(url.pathname).app}`;
-  const seen = box => box && box.bottom > 0 && box.top < innerHeight;
+  const seen = box => box && box.bottom > 0 && box.top < innerHeight && box.right > innerWidth * .2 && box.left < innerWidth * .8;
   const card = document.querySelector(`.page:not(.leaving) ${look}`), a = card?.getBoundingClientRect();
   // Under the pointer the phones are lifted and turned.
   const phones = card?.matches('a:hover') && card.querySelector('.phones'), tilt = phones && phones.style.cssText, turning = phones && phones.classList.contains('turning');
@@ -515,7 +617,7 @@ function grow(next, url, y) {
     panel.style.transformOrigin = '0 0';
     moves.push(panel.animate({ transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${size})`, 'none'] }, timing));
     if (Math.abs(a.height / size - b.height) > 1) moves.push(panel.animate({ height: [`${a.height / size}px`, `${b.height}px`] }, timing));
-    const others = [...page.querySelectorAll('main > *, .apps > *, footer')].filter(part => !part.contains(panel));
+    const others = [...page.querySelectorAll('main > *, .apps > *, .picks, footer')].filter(part => !part.contains(panel));
     others.filter(part => seen(part.getBoundingClientRect())).forEach(arrive);
     const landing = phones && page.querySelector('div.panel .phones');
     if (landing) {
@@ -550,6 +652,8 @@ async function open(url, { y = 0, quiet = false, remember }) {
     old.replaceWith(page);
     show();
   } else if (tabs) slide(next, url, y, Math.sign(then.at - now.at) || 1);
+  // The same page of another app: side by side, like the tabs.
+  else if (now.app && then.app && then.at > 0) slide(next, url, y, 1);
   else grow(next, url, y);
   document.getElementById('main').focus({ preventScroll: true });
   loadAhead();

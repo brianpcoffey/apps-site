@@ -1,7 +1,7 @@
 ## Grow at your own pace {screen: iphone-2}
 
 - 34 crops, 12 fruit trees and 14 kinds of animals, growing in real time, also while the app is closed
-- Nothing withers, there's no energy bar, and coming back is always good news
+- No energy bar and no rush
 - Eight skills to level up to 99, with perks to choose along the way
 
 ## Make it yours {screen: iphone-3}

@@ -45,6 +45,7 @@ ICONS = {  # drawn for this site, 24 × 24
     "overview": '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M8 9.5h8M8 14h5"/>',
     "support": '<path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-.9 0-1.800-.1-2.600-.3L5 20.200l.8-3.700c-1.500-1.300-2.300-3.200-2.300-5.300C3.500 7.200 7.300 4 12 4Z"/>',
     "privacy": '<rect x="5" y="10.500" width="14" height="9.500" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',
+    "terms": '<path d="M7 3.500h6.500L18 8v12.500H7Z"/><path d="M13.500 3.500V8H18M10 12.500h5M10 16.500h5"/>',
     "once": '<circle cx="12" cy="12" r="8.500"/><path d="M14.600 9.300c-.5-.9-1.500-1.400-2.600-1.400-1.500 0-2.700.8-2.700 2s1.100 1.700 2.700 2.100 2.700.9 2.700 2.100-1.200 2-2.700 2c-1.200 0-2.200-.5-2.700-1.500M12 6.400v11.200"/>',
     "devices": '<rect x="3" y="5" width="13" height="9.500" rx="2"/><path d="M6.500 18h6"/><rect x="15.500" y="9.500" width="5.500" height="10" rx="1.800" fill="var(--card)"/>',
     "auto": '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>',
@@ -190,7 +191,7 @@ def panel(app, root, home):
 </div>
 {phones}"""
     if home:
-        return f'<li class="holder"><a class="panel tile app-{app["slug"]}" href="{app["slug"]}/">{inner}</a></li>'
+        return f'<li class="holder" id="{app["slug"]}"><a class="panel tile app-{app["slug"]}" href="{app["slug"]}/">{inner}</a></li>'
     return f'<div class="holder"><div class="panel app-{app["slug"]}">{inner}</div></div>'
 
 
@@ -233,6 +234,46 @@ def facts(app):
     return '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in app.get("facts", [])) + "</dl>"
 
 
+def showcase():
+    """All apps on one stage, one at a time. It's a row that scrolls sideways, so a finger, a trackpad and the links in the
+    glass bar all move it, also without JavaScript. site.js adds the rest: it plays by itself until someone takes over."""
+    picks = "".join(f'<a class="pick app-{a["slug"]}" href="#{a["slug"]}" data-name="{esc(a["name"])}"><img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180">'
+                    f'<span><b>{esc(a["name"])}</b></span></a>' for a in apps)
+    return f"""<section class="show" aria-label="The apps">
+<ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>
+<nav class="picks glass" aria-label="Choose an app"><div class="strip">{picks}</div></nav>
+</section>"""
+
+
+PAPERS = [  # The pages every app has besides its own: folder, name, and what's in it.
+    ("support", "Support", "Answers, and my email address"),
+    ("privacy", "Privacy Policy", "What’s stored, and where"),
+    ("terms", "Terms of Use", "The rules, in plain English"),
+]
+
+
+def directory():
+    """Help, privacy and terms, like Settings on a Mac: the apps on the side, and the pages of the chosen one next to them.
+    Radio buttons again, so it needs no JavaScript."""
+    side = "".join(
+        f'<label><input type="radio" name="help" value="{a["slug"]}" autocomplete="off"{"" if n else " checked"}>'
+        f'<img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><span>{esc(a["name"])}</span></label>' for n, a in enumerate(apps))
+    sheets = "".join(
+        f'<div class="sheet app-{a["slug"]}">{art(a)}<h3>{esc(a["name"])}</h3><ul>'
+        + "".join(f'<li><a href="{a["slug"]}/{folder}/">{icon(folder)}<span><b>{name}</b> <small>{about}</small></span>{icon("next")}</a></li>' for folder, name, about in PAPERS)
+        + "</ul></div>" for a in apps)
+    return f"""<section class="help" aria-labelledby="help"><div class="lead"><h2 id="help">Help, privacy and terms</h2></div>
+<div class="split"><fieldset class="side"><legend class="hidden">App</legend><div class="strip">{side}</div></fieldset><div class="sheets">{sheets}</div></div></section>"""
+
+
+def others(app, tab=""):
+    """The way to the same page of the other apps, at the end of every page of an app."""
+    title = {"": "More apps", "support": "Support for the other apps", "privacy": "Privacy in the other apps", "terms": "Terms of the other apps"}[tab]
+    up, folder = ("../../", f"{tab}/") if tab else ("../", "")
+    links = "".join(f'<a href="{up}{a["slug"]}/{folder}"><img src="{up}{a["slug"]}/icon-180.png" alt="" width="180" height="180"><span>{esc(a["name"])}</span></a>' for a in apps if a is not app)
+    return f'<nav class="others" aria-label="{title}"><h2>{title}</h2><div class="strip">{links}</div></nav>'
+
+
 # ---- Pages ----------------------------------------------------------------------------------------
 
 def page(path, title, description, body, app=None, tab=None, bar_title=""):
@@ -245,7 +286,7 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
         here = "../" * (len(Path(path).parts) - 1)
         tabs = "".join(
             f'<a href="{here + target or "./"}"{" aria-current=page" if key == tab else ""}>{icon(key)}<span>{text}</span></a>'
-            for key, text, target in (("overview", "Overview", ""), ("support", "Support", "support/"), ("privacy", "Privacy", "privacy/")))
+            for key, text, target in (("overview", "Overview", ""), ("support", "Support", "support/"), ("privacy", "Privacy", "privacy/"), ("terms", "Terms", "terms/")))
         tab_bar = f'<nav class="tabs glass" aria-label="{esc(app["name"])}">{tabs}</nav>'
         icon_links = f'<link rel="icon" href="{root}{app["slug"]}/icon-180.png"><link rel="apple-touch-icon" href="{root}{app["slug"]}/icon-180.png">'
         image = f'<meta property="og:image" content="{site["address"].rstrip("/")}/{app["slug"]}/icon.png">'
@@ -316,7 +357,7 @@ def desktop():
 <div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with menus and keyboard shortcuts. Open one from the Dock.</p></div>
 <div class="desktop">{walls}<div class="menus" aria-hidden="true"><span class="names">{names}</span>{menus}<span class="clock"><span class="date"></span> <span class="time">9:41</span></span></div>
 <div class="windows">{windows}</div>
-<fieldset class="dock glass"><legend class="hidden">The app on the desktop</legend>{dock}</fieldset></div>
+<fieldset class="dock glass{" many" if len(shown) > 6 else ""}"><legend class="hidden">The app on the desktop</legend>{dock}</fieldset></div>
 </section>"""
 
 
@@ -328,27 +369,27 @@ PROMISES = [  # True for every app here. Check them when an app is added or chan
 
 
 def home():
-    rows = "".join(
-        f'<div class="links app-{a["slug"]}"><img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><h3>{esc(a["name"])}</h3>'
-        f'<a href="{a["slug"]}/support/">Support{icon("next")}</a><a href="{a["slug"]}/privacy/"><span>Privacy<span class="more"> Policy</span></span>{icon("next")}</a>'
-        f'<a href="{a["slug"]}/terms/"><span>Terms<span class="more"> of Use</span></span>{icon("next")}</a></div>' for a in apps)
     promises = "".join(f'<li class="card">{icon(shape)}<h3>{title}</h3><p>{text}</p></li>' for shape, title, text in PROMISES)
     body = f"""<div class="large-title"><h1>{esc(site['title'])}</h1><p>{esc(site['intro'])}</p></div>
-<ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>
+{showcase()}
 {desktop()}
 <section class="promises" aria-labelledby="promises"><h2 id="promises">The same in every app</h2><ul>{promises}</ul></section>
-<section class="help"><h2>Help, privacy and terms</h2><div class="list">{rows}</div></section>"""
+{directory()}"""
     page("", site["title"], site["intro"], body)
 
 
 def app_pages(app):
     slug, name = app["slug"], app["name"]
     full = f"{name}: {app['tagline']}"
-    page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + gallery(app) + details(app), app, "overview", name)
-    small = f'<img class="app-icon" src="../icon.png" alt="" width="512" height="512">'
+    page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + gallery(app) + details(app) + others(app), app, "overview", name)
     for tab, title in (("privacy", "Privacy Policy"), ("support", "Support"), ("terms", "Terms of Use")):
         text = article(folders[slug] / f"{tab}.md")
-        page(f"{slug}/{tab}", f"{name} {title}", f"{title} for {full}.", f'<article class="text {tab}">{small}{text}</article>', app, tab, tab.capitalize())
+        # The title and the date stand on the app's colors, like the top of its main page.
+        found = re.match(r"<h1>(.*?)</h1>\n?(?:<p><em>(Last updated.*?)</em></p>\n?)?", text)
+        date = f'<p class="when">{found[2]}</p>' if found[2] else ""
+        top = (f'<div class="holder"><div class="panel head app-{slug}">{art(app)}<div class="words"><img class="app-icon" src="../icon.png" alt="" width="512" height="512">'
+               f'<div><h1>{found[1].replace(esc(name), f"<span>{esc(name)}</span>", 1)}</h1>{date}</div></div></div></div>')
+        page(f"{slug}/{tab}", f"{name} {title}", f"{title} for {full}.", f'{top}<article class="text {tab}">{text[found.end():]}</article>{others(app, tab)}', app, tab, tab.capitalize())
 
 
 def website():
@@ -370,6 +411,7 @@ def colors():
 .app-{slug} .app-icon {{ view-transition-name: {slug}-icon; }}
 .desktop:has([value={slug}]:checked) :is(.wall, .window, b).app-{slug} {{ --on: 1; }}
 .desktop:has([value={slug}]:checked) .window.app-{slug} {{ visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }}
+.split:has([value={slug}]:checked) .sheet.app-{slug} {{ --on: 1; --off: 0; visibility: visible; }}
 """)
         own = folders[slug] / "style.css"
         if own.exists():

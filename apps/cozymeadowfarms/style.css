@@ -4,7 +4,8 @@
 .app-cozymeadowfarms .near { fill: light-dark(#86C75B, #3F7A2B); }
 .app-cozymeadowfarms.tile .art { height: 330px; }
 @container (min-width: 760px) {
-  div.app-cozymeadowfarms .art, a.app-cozymeadowfarms .art { height: 210px; }
+  div.app-cozymeadowfarms .art { height: 210px; }
+  .app-cozymeadowfarms.tile .art { height: 150px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .app-cozymeadowfarms .hill { animation: hill-settles 1.7s var(--smooth) both; }
