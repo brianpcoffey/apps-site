@@ -9,7 +9,7 @@
 
 - Your days in each state this year, and how many you have left before a limit you're tracking
 - An evening reminder if today hasn't been logged
-- Each state's rule in plain English, with its official source
+- The day rules of 15 states in plain English, each with its official source
 
 ## A record, not tax advice
 

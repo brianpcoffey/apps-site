@@ -10,7 +10,7 @@ Halfmoon collects no data. I can't see your shifts, your pay or your stubs. Neit
 
 ## Where your data lives
 
-- **On your device.** Your jobs, rates, shifts and checks are stored on your iPhone, iPad or Mac. Your iPhone and Apple Watch exchange shifts and a short summary over Apple's own connection between them.
+- **On your device.** Your jobs, rates, shifts and checks are stored on your iPhone, iPad or Mac. Your iPhone and Apple Watch exchange shifts and a short summary over Apple's own connection between them. If you back up your device with iCloud Backup, that backup has your log too.
 - **In your iCloud, if you use Pro sync.** With Halfmoon Pro and iCloud turned on for Halfmoon on your device, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
 - **In files you make.** Backups, spreadsheets and PDFs go wherever you save or send them, and anyone who has the file can read it. You can protect a backup with a password. Halfmoon also keeps weekly backups inside the app, on your device. If you choose a folder under Copy Backups To, it saves a copy there too.
 

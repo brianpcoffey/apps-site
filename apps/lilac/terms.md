@@ -14,7 +14,7 @@ Lilac estimates your next period, fertile window and ovulation from what you log
 
 ## Free and Lilac Pro
 
-Logging, predictions, the calendar, your history, reminders, widgets, Apple Watch, Siri, Apple Health, import and export are free. Lilac Pro is a single purchase, not a subscription, and it doesn't renew. The App Store shows the price in your currency before you buy. Pro works on every device signed in to the same Apple Account, and with Family Sharing.
+Logging, predictions, the calendar, your history, reminders, the Cycle, Quick Log and Pill widgets, Apple Watch, Siri, Apple Health, import and export are free. Lilac Pro is a single purchase, not a subscription, and it doesn't renew. The App Store shows the price in your currency before you buy. Pro works on every device signed in to the same Apple Account, and with Family Sharing.
 
 ## Refunds
 

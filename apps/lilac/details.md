@@ -23,7 +23,7 @@ Lilac's dates are estimates based on your logs and research averages. It isn't a
 ## Private by design
 
 - No account, no ads, no tracking, no servers
-- Your log stays on your devices, and in your own iCloud only if you turn on sync
+- Your log is only on your devices and in your own iCloud. iCloud Sync is off until you turn it on
 - App Lock, plus widgets that can hide their details
 
 ## Free and Pro {compare: $4.99 once, in the US}

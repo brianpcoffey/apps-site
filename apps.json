@@ -197,12 +197,12 @@
     "email": "lilac@brianpcoffey.com",
     "name": "Lilac",
     "tagline": "Private Period Tracker",
-    "summary": "Log your period in one tap, and Lilac shows when the next one is likely to start, as an honest range. Track symptoms, fertility signs and patterns, with no account and nothing on a server.",
+    "summary": "Log your period in one tap, and Lilac shows when the next one is likely to start, as an honest range. Track symptoms, fertility signs and patterns, with no account and no server.",
     "short": "Log your period in one tap. See when the next one is likely to start, and keep it all private.",
     "appStore": "",
     "facts": [
       ["Price", "Free"],
-      ["Lilac Pro", "$4.99 once"],
+      ["Lilac Pro", "$4.99 once, in the US"],
       ["Works on", "iPhone, iPad, Mac and Apple Watch"],
       ["Account", "None needed"]
     ],

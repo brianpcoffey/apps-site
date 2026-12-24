@@ -21,7 +21,7 @@ Cycling grows the bacteria that turn ammonia into nitrate. If you've just set up
 ## Common questions
 
 **Is Waterline really free?**
-Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited tests, charts, timers, guidance, reminders, fish and plant records, photos, calculators, share cards and backups. Waterline Pro is a single purchase, not a subscription, for unlimited tanks, the tools for several tanks, your tanks on the Apple Watch face, widgets, export and custom tests. The Apple Watch app itself is free. One purchase covers iPhone, iPad, Mac and Apple Watch.
+Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited tests, charts, timers, guidance, reminders, fish and plant records, photos, calculators, share cards, backups and the Water Change widget. Waterline Pro is a single purchase, not a subscription, for unlimited tanks, the tools for several tanks, your tanks on the Apple Watch face, all the other widgets, export and custom tests. The Apple Watch app itself is free. One purchase covers iPhone, iPad, Mac and Apple Watch.
 
 **I bought Pro on another device. How do I get it here?**
 Open Settings › Waterline Pro › Restore Purchases while signed in with the same Apple Account. Family Sharing members get Pro too.

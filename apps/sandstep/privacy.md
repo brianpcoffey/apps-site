@@ -19,7 +19,7 @@ Automatic logging is optional, and Sandstep works without it.
 
 ## Where your data lives
 
-- **On your device.** Your days, places, notes, photos, receipts and files are stored on your iPhone, iPad or Mac. Your iPhone sends your Apple Watch a short summary (your days in each state, and where today counts) over Apple's own connection between them, and the Watch sends back where you tell it you are.
+- **On your device.** Your days, places, notes, photos, receipts and files are stored on your iPhone, iPad or Mac. Your iPhone sends your Apple Watch a short summary (your days in each state, and where today counts) over Apple's own connection between them, and the Watch sends back where you tell it you are. If you back up your device with iCloud Backup, that backup has your log too.
 - **In your iCloud, if you use Pro sync.** With Sandstep Pro and iCloud turned on for Sandstep on your device, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
 - **In files you make.** Backups, reports and spreadsheets go wherever you save or send them. Anyone who has the file can read where you were, but you can protect a backup with a password. Sandstep also keeps the last four weekly backups inside the app, on your device. If you choose a folder under Copy Backups To, it saves a copy there too.
 
