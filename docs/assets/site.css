@@ -210,7 +210,7 @@ a.panel:active { scale: .98; }
   .tile { min-height: var(--tall); }
   /* From the top, not in the middle: then every app's icon stands in the same place, whatever its words need. */
   .tile .words { align-self: flex-start; padding: max(52px, (var(--tall) - 491px) / 2) 0 116px 60px; }
-  .tile .app-name.long { font-size: min(4.2rem, (48cqi - 60px) / 9.2); line-height: calc(1.12 * 4.2rem); }
+  .tile .app-name.long { font-size: min(4.2rem, (48cqi - 84px) / 9.2); line-height: calc(1.12 * 4.2rem); }
   .tile .app-icon { width: 92px; }
   .tile .art { height: 132px; }
   .tile .phones { flex: none; height: var(--tall); padding-top: 52px; }
