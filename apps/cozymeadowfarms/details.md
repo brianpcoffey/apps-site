@@ -1,10 +1,10 @@
-## Grow at your own pace {screen: iphone-3}
+## Grow at your own pace {screen: iphone-2}
 
 - 34 crops, 12 fruit trees and 14 kinds of animals, growing in real time, also while the app is closed
 - Nothing withers, there's no energy bar, and coming back is always good news
 - Eight skills to level up to 99, with perks to choose along the way
 
-## Make it yours {screen: iphone-2}
+## Make it yours {screen: iphone-3}
 
 - Dress your own farmer, who walks the farm with a pet behind them, and dances when you ask
 - Buy land piece by piece, draw a creek, bridge it, and decorate all of it
@@ -15,13 +15,13 @@
 - 100 recipes from the mill, the oven, the dairy and more, 94 of them free
 - Set your own prices at the farmers market, fill the neighbors' orders, or serve it all in your café
 
-## Always something to do {screen: iphone-4}
+## Always something to do {screen: iphone-5}
 
 - An old mine with 40 floors, minecart rides and a mole who helps you dig
 - Fishing, critter catching, a weekly fair with small games, and a museum to fill
 - A riverboat, a balloon, a night market, and a little railway you lay yourself
 
-## A farm to share {screen: iphone-5}
+## A farm to share {screen: iphone-9}
 
 - Framed photos of your farm, moving pictures and stickers, to send to friends
 - The first one each day brings a small surprise

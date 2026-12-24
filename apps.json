@@ -274,7 +274,7 @@
     "macScreen": ["mac-1", "Cozy Meadow Farms on a Mac: a decorated farm with a fountain, a creek and a lavender field"],
     "heroScreens": [
     ["iphone-1", "A grown farm with a fountain, a lavender field and a creek"],
-    ["iphone-2", "The wardrobe, with the player’s own farmer and a pet"]
+    ["iphone-3", "The wardrobe, with the player’s own farmer and a pet"]
   ],
     "screenshots": {
     "iphone": [
@@ -282,10 +282,10 @@
       "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
       "The wardrobe, with clothes, hats, hair and pets for your own farmer",
       "The farmers market, with goods on the stall and coins to collect",
-      "A minecart ride through the old mine, collecting gems",
+      "Digging in the old mine, with a treasure chest, ores, a minecart and a powder keg going off",
       "The nursery, with eggs to hatch and baby animals",
       "A furnished living room in the farmhouse",
-      "Cake stack, one of the games at the fair",
+      "Cake stack, one of the games at the fair, with the next layer swinging above a tall cake",
       "A framed photo of the farm, ready to share",
       "Moon Meadow, one of eleven more lands with Pro"
     ],
@@ -294,10 +294,10 @@
       "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
       "The wardrobe, with clothes, hats, hair and pets for your own farmer",
       "The farmers market, with goods on the stall and coins to collect",
-      "A minecart ride through the old mine, collecting gems",
+      "Digging in the old mine, with a treasure chest, ores, a minecart and a powder keg going off",
       "The nursery, with eggs to hatch and baby animals",
       "A furnished living room in the farmhouse",
-      "Cake stack, one of the games at the fair",
+      "Cake stack, one of the games at the fair, with the next layer swinging above a tall cake",
       "A framed photo of the farm, ready to share",
       "Moon Meadow, one of eleven more lands with Pro"
     ],
