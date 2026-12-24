@@ -11,8 +11,11 @@
 .app-halfmoon .moon i:last-child { top: 0; }
 .app-halfmoon .moon i:last-child::before { bottom: 0; background: #F7E1EA; }
 .app-halfmoon.tile .art { height: 330px; }
+.app-halfmoon.sheet .art { --level: 50%; --moon: 108px; --x: 78%; }
+.app-halfmoon.head .art { --level: 42%; --moon: 72px; --x: 78%; }
 @container (min-width: 760px) {
-  div.app-halfmoon .art, a.app-halfmoon .art { height: 210px; --level: 48%; --moon: 176px; --x: 25%; }
+  div.app-halfmoon .art { height: 210px; --level: 48%; --moon: 176px; --x: 25%; }
+  .app-halfmoon.tile .art { height: 150px; --level: 50%; --moon: 124px; --x: 38%; }
 }
 /* On the Mac's desktop: a wallpaper of its own, a dusk sky from blush into the icon's plum with two soft glows, like
    the Mac's own. Light at the top, so the menu bar stays easy to read. */

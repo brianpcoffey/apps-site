@@ -255,5 +255,61 @@
         "On day 2 of a period, with Log Flow one tap away"
       ]
     }
+  },
+  {
+    "slug": "cozymeadowfarms",
+    "email": "cozymeadowfarms@brianpcoffey.com",
+    "name": "Cozy Meadow Farms",
+    "tagline": "A Little Farm That Waits for You",
+    "summary": "A cozy cartoon farm to grow at your own pace. Plant, cook, sell, decorate and explore, with no ads and no rush.",
+    "short": "A cozy cartoon farm to plant, cook, decorate and explore at your own pace.",
+    "appStore": "",
+    "facts": [
+    ["Price", "Free"],
+    ["Cozy Meadow Pro", "$4.99 once, in the US"],
+    ["Works on", "iPhone, iPad and Mac"],
+    ["Account", "None needed"]
+  ],
+    "colors": {"accent": "#3F7A2B", "accentDark": "#A5D86F", "panel": "#DDF1F8", "panelDark": "#14301F", "ink": "#4A2F1C", "inkDark": "#FFF3DC"},
+    "macScreen": ["mac-1", "Cozy Meadow Farms on a Mac: a decorated farm with a fountain, a creek and a lavender field"],
+    "heroScreens": [
+    ["iphone-1", "A grown farm with a fountain, a lavender field and a creek"],
+    ["iphone-3", "The wardrobe, with the player’s own farmer and a pet"]
+  ],
+    "screenshots": {
+    "iphone": [
+      "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
+      "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
+      "The wardrobe, with clothes, hats, hair and pets for your own farmer",
+      "The farmers market, with goods on the stall and coins to collect",
+      "Digging in the old mine, with a treasure chest, ores, a minecart and a powder keg going off",
+      "The nursery, with eggs to hatch and baby animals",
+      "A furnished living room in the farmhouse",
+      "Cake stack, one of the games at the fair, with the next layer swinging above a tall cake",
+      "A framed photo of the farm, ready to share",
+      "Moon Meadow, one of eleven more lands with Pro"
+    ],
+    "ipad": [
+      "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
+      "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
+      "The wardrobe, with clothes, hats, hair and pets for your own farmer",
+      "The farmers market, with goods on the stall and coins to collect",
+      "Digging in the old mine, with a treasure chest, ores, a minecart and a powder keg going off",
+      "The nursery, with eggs to hatch and baby animals",
+      "A furnished living room in the farmhouse",
+      "Cake stack, one of the games at the fair, with the next layer swinging above a tall cake",
+      "A framed photo of the farm, ready to share",
+      "Moon Meadow, one of eleven more lands with Pro"
+    ],
+    "mac": [
+      "The farm in a Mac window",
+      "Sunflower Fields on a Mac",
+      "The café, with neighbors at the tables",
+      "The wardrobe on a Mac",
+      "The farmers market on a Mac",
+      "The museum, with everything found so far",
+      "Moon Meadow, one of eleven more lands with Pro"
+    ]
+  }
   }
 ]
