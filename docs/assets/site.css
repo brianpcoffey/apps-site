@@ -185,7 +185,8 @@ a.panel:active { scale: .98; }
 .wall .art { height: 46%; z-index: auto; }
 .menus { position: absolute; inset: 0 0 auto; display: flex; gap: 20px; align-items: center; height: 26px; padding: 0 16px; font-size: .78rem; background: light-dark(rgb(255 255 255 / .34), rgb(0 0 0 / .28)); color: light-dark(#14171A, #F3F4F6); }
 .names { display: grid; justify-items: start; }
-.names b { grid-area: 1 / 1; opacity: var(--on, 0); font-weight: 700; }
+/* Only the open app's name takes up room, so the menus follow right behind it, however long the other names are. */
+.names b { grid-area: 1 / 1; max-width: calc(var(--on, 0) * 30ch); opacity: var(--on, 0); font-weight: 700; white-space: nowrap; }
 .clock { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .date:not(:empty) { margin-right: .5em; }
 .windows { display: grid; justify-items: center; }
@@ -199,13 +200,15 @@ a.panel:active { scale: .98; }
 .dock label::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: 0; }
 .dock label:has(:checked)::after { opacity: .8; }
 .dock label:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 22.5%; }
-.tip { position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; padding: 4px 12px; border-radius: 99px; background: var(--card); color: var(--text); font-size: .82rem; font-weight: 500; box-shadow: 0 2px 10px rgb(0 0 0 / .2); opacity: 0; pointer-events: none; }
+.tip { position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; padding: 4px 12px; border-radius: 99px; background: var(--card); color: var(--text); font-size: .82rem; font-weight: 500; white-space: nowrap; box-shadow: 0 2px 10px rgb(0 0 0 / .2); opacity: 0; pointer-events: none; }
 .dock label:has(:focus-visible) .tip { opacity: 1; }
 @media (hover: hover) { .dock label:hover .tip { opacity: 1; } }
 @container (max-width: 640px) {
   .window { width: 93%; }
   .menus > span:not(.names, .clock), .date { display: none; }
 }
+/* On the narrowest screens the last name would reach past the desktop's edge. */
+@container (max-width: 380px) { .dock label:last-of-type .tip { left: auto; right: -6px; translate: none; } }
 
 .promises { margin-top: clamp(72px, 10vw, 120px); text-align: center; }
 .promises ul { display: grid; gap: var(--gap); margin-top: 34px; }
