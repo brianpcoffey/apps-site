@@ -12,7 +12,7 @@
 
 ## Cook, sell, repeat
 
-- 100 recipes from the mill, the oven, the dairy and more
+- 100 recipes from the mill, the oven, the dairy and more, 94 of them free
 - Set your own prices at the farmers market, fill the neighbors' orders, or serve it all in your café
 
 ## Always something to do {screen: iphone-4}
@@ -32,7 +32,7 @@ The farm lives on your device and in your own iCloud. There's no premium currenc
 
 ## The free game {plan: Free}
 
-- The whole story, all eight skills and every recipe
+- The whole story, all eight skills and 94 recipes
 - A farm of your own, eight lands to farm on, six pets and five widgets
 - iCloud sync across your iPhone, iPad and Mac
 

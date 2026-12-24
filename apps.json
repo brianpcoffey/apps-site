@@ -270,40 +270,44 @@
     ["Account", "None needed"]
   ],
     "colors": {"accent": "#3F7A2B", "accentDark": "#A5D86F", "panel": "#DDF1F8", "panelDark": "#14301F", "ink": "#4A2F1C", "inkDark": "#FFF3DC"},
-    "macScreen": ["mac-1", "Cozy Meadow Farms on a Mac: a farm with a creek, a barn and fields"],
+    "macScreen": ["mac-1", "Cozy Meadow Farms on a Mac: a decorated farm with a fountain, a creek and a lavender field"],
     "heroScreens": [
-    ["iphone-1", "A grown farm with a farmhouse, crops and a creek"],
+    ["iphone-1", "A grown farm with a fountain, a lavender field and a creek"],
     ["iphone-2", "The wardrobe, with the player’s own farmer and a pet"]
   ],
     "screenshots": {
     "iphone": [
-      "The farm by day, with crops, a creek, a railway and visiting neighbors",
+      "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
+      "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
       "The wardrobe, with clothes, hats, hair and pets for your own farmer",
       "The farmers market, with goods on the stall and coins to collect",
       "A minecart ride through the old mine, collecting gems",
-      "The nursery, with an egg ready to hatch and three baby animals",
-      "A living room in the farmhouse, with furniture to choose from",
+      "The nursery, with eggs to hatch and baby animals",
+      "A furnished living room in the farmhouse",
       "Cake stack, one of the games at the fair",
       "A framed photo of the farm, ready to share",
-      "Toadstool Woods, one of eleven more lands with Pro"
+      "Moon Meadow, one of eleven more lands with Pro"
     ],
     "ipad": [
-      "The farm by day, with crops, a creek, a railway and visiting neighbors",
+      "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
+      "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
       "The wardrobe, with clothes, hats, hair and pets for your own farmer",
       "The farmers market, with goods on the stall and coins to collect",
       "A minecart ride through the old mine, collecting gems",
-      "The nursery, with an egg ready to hatch and three baby animals",
-      "A living room in the farmhouse, with furniture to choose from",
+      "The nursery, with eggs to hatch and baby animals",
+      "A furnished living room in the farmhouse",
       "Cake stack, one of the games at the fair",
       "A framed photo of the farm, ready to share",
-      "Toadstool Woods, one of eleven more lands with Pro"
+      "Moon Meadow, one of eleven more lands with Pro"
     ],
     "mac": [
-      "The farm in a Mac window, with emotes to dance",
+      "The farm in a Mac window",
+      "Sunflower Fields on a Mac",
       "The café, with neighbors at the tables",
       "The wardrobe on a Mac",
       "The farmers market on a Mac",
-      "The museum, with critters found so far"
+      "The museum, with everything found so far",
+      "Moon Meadow, one of eleven more lands with Pro"
     ]
   }
   }

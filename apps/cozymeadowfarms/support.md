@@ -14,7 +14,7 @@ Yes, if they use the same Apple Account and iCloud is on. Check Settings › Syn
 No, and that's on purpose. Water it, or go fishing, dig in the mine or visit the fair while you wait.
 
 **How do I share my farm?**
-Tap the camera next to the emotes, or Settings › Share your farm. The first one you send each day brings a small surprise.
+Tap the emotes button and then the camera, or Settings › Share your farm. The first one you send each day brings a small surprise.
 
 **How do I add a widget?**
 On iPhone and iPad, touch and hold an empty spot on the Home Screen, tap Edit › Add Widget, and look for Cozy Meadow. On a Mac, right-click the desktop and choose Edit Widgets. Open your farm once first, so there's something to show.

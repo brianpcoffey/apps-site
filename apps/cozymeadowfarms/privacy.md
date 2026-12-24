@@ -16,7 +16,7 @@ Cozy Meadow Farms collects no data. Your farms are on your devices and, if you u
 
 ## Pictures you share
 
-The game makes a picture only when you ask for one. It shows your farm or your farmer, never anything from your camera or your photo library. You choose in the system's share sheet who gets it, and the game only learns whether something was sent, not where or to whom. If you save a picture to your photos, your device asks first, and the game can only add pictures, not look at the ones you have.
+The game makes a picture to share only when you ask for one. It shows your farm or your farmer, never anything from your camera or your photo library. You choose in the system's share sheet who gets it, and the game only learns whether something was sent, not where or to whom. If you save a picture to your photos, your device asks first, and the game can only add pictures, not look at the ones you have.
 
 ## Reminders
 
@@ -35,7 +35,7 @@ Purchases are handled by Apple through the App Store. I receive standard, anonym
 
 ## Deleting your data
 
-You can delete a farm on the list of farms. With iCloud sync, it then also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. Farms in your iCloud stay until you delete them in the game or in your iCloud storage settings. Pictures you shared or saved stay where you put them.
+You can delete a farm on the list of farms. With iCloud sync, it then also disappears from your iCloud and your other devices. A few pictures for widgets, such as photos you shared, can stay on the device. On iPhone and iPad, deleting the app removes what's on that device. On a Mac, some files can stay in your Library folder. Farms in your iCloud stay until you delete them in the game or in your iCloud storage settings. Pictures you shared or saved stay where you put them.
 
 ## When you write to me
 
