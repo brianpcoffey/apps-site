@@ -31,6 +31,8 @@ body { background: var(--page); color: var(--text); -webkit-font-smoothing: anti
 /* Everything under the bar. When you go to another page, site.js moves this and leaves the bar alone. */
 .page { background: var(--page); min-height: 100svh; display: flex; flex-direction: column; }
 img { display: block; max-width: 100%; height: auto; }
+picture { display: contents; }
+source { display: none; }
 ul { list-style: none; padding: 0; }
 h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
 p, li { text-wrap: pretty; }

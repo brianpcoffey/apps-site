@@ -21,12 +21,19 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 | Optional: a drawing for its panel | `apps/<slug>/art.html` and `style.css` |
 | Look and motion for all apps | `assets/site.css`, `assets/site.js` |
 | The picture shown when someone shares the home page | `assets/preview.png`, made by `swift tools/preview.swift` from the icons and names. Run it again after an icon changed or an app was added |
+| The icon in browser tabs and on a Home Screen | `assets/icon.svg`, `favicon.ico` and `touch-icon.png` |
 
 `[YOUR NAME]` and `[SUPPORT EMAIL]` in the texts are filled in from `site.json` and, on an app's pages, the app's `email`. While one is missing, the pages show it in yellow and `python3 build.py --release` fails.
 
 ## How pages change
 
 `assets/site.js` fetches the other pages ahead and swaps only `.page`, so the bar stays where it is and nothing waits for the network. Addresses, the back button and plain links work as usual. What a page needs from JavaScript goes in `setUp(page)`, which runs again for every page. A new build is noticed by the `?v=` of the stylesheet, and then the page loads normally.
+
+## Small pictures
+
+The JPEGs and PNGs in `apps/` stay as they are. `build.py` makes an AVIF copy of each with `sips`, about a fifth of its size, and the pages use that one; a browser that doesn't know AVIF gets the original. A copy has its picture's fingerprint in its name, so a changed picture gets a new copy by itself, and the others are kept from the last build. After a merge, run `python3 build.py` again instead of sorting out `docs/` by hand.
+
+The first app's pictures load right away, and `setUp()` fetches those of the other apps once the page stands.
 
 ## The home page's stage
 

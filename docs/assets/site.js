@@ -222,6 +222,9 @@ function setUp(page) {
 
   const show = page.querySelector('.show');
   if (show) stage(show, signal);
+  // The first app's pictures load first, and those of the others once the page stands, so nobody meets an empty phone.
+  const fetchRest = () => page.querySelectorAll('.tile .phone img').forEach(image => { if (image.getClientRects().length) image.loading = 'eager'; });
+  if (document.readyState === 'complete') fetchRest(); else addEventListener('load', fetchRest, { signal });
 
   // Help, privacy and terms open at the app you come from. On a phone the chosen icon moves into view.
   const side = page.querySelector('.side');
@@ -372,7 +375,7 @@ function setUp(page) {
     let links = [], at = 0;
     const show = index => {
       at = (index + links.length) % links.length;
-      picture.src = links[at].href;
+      picture.src = links[at].querySelector('img').currentSrc || links[at].href;  // The small copy, if it's already here.
       picture.alt = links[at].querySelector('img').alt;
     };
     const thumbnail = () => links[at].querySelector('img');
@@ -607,6 +610,7 @@ function grow(next, url, y) {
     ghost.style.cssText = `left: ${a.left}px; top: ${a.top}px; width: ${a.width}px; height: ${a.height}px`;
     // The address is the new page's by now, so the copy keeps the pictures that are already loaded and leads nowhere.
     const copy = card.cloneNode(true), pictures = card.querySelectorAll('img');
+    copy.querySelectorAll('source').forEach(source => source.remove());
     copy.querySelectorAll('img').forEach((picture, i) => { picture.src = pictures[i].currentSrc; });
     [copy, ...copy.querySelectorAll('[href]')].forEach(part => part.removeAttribute('href'));
     ghost.append(copy);
@@ -694,6 +698,8 @@ addEventListener('pagehide', () => {
 });
 addEventListener('pageshow', event => { if (event.persisted) history.scrollRestoration = 'manual'; });
 
+// The icon's address is relative, and the page's own address changes on the way to another page.
+document.querySelectorAll('link[rel~=icon], link[rel=apple-touch-icon]').forEach(link => { link.href = link.href; });
 setUp(document.querySelector('.page'));
 setTimeout(() => root.classList.remove('fresh'), 1800);
 ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadAhead);
