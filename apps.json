@@ -334,6 +334,7 @@
       "ink": "#2A1210",
       "inkDark": "#FBE6E2"
     },
+    "macScreen": ["mac-1", "Tallybird on a Mac: a student’s observations, with on task over time beside the classmates"],
     "heroScreens": [
       ["iphone-1", "An observation in progress: interval 9 of 60, with large On Task and Off Task buttons"],
       ["iphone-2", "The result as two rings: the student on task in 31 of 48 intervals, 65%, and the classmates in 11 of 12, 92%"]
@@ -350,6 +351,11 @@
         "Observing on iPad, with large buttons",
         "The result on iPad: on task, behaviors and every interval",
         "A student over time on iPad"
+      ],
+      "mac": [
+        "A student in a Mac window, with on task over time",
+        "The result on a Mac: on task, behaviors and every interval",
+        "Observing on a Mac, with keys for each button"
       ],
       "watch": [
         "On and off task on Apple Watch",
