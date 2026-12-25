@@ -280,7 +280,7 @@ def facts(app):
 def showcase():
     """All apps on one stage, one at a time. It's a row that scrolls sideways, so a finger, a trackpad and the links in the
     glass bar all move it, also without JavaScript. site.js adds the rest: it plays by itself until someone takes over."""
-    picks = "".join(f'<a class="pick app-{a["slug"]}" href="#{a["slug"]}" data-name="{esc(a["name"])}">{app_icon(a, "")}'
+    picks = "".join(f'<a class="pick app-{a["slug"]}" href="#{a["slug"]}" data-name="{esc(a["name"])}"><i class="run"></i>{app_icon(a, "")}'
                     f'<span><b>{esc(a["name"])}</b></span></a>' for a in apps)
     return f"""<section class="show" aria-label="The apps">
 <ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>
@@ -460,7 +460,7 @@ def colors():
 .app-{slug} .app-icon {{ view-transition-name: {slug}-icon; }}
 .desktop:has([value={slug}]:checked) :is(.wall, .window, b).app-{slug} {{ --on: 1; }}
 .desktop:has([value={slug}]:checked) .window.app-{slug} {{ visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }}
-.split:has([value={slug}]:checked) .sheet.app-{slug} {{ --on: 1; --off: 0; visibility: visible; }}
+.split:has([value={slug}]:checked) .sheet.app-{slug} {{ --on: 1; --off: 0; --play: running; visibility: visible; }}
 """)
         own = folders[slug] / "style.css"
         if own.exists():

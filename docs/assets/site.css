@@ -147,6 +147,8 @@ footer .mail { justify-self: end; }
 .pick[aria-current] b { padding: 0 13px 0 11px; opacity: 1; }
 .pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: light-dark(rgb(20 23 26 / .1), rgb(255 255 255 / .16)); opacity: 0; }
 .pick[aria-current]::after { opacity: 1; }
+.run { position: absolute; inset: 0; border-radius: inherit; overflow: clip; opacity: 0; }
+.run::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 200%; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 34%, transparent) 50%, light-dark(rgb(20 23 26 / .1), rgb(255 255 255 / .16)) 50%); }
 /* The names of the others, as over the Dock. */
 .pick::before { content: attr(data-name) / ""; position: absolute; left: 50%; bottom: calc(100% + 13px); translate: -50% 0; padding: 4px 12px; border-radius: 99px; background: var(--card); font-size: .82rem; font-weight: 500; white-space: nowrap; box-shadow: 0 2px 10px rgb(0 0 0 / .2); opacity: 0; pointer-events: none; }
 @media (hover: hover) and (min-width: 760px) { .pick:not([aria-current]):hover::before { opacity: 1; } }
@@ -278,7 +280,7 @@ a.panel:active { scale: .98; }
 .side img, .others img { flex: none; border-radius: 22.5%; box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 2px 8px rgb(0 0 0 / .12); }
 .side label:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: -3px; }
 .sheets { display: grid; min-width: 0; }
-.sheet { --on: 0; --off: 1; grid-area: 1 / 1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-width: 0; padding: 30px 22px 150px; border-radius: 36px; background: var(--panel); color: var(--ink); opacity: var(--on); visibility: hidden; }
+.sheet { --on: 0; --off: 1; --play: paused; grid-area: 1 / 1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-width: 0; padding: 30px 22px 150px; border-radius: 36px; background: var(--panel); color: var(--ink); opacity: var(--on); visibility: hidden; }
 .sheet h3 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 750; letter-spacing: -.035em; }
 .sheet ul { display: grid; gap: 10px; margin-top: 20px; }
 .sheet a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 15px 18px; border-radius: 22px; background: light-dark(rgb(255 255 255 / .78), rgb(255 255 255 / .1)); color: inherit; text-decoration: none; }
@@ -505,9 +507,13 @@ a.panel:active { scale: .98; }
   .pick::after { transition: opacity .25s; }
   @media (hover: hover) { .pick:not([aria-current]):hover img { scale: 1.14; } }
   .pick:active img { scale: .9; }
-  .plays .pick[aria-current]::after { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 34%, transparent) 50%, light-dark(rgb(20 23 26 / .1), rgb(255 255 255 / .16)) 50%) 100% 0 / 200% 100%; animation: runs 7s linear both; }
+  /* The color runs through: twice as wide as the icon's field, and only moved, so the glass bar isn't drawn again in every frame. */
+  .run { transition: opacity .25s; }
+  .plays .pick[aria-current]::after { opacity: 0; transition: none; }
+  .plays .pick[aria-current] .run { opacity: 1; }
+  .plays .pick[aria-current] .run::before { animation: runs 7s linear both; }
   /* It waits while you're reading, looking elsewhere or using the keyboard. */
-  .plays:is(.waits-here, :has(.tile:hover), :has(:focus-visible)) .pick::after { animation-play-state: paused; }
+  .plays:is(.waits-here, :has(.tile:hover), :has(:focus-visible)) .run::before { animation-play-state: paused; }
   /* The chosen app's pages come forward. */
   .sheet { transition: opacity .28s, visibility 0s .28s; }
   .sheet a, .sheet h3 { translate: 0 calc(var(--off) * 26px); transition: translate .7s var(--bouncy), scale .5s var(--bouncy), background .2s; }
@@ -548,7 +554,7 @@ a.panel:active { scale: .98; }
 @keyframes pops { from { transform: scale(.3); opacity: 0; } }
 @keyframes passes { 0% { transform: translateX(-3%) scale(.94); opacity: .55; } 32%, 68% { opacity: 1; } 50% { transform: none; } 100% { transform: translateX(3%) scale(.94); opacity: .55; } }
 @keyframes floats { from { translate: 130px; } to { translate: -130px; } }
-@keyframes runs { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes runs { from { translate: -50% 0; } to { translate: 0 0; } }
 @keyframes hops { 0%, 62%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 30% { transform: translateY(-46%); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } 80% { transform: translateY(-12%); animation-timing-function: cubic-bezier(.6, 0, .8, .3); } }
 /* What the words and phones of a card do while it grows: a copy of the old ones fades over the new. */
 .ghost { position: fixed; z-index: 2; pointer-events: none; }
@@ -572,7 +578,7 @@ a.panel:active { scale: .98; }
 .app-waterline .app-icon { view-transition-name: waterline-icon; }
 .desktop:has([value=waterline]:checked) :is(.wall, .window, b).app-waterline { --on: 1; }
 .desktop:has([value=waterline]:checked) .window.app-waterline { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
-.split:has([value=waterline]:checked) .sheet.app-waterline { --on: 1; --off: 0; visibility: visible; }
+.split:has([value=waterline]:checked) .sheet.app-waterline { --on: 1; --off: 0; --play: running; visibility: visible; }
 
 /* Waterline's panel: the water from its icon. Both waves repeat after half their width, so they roll on
    without a seam. With Reduce Motion everything stays still. */
@@ -581,8 +587,10 @@ a.panel:active { scale: .98; }
 .app-waterline .near { height: 86%; }
 .app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: no-preference) {
-  .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both, water-rolls 24s linear infinite; }
-  .app-waterline .far { animation-duration: 2.8s, 37s; animation-direction: normal, reverse; }
+  .app-waterline .wave { animation: water-rolls 24s linear infinite; animation-play-state: var(--play, running); will-change: transform; }
+  .app-waterline .far { animation-duration: 37s; animation-direction: reverse; }
+  /* The settling is on the whole drawing: two movements on one element would keep the page busy for as long as they last. */
+  .app-waterline:not(.wall) .art { transform-origin: bottom; animation: water-settles 2.8s var(--bouncy) backwards; animation-play-state: var(--play, running); }
   /* Out of sight, out of work. */
   .panel.away .wave { animation-play-state: paused; }
 }
@@ -597,7 +605,7 @@ a.panel:active { scale: .98; }
 .app-halfmoon .app-icon { view-transition-name: halfmoon-icon; }
 .desktop:has([value=halfmoon]:checked) :is(.wall, .window, b).app-halfmoon { --on: 1; }
 .desktop:has([value=halfmoon]:checked) .window.app-halfmoon { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
-.split:has([value=halfmoon]:checked) .sheet.app-halfmoon { --on: 1; --off: 0; visibility: visible; }
+.split:has([value=halfmoon]:checked) .sheet.app-halfmoon { --on: 1; --off: 0; --play: running; visibility: visible; }
 
 /* Halfmoon's panel: the circle from its icon, cut by a level line. What was earned rises above the line, and its other half
    comes down to meet it, so the two halves always match. With Reduce Motion the moon stands still. */
@@ -606,11 +614,14 @@ a.panel:active { scale: .98; }
 .app-halfmoon .level { position: absolute; left: 0; right: 0; bottom: calc(var(--level) - 2px); height: 4px; background: #FFFFFF; }
 .app-halfmoon .moon { position: absolute; left: var(--x); bottom: var(--level); width: var(--moon); translate: -50% 0; }
 .app-halfmoon .moon i { position: absolute; left: 0; width: 100%; height: calc(var(--moon) / 2); overflow: hidden; }
-.app-halfmoon .moon i::before { content: ""; position: absolute; left: 0; width: 100%; height: 200%; border-radius: 50%; }
+.app-halfmoon .moon b { position: absolute; left: 0; width: 100%; height: 200%; }
+.app-halfmoon .moon b::before { content: ""; position: absolute; inset: 0; border-radius: 50%; }
 .app-halfmoon .moon i:first-child { bottom: 0; }
-.app-halfmoon .moon i:first-child::before { top: 0; background: var(--fill); }
+.app-halfmoon .moon i:first-child b { top: 0; }
+.app-halfmoon .moon i:first-child b::before { background: var(--fill); }
 .app-halfmoon .moon i:last-child { top: 0; }
-.app-halfmoon .moon i:last-child::before { bottom: 0; background: #F7E1EA; }
+.app-halfmoon .moon i:last-child b { bottom: 0; }
+.app-halfmoon .moon i:last-child b::before { background: #F7E1EA; }
 .app-halfmoon.tile .art { height: 330px; }
 .app-halfmoon.sheet .art { --level: 50%; --moon: 108px; --x: 78%; }
 .app-halfmoon.head .art { --level: 42%; --moon: 72px; --x: 78%; }
@@ -628,8 +639,11 @@ a.panel:active { scale: .98; }
     linear-gradient(180deg, light-dark(#F8DCE8, #3A1531) 0%, light-dark(#E7A9C6, #5A1F4A) 45%, light-dark(#9E3F78, #2A0E24) 100%); }
 .wall.app-halfmoon .art > * { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .app-halfmoon .moon i::before { animation: moon-rises 1.5s var(--smooth) both, moon-breathes 7s 1.5s ease-in-out infinite alternate; }
-  .app-halfmoon .moon i:last-child::before { --way: -1; }
+  /* Rising and breathing are on two elements: both on one would keep the page busy for as long as it breathes. */
+  .app-halfmoon .moon b { animation: moon-rises 1.5s var(--smooth) backwards; animation-play-state: var(--play, running); }
+  .app-halfmoon .moon b::before { animation: moon-breathes 7s 1.5s ease-in-out infinite alternate; animation-play-state: var(--play, running); will-change: transform; }
+  .app-halfmoon .moon i:last-child { --way: -1; }
+  .panel.away .moon b::before { animation-play-state: paused; }
 }
 @keyframes moon-rises { from { transform: translateY(calc(var(--way, 1) * 50%)); } }
 @keyframes moon-breathes { to { transform: translateY(calc(var(--way, 1) * 7%)); } }
@@ -642,7 +656,7 @@ a.panel:active { scale: .98; }
 .app-sandstep .app-icon { view-transition-name: sandstep-icon; }
 .desktop:has([value=sandstep]:checked) :is(.wall, .window, b).app-sandstep { --on: 1; }
 .desktop:has([value=sandstep]:checked) .window.app-sandstep { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
-.split:has([value=sandstep]:checked) .sheet.app-sandstep { --on: 1; --off: 0; visibility: visible; }
+.split:has([value=sandstep]:checked) .sheet.app-sandstep { --on: 1; --off: 0; --play: running; visibility: visible; }
 
 /* Sandstep's panel: the dunes from its icon. They settle into place once; with Reduce Motion they stand still. */
 .app-sandstep .dune { position: absolute; inset: auto 0 0; width: 100%; height: 100%; transform-origin: bottom; }
@@ -668,7 +682,7 @@ a.panel:active { scale: .98; }
 .app-lilac .app-icon { view-transition-name: lilac-icon; }
 .desktop:has([value=lilac]:checked) :is(.wall, .window, b).app-lilac { --on: 1; }
 .desktop:has([value=lilac]:checked) .window.app-lilac { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
-.split:has([value=lilac]:checked) .sheet.app-lilac { --on: 1; --off: 0; visibility: visible; }
+.split:has([value=lilac]:checked) .sheet.app-lilac { --on: 1; --off: 0; --play: running; visibility: visible; }
 
 /* Lilac's panel: a plain wash from the icon's lilac into its blush, the same as the App Store pictures.
    It fills the whole panel, behind the words and the phones. */
@@ -693,7 +707,7 @@ a.panel:active { scale: .98; }
 .app-cozymeadowfarms .app-icon { view-transition-name: cozymeadowfarms-icon; }
 .desktop:has([value=cozymeadowfarms]:checked) :is(.wall, .window, b).app-cozymeadowfarms { --on: 1; }
 .desktop:has([value=cozymeadowfarms]:checked) .window.app-cozymeadowfarms { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
-.split:has([value=cozymeadowfarms]:checked) .sheet.app-cozymeadowfarms { --on: 1; --off: 0; visibility: visible; }
+.split:has([value=cozymeadowfarms]:checked) .sheet.app-cozymeadowfarms { --on: 1; --off: 0; --play: running; visibility: visible; }
 
 /* Cozy Meadow Farms' panel: the two hills from the game's title screen. They settle into place once; with Reduce Motion they stand still. */
 .app-cozymeadowfarms .hill { position: absolute; inset: auto 0 0; width: 100%; height: 100%; transform-origin: bottom; }
@@ -718,7 +732,7 @@ a.panel:active { scale: .98; }
 .app-tallybird .app-icon { view-transition-name: tallybird-icon; }
 .desktop:has([value=tallybird]:checked) :is(.wall, .window, b).app-tallybird { --on: 1; }
 .desktop:has([value=tallybird]:checked) .window.app-tallybird { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
-.split:has([value=tallybird]:checked) .sheet.app-tallybird { --on: 1; --off: 0; visibility: visible; }
+.split:has([value=tallybird]:checked) .sheet.app-tallybird { --on: 1; --off: 0; --play: running; visibility: visible; }
 
 /* Tallybird's panel: a plain wash from the icon's red into its gold, the same as the App Store pictures.
    It fills the whole panel, behind the words and the phones. */

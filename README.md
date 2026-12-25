@@ -39,6 +39,8 @@ The first app's pictures load right away, and `setUp()` fetches those of the oth
 
 `showcase()` in `build.py` makes it: a row of cards that scrolls sideways and stops at every app, and a glass bar of icons that links to them (`/#<slug>` opens the page at that app). That much works without JavaScript. `stage()` in `assets/site.js` keeps the bar in step and goes on to the next app every seven seconds (`runs` in `assets/site.css`), until someone swipes, clicks or presses the pause button. With Reduce Motion it never moves by itself.
 
+Whatever moves by itself has to cost nothing: animate only `transform`, `translate`, `scale` or `opacity`, give endless animations `will-change: transform`, and put an entrance on another element than the endless movement. Then the graphics chip does it alone. A drawing's `animation-play-state: var(--play, running)` lets it rest on the help cards that aren't showing.
+
 A drawing in `art.html` also stands behind the titles of the privacy, support and terms pages (`.head`), on the cards under *Help, privacy and terms* (`.sheet`) and on the Mac's desktop (`.wall`). On the stage's wide cards (`.tile`) it stays below 150 px, clear of the words.
 
 ## Add an app
@@ -74,4 +76,6 @@ Their privacy, support and terms texts come from `website/` in their own reposit
 
 Its texts and pictures come from the Waterline repository. After a change there, run `tools/import-waterline.sh`, then `python3 build.py`. `details.md` is written here, from the App Store description.
 
-When it's in the App Store, put the address in `appStore` in `apps.json`. Until then the page shows no App Store button and says nothing about it. The other two apps work the same way.
+## The App Store button
+
+An app gets its button from `appStore` in `apps.json`. Waterline has its address there. The other five are empty, so their pages show no button and say nothing about it: put the address in when an app is in the App Store.

@@ -5,8 +5,10 @@
 .app-waterline .near { height: 86%; }
 .app-waterline .edge { fill: none; stroke: rgb(255 255 255 / .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: no-preference) {
-  .app-waterline .wave { animation: water-settles 2.8s var(--bouncy) both, water-rolls 24s linear infinite; }
-  .app-waterline .far { animation-duration: 2.8s, 37s; animation-direction: normal, reverse; }
+  .app-waterline .wave { animation: water-rolls 24s linear infinite; animation-play-state: var(--play, running); will-change: transform; }
+  .app-waterline .far { animation-duration: 37s; animation-direction: reverse; }
+  /* The settling is on the whole drawing: two movements on one element would keep the page busy for as long as they last. */
+  .app-waterline:not(.wall) .art { transform-origin: bottom; animation: water-settles 2.8s var(--bouncy) backwards; animation-play-state: var(--play, running); }
   /* Out of sight, out of work. */
   .panel.away .wave { animation-play-state: paused; }
 }
