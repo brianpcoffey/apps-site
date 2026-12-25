@@ -23,7 +23,10 @@ No, though the Watch app needs Tallybird Pro. It observes on its own, and sends 
 Only while its screen is awake. watchOS pauses apps when the screen sleeps. The clock stays right, and nothing is lost. When you need every tap, use your iPhone.
 
 **Can I see my observations on another device?**
-There's no sync, because observations can be sensitive. Choose Settings › Backup & Restore on one device, and open that file on the other.
+With Tallybird Pro, yes, if you want: turn on Settings › iCloud Sync on each iPhone, iPad and Mac, and your own iCloud keeps your observations the same on all of them, encrypted. It's off until you turn it on, so ask your school first if notes may be in iCloud. Your Watch sends its observations to your iPhone. Without Pro, choose Settings › Backup & Restore on one device, and open that file on the other.
+
+**iCloud Sync doesn't seem to work.**
+Check that both devices are signed in to the same Apple Account, have Tallybird Pro and have the switch turned on. The line under the switch says what's wrong, such as full iCloud storage. The first sync can take a few minutes.
 
 **I deleted an observation by mistake.**
 Tap Undo right after. Later, only a backup you exported brings it back.
@@ -37,7 +40,7 @@ No. It counts what you saw. It has no norms, and it doesn't diagnose or decide a
 ## Tallybird Pro
 
 **What's free, and what's Pro?**
-Observing, your own behaviors, the classmate comparison, results, backup and App Lock are free, without a limit. Pro adds the PDF, the text to paste, the spreadsheet, a student's progress over time, the Apple Watch app and more app icons. To see a sample report first, open Settings › Tallybird Pro.
+Observing, your own behaviors, the classmate comparison, results, backup and App Lock are free, without a limit. Pro adds the PDF, the text to paste, the spreadsheet, a student's progress over time, the Apple Watch app, iCloud Sync and more app icons. To see a sample report first, open Settings › Tallybird Pro.
 
 **Is Tallybird Pro a subscription?**
 No. You pay once, and it doesn't renew. It works on your iPhone, iPad, Mac and Apple Watch, and with Family Sharing.
