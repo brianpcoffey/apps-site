@@ -707,3 +707,26 @@ a.panel:active { scale: .98; }
   .app-cozymeadowfarms .near { animation-delay: .06s; }
 }
 @keyframes hill-settles { from { transform: translateY(24%) scaleY(.8); } }
+
+.app-tallybird {
+  --accent: light-dark(#A63A32, #F2938A); --fill: #A63A32;
+  --panel: light-dark(#FBEDEA, #2A1210); --ink: light-dark(#2A1210, #FBE6E2);
+}
+.panel.app-tallybird { view-transition-name: tallybird-panel; }
+.app-tallybird .app-icon { view-transition-name: tallybird-icon; }
+.desktop:has([value=tallybird]:checked) :is(.wall, .window, b).app-tallybird { --on: 1; }
+.desktop:has([value=tallybird]:checked) .window.app-tallybird { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
+.split:has([value=tallybird]:checked) .sheet.app-tallybird { --on: 1; --off: 0; visibility: visible; }
+
+/* Tallybird's panel: a plain wash from the icon's red into its gold, the same as the App Store pictures.
+   It fills the whole panel, behind the words and the phones. */
+.app-tallybird .art, .app-tallybird.head .art { inset: 0; height: auto; }
+.app-tallybird .wash { position: absolute; inset: 0;
+  background: linear-gradient(150deg, light-dark(#F6C9C2, #431B17), light-dark(#FADFD3, #35201A) 50%, light-dark(#FCE9BF, #3D2C12)); }
+/* On the Mac's desktop: the same colors, richer, and light at the top so the menu bar stays easy to read. */
+.wall.app-tallybird .art { height: 100%; }
+.wall.app-tallybird .wash {
+  background:
+    radial-gradient(65% 60% at 12% 95%, light-dark(rgb(196 78 66 / .7), rgb(166 58 50 / .6)), transparent 70%),
+    radial-gradient(60% 60% at 92% 85%, light-dark(rgb(246 196 92 / .8), rgb(150 104 24 / .5)), transparent 70%),
+    linear-gradient(180deg, light-dark(#FDF1EE, #2E1512) 0%, light-dark(#F8D6CC, #46201A) 50%, light-dark(#EBA593, #27100D) 100%); }

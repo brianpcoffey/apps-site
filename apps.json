@@ -311,5 +311,50 @@
       "Moon Meadow, one of eleven more lands with Pro"
     ]
   }
+  },
+  {
+    "slug": "tallybird",
+    "email": "tallybird@brianpcoffey.com",
+    "name": "Tallybird",
+    "tagline": "Class Observation",
+    "summary": "Watch a student at a steady rhythm, compare with classmates, and have the numbers ready for your report. No account and no server.",
+    "short": "Observe a student in class, and have the numbers ready for your report.",
+    "appStore": "",
+    "facts": [
+      ["Price", "Free"],
+      ["Tallybird Pro", "$19.99 once, in the US"],
+      ["Works on", "iPhone, iPad, Mac and Apple Watch"],
+      ["Account", "None needed"]
+    ],
+    "colors": {
+      "accent": "#A63A32",
+      "accentDark": "#F2938A",
+      "panel": "#FBEDEA",
+      "panelDark": "#2A1210",
+      "ink": "#2A1210",
+      "inkDark": "#FBE6E2"
+    },
+    "heroScreens": [
+      ["iphone-1", "An observation in progress: interval 9 of 60, with large On Task and Off Task buttons"],
+      ["iphone-2", "The result as two rings: the student on task in 31 of 48 intervals, 65%, and the classmates in 11 of 12, 92%"]
+    ],
+    "screenshots": {
+      "iphone": [
+        "An observation in progress: large On Task and Off Task buttons under a ring that shows the interval",
+        "The result: a ring for the student and one for the classmates, and each behavior",
+        "A student over time: four observations, with a line for the student and one for the classmates",
+        "Setting up an observation: its length, the interval, classmates and your own behaviors",
+        "The observing screen in dark mode"
+      ],
+      "ipad": [
+        "Observing on iPad, with large buttons",
+        "The result on iPad: on task, behaviors and every interval",
+        "A student over time on iPad"
+      ],
+      "watch": [
+        "On and off task on Apple Watch",
+        "Choosing a student on Apple Watch"
+      ]
+    }
   }
 ]
