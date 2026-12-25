@@ -21,7 +21,7 @@ Cycling grows the bacteria that turn ammonia into nitrate. If you've just set up
 ## Common questions
 
 **Is Waterline really free?**
-Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited tests, charts, timers, guidance, reminders, fish and plant records, photos, calculators, share cards, backups and the Water Change widget. Waterline Pro is a single purchase, not a subscription, for unlimited tanks, the tools for several tanks, your tanks on the Apple Watch face, all the other widgets, export and custom tests. The Apple Watch app itself is free. One purchase covers iPhone, iPad, Mac and Apple Watch.
+Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited tests, charts, timers, guidance, reminders, fish and plant records, photos, calculators, share cards, backups and the Water Change widget. Waterline Pro is a single purchase, not a subscription, for unlimited tanks, the tools for several tanks, your tanks on the Apple Watch face, all the other widgets, Reef Color, export and custom tests. The Apple Watch app itself is free. One purchase covers iPhone, iPad, Mac and Apple Watch.
 
 **I bought Pro on another device. How do I get it here?**
 Open Settings › Waterline Pro › Restore Purchases while signed in with the same Apple Account. Family Sharing members get Pro too.
@@ -49,6 +49,9 @@ Yes. Open the tank, tap More › Share Tank, and send it with AirDrop, Messages 
 
 **Can I bring my history from another app or a spreadsheet?**
 Yes. Export a CSV from your old app or spreadsheet, then go to Settings › Backup & Restore › Import CSV and match the columns.
+
+**My reef photos are all blue. Can Waterline fix that?**
+With Pro, yes. In a saltwater tank's photos, open one and tap Reef Color, or turn it on in Waterline's camera before you take the photo. It works out the blue light from the picture itself, so the colors are close, not measured. Under only blue light, reds and oranges may stay pale: a few white lights help most.
 
 **Does Waterline read my test tube with the camera?**
 No. Without special calibration, a phone camera sees colors differently under different lighting and can misread a test. Read your tube against your kit's card, then tap the matching value.

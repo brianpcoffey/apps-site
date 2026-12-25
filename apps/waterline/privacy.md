@@ -28,7 +28,7 @@ Delete a tank in Waterline, and everything in it is gone from the app. The weekl
 - No account or sign-in.
 - No analytics, tracking or advertising.
 - No selling or sharing of data with anyone.
-- No use of your location or contacts. Waterline only sees photos you choose to add or take with its camera, and they stay in your log. The app reads only the date a photo was taken, nothing else about it.
+- No use of your location or contacts. Waterline only sees photos you choose to add or take with its camera, and they stay in your log. The app reads the date a photo was taken, and Reef Color looks at its colors on your device to take out blue light. It reads nothing else about it.
 
 ## Purchases
 

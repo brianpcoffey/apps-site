@@ -58,6 +58,7 @@ Target ranges and tips are general guidance for home aquariums. If your animals 
 - Widgets | Water Change | All of them
 - Help report | Last 30 days | Your full history
 - iCloud Sync | | yes
+- Reef Color for blue photos | | yes
 - Daily Use and time-lapse videos | | yes
 - Rack Round, Compare and Kit Check | | yes
 - Share Tank, custom tests and spreadsheet export | | yes
