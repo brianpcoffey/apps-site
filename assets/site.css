@@ -381,7 +381,7 @@ a.panel:active { scale: .98; }
 .compare .price { color: var(--accent); font-weight: 600; margin-top: 6px; }
 .compare tbody th { padding-left: 0; text-align: left; font-weight: 500; }
 .compare tbody td { text-align: center; font-size: .95rem; color: var(--text-2); }
-@media (max-width: 359px) { .compare tbody td { font-size: .86rem; } }
+@media (max-width: 359px) { .compare tbody td { padding-inline: 2px; font-size: .86rem; } }
 .compare tbody tr { border-top: 1px solid var(--line); }
 .compare td .i { display: block; margin: 0 auto; color: var(--accent); stroke-width: 2.4; }
 .compare table + p { color: var(--text-2); font-size: .95rem; }
