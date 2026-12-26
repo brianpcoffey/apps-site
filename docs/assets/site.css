@@ -259,7 +259,7 @@ a.panel:active { scale: .98; }
   .menus > span:not(.names, .clock), .date { display: none; }
 }
 /* On the narrowest screens the last name would reach past the desktop's edge. */
-@container (max-width: 380px) { .dock label:last-of-type .tip { left: auto; right: -6px; translate: none; } }
+@container (max-width: 380px) { .dock { gap: 6px; padding-inline: 8px; } .dock label:last-of-type .tip { left: auto; right: -6px; translate: none; } }
 
 .promises { margin-top: clamp(72px, 10vw, 120px); text-align: center; }
 .promises ul { display: grid; gap: var(--gap); margin-top: 34px; }
@@ -440,7 +440,8 @@ a.panel:active { scale: .98; }
   body:not(.home) .back { width: 46px; padding: 0; justify-content: center; }
   .back .i { translate: -1px; }
   /* Next to the back button, as in iOS: in the middle there's no room beside the theme buttons. */
-  .bar-title { left: calc(var(--side) + 60px); translate: 0 8px; max-width: calc(100% - 2 * var(--side) - 212px); }
+  /* A long name takes two lines. */
+  .bar-title { left: calc(var(--side) + 60px); translate: 0 8px; max-width: calc(100% - 2 * var(--side) - 212px); overflow: visible; white-space: normal; text-wrap: balance; line-height: 1.12; }
   .home .bar-title { left: calc(var(--side) + 4px); }
   .js .scrolled .bar-title { translate: 0; }
   .section-head .segmented { width: 100%; }
