@@ -280,7 +280,7 @@ def facts(app):
 def showcase():
     """All apps on one stage, one at a time. It's a row that scrolls sideways, so a finger, a trackpad and the links in the
     glass bar all move it, also without JavaScript. site.js adds the rest: it plays by itself until someone takes over."""
-    picks = "".join(f'<a class="pick app-{a["slug"]}" href="#{a["slug"]}" data-name="{esc(a["name"])}"><i class="run"></i>{app_icon(a, "")}'
+    picks = "".join(f'<a class="pick app-{a["slug"]}" href="#{a["slug"]}" data-name="{esc(a["name"])}" aria-label="{esc(a["name"])}"><i class="run"></i>{app_icon(a, "")}'
                     f'<span><b>{esc(a["name"])}</b></span></a>' for a in apps)
     return f"""<section class="show" aria-label="The apps">
 <ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>
@@ -327,7 +327,7 @@ def site_icons(root):
 def page(path, title, description, body, app=None, tab=None, bar_title=""):
     """Writes docs/<path>/index.html. An app's pages show the app's own email address. All links are relative, so the site also works in a folder of a domain."""
     root = "../" * len(Path(path).parts)
-    left = f'<a class="back glass" href="{root}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
+    left = f'<a class="back glass" href="{root}" aria-label="{esc(site["title"])}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
     address = f'{site["address"].rstrip("/")}/{path}'
     look = f"app-{app['slug']}" if app else "home" if not path else "plain"
     if app:
@@ -598,7 +598,7 @@ urls = "".join(f"<url><loc>{base}/{'' if p == '.' else p + '/'}</loc></url>" for
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 prefix = urlsplit(base).path + "/"
 (OUT / "404.html").write_text(
-    f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>'
+    f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; style-src \'self\'; script-src \'self\'; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>'
     f'<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F4F6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0E">'
     f'{site_icons(prefix)}'
     f'<link rel="stylesheet" href="{prefix}assets/site.css?v={versions["site.css"]}"><script src="{prefix}assets/theme.js?v={versions["theme.js"]}"></script><body class="home"><main id="main"><div class="large-title"><h1>Page not found</h1>'

@@ -437,7 +437,7 @@ function showBanner(text) {
 
 // ---- Going to another page ----
 // Only what's under the bar changes, like in an app: the bar stays, its mark slides, and the page moves beneath it.
-// The other pages are fetched ahead, so nothing waits for the network. If anything fails, the link opens as usual.
+// The other pages are fetched ahead, after this one's pictures, so nothing waits for the network. If anything fails, the link opens as usual.
 const wide = matchMedia('(min-width: 760px)');
 const spring = getComputedStyle(root).getPropertyValue('--smooth').trim();
 const easing = CSS.supports('transition-timing-function', spring) ? spring : 'cubic-bezier(.2, .8, .2, 1)';
@@ -447,9 +447,9 @@ let shown = location.pathname, turn = 0, places = {};
 try { places = JSON.parse(sessionStorage.getItem('places')) ?? {}; } catch { /* storage is off */ }
 
 const isPage = url => url.origin === location.origin && url.pathname.endsWith('/');
-function load(path) {
+function load(path, priority = 'high') {
   if (!loading.has(path)) {
-    loading.set(path, fetch(path).then(async answer => {
+    loading.set(path, fetch(path, { priority }).then(async answer => {
       if (!answer.ok || answer.redirected) throw new Error(path);
       ready.set(path, await answer.text());
     }).catch(error => { loading.delete(path); throw error; }));
@@ -460,7 +460,7 @@ function loadAhead() {
   for (const link of document.querySelectorAll('a[href]')) {
     if (link.closest('.leaving, .gone')) continue;  // Their addresses belong to the page before.
     const url = new URL(link.href);
-    if (isPage(url) && url.pathname !== shown) load(url.pathname).catch(() => {});
+    if (isPage(url) && url.pathname !== shown) load(url.pathname, 'low').catch(() => {});
   }
 }
 
@@ -704,4 +704,5 @@ addEventListener('pageshow', event => { if (event.persisted) history.scrollResto
 document.querySelectorAll('link[rel~=icon], link[rel=apple-touch-icon]').forEach(link => { link.href = link.href; });
 setUp(document.querySelector('.page'));
 setTimeout(() => root.classList.remove('fresh'), 1800);
-('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadAhead);
+const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadAhead);
+if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
