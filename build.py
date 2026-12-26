@@ -410,7 +410,7 @@ def desktop():
 
 
 PROMISES = [  # True for every app here. Check them when an app is added or changed.
-    ("once", "Pay once, or not at all", "Every app is free to use. The upgrade is a one-time $4.99 in the US, and it works with Family Sharing. No subscriptions."),
+    ("once", "Pay once, or not at all", "Every app is free to use. The upgrade is one payment, $4.99 in the US ($19.99 for Tallybird), and it works with Family Sharing. No subscriptions."),
     ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what’s in your apps."),
     ("devices", "On all your devices", "Every app is made for iPhone, iPad and Mac, and all but the game for Apple Watch too. Buy the upgrade on one, and it’s unlocked on the rest."),
 ]
