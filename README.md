@@ -39,7 +39,7 @@ The first app's pictures load right away, and `setUp()` fetches those of the oth
 
 `showcase()` in `build.py` makes it: a row of cards that scrolls sideways and stops at every app, and a glass bar of icons that links to them (`/#<slug>` opens the page at that app). That much works without JavaScript. `stage()` in `assets/site.js` keeps the bar in step and goes on to the next app every seven seconds (`runs` in `assets/site.css`), until someone swipes, clicks or presses the pause button. With Reduce Motion it never moves by itself.
 
-Whatever moves by itself has to cost nothing: animate only `transform`, `translate`, `scale` or `opacity`, give endless animations `will-change: transform`, and put an entrance on another element than the endless movement. Then the graphics chip does it alone. A drawing's `animation-play-state: var(--play, running)` lets it rest on the help cards that aren't showing.
+Whatever moves by itself has to cost nothing: animate only `transform`, `translate`, `scale` or `opacity`, give endless animations `will-change: transform`, and put an entrance on another element than the endless movement. Then the graphics chip does it alone. A drawing's `animation-play-state: var(--play, running)` lets it rest on the help cards that aren't showing. While a page or its look changes, the browser shows pictures that swallow a press; `pressThrough()` in `assets/theme.js` ends the change and passes the press on, so call it with every `startViewTransition()`.
 
 A drawing in `art.html` also stands behind the titles of the privacy, support and terms pages (`.head`), on the cards under *Help, privacy and terms* (`.sheet`) and on the Mac's desktop (`.wall`). On the stage's wide cards (`.tile`) it stays below 150 px, clear of the words.
 
