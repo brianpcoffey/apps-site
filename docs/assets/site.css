@@ -84,6 +84,8 @@ footer .mail { justify-self: end; }
 
 .bar { position: fixed; z-index: 10; inset: 0 0 auto; height: calc(env(safe-area-inset-top) + 76px); padding: calc(env(safe-area-inset-top) + 14px) var(--side) 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .bar > * { pointer-events: auto; }
+/* Safari on iPhone fills the strip behind the clock with this color, and changes it with the look. Nothing of it is painted: the bar has no border. */
+@supports (background-clip: border-area) { .bar { background: var(--page) border-area; } }
 /* What scrolls under the bar gets a little paler, but stays visible through the glass. */
 .bar::before { content: ""; position: absolute; inset: 0 0 -10px; z-index: -1; background: linear-gradient(color-mix(in srgb, var(--page) 92%, transparent), color-mix(in srgb, var(--page) 66%, transparent) 65%, transparent); pointer-events: none; }
 .back { display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 18px 0 11px; text-decoration: none; font-weight: 500; }
