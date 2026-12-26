@@ -21,6 +21,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 | Optional: a drawing for its panel | `apps/<slug>/art.html` and `style.css` |
 | Look and motion for all apps | `assets/site.css`, `assets/site.js` |
 | The picture shown when someone shares the home page | `assets/preview.png`, made by `swift tools/preview.swift` from the icons and names. Run it again after an icon changed or an app was added |
+| The icon in browser tabs and on a Home Screen | `assets/icon.svg`, `favicon.ico` and `touch-icon.png` |
 
 `[YOUR NAME]` and `[SUPPORT EMAIL]` in the texts are filled in from `site.json` and, on an app's pages, the app's `email`. While one is missing, the pages show it in yellow and `python3 build.py --release` fails.
 
@@ -28,9 +29,17 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 
 `assets/site.js` fetches the other pages ahead and swaps only `.page`, so the bar stays where it is and nothing waits for the network. Addresses, the back button and plain links work as usual. What a page needs from JavaScript goes in `setUp(page)`, which runs again for every page. A new build is noticed by the `?v=` of the stylesheet, and then the page loads normally.
 
+## Small pictures
+
+The JPEGs and PNGs in `apps/` stay as they are. `build.py` makes an AVIF copy of each with `sips`, about a fifth of its size, and the pages use that one; a browser that doesn't know AVIF gets the original. A copy has its picture's fingerprint in its name, so a changed picture gets a new copy by itself, and the others are kept from the last build. After a merge, run `python3 build.py` again instead of sorting out `docs/` by hand.
+
+The first app's pictures load right away, and `setUp()` fetches those of the other apps once the page stands.
+
 ## The home page's stage
 
 `showcase()` in `build.py` makes it: a row of cards that scrolls sideways and stops at every app, and a glass bar of icons that links to them (`/#<slug>` opens the page at that app). That much works without JavaScript. `stage()` in `assets/site.js` keeps the bar in step and goes on to the next app every seven seconds (`runs` in `assets/site.css`), until someone swipes, clicks or presses the pause button. With Reduce Motion it never moves by itself.
+
+Whatever moves by itself has to cost nothing: animate only `transform`, `translate`, `scale` or `opacity`, give endless animations `will-change: transform`, and put an entrance on another element than the endless movement. Then the graphics chip does it alone. A drawing's `animation-play-state: var(--play, running)` lets it rest on the help cards that aren't showing. While a page or its look changes, the browser shows pictures that swallow a press; `pressThrough()` in `assets/theme.js` ends the change and passes the press on, so call it with every `startViewTransition()`.
 
 A drawing in `art.html` also stands behind the titles of the privacy, support and terms pages (`.head`), on the cards under *Help, privacy and terms* (`.sheet`) and on the Mac's desktop (`.wall`). On the stage's wide cards (`.tile`) it stays below 150 px, clear of the words.
 
@@ -67,4 +76,6 @@ Their privacy, support and terms texts come from `website/` in their own reposit
 
 Its texts and pictures come from the Waterline repository. After a change there, run `tools/import-waterline.sh`, then `python3 build.py`. `details.md` is written here, from the App Store description.
 
-When it's in the App Store, put the address in `appStore` in `apps.json`. Until then the page shows no App Store button and says nothing about it. The other apps work the same way.
+## The App Store button
+
+An app gets its button from `appStore` in `apps.json`. Waterline has its address there. The other five are empty, so their pages show no button and say nothing about it: put the address in when an app is in the App Store.

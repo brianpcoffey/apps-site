@@ -16,7 +16,10 @@ import http.server
 import json
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -162,9 +165,48 @@ def describe(app, screen):
     return dict(app.get("heroScreens", [])).get(screen) or app["screenshots"][device][int(number) - 1]
 
 
+SRGB = "/System/Library/ColorSync/Profiles/sRGB Profile.icc"
+small = {}  # The small copy of every picture that's on a page: its place in docs/, and the picture it's made from.
+
+
+def picture(app, root, file, alt, width, height, rest=""):
+    """A picture of an app, as a small AVIF copy, and as the original for a browser that doesn't know AVIF. The copy's name
+    has the picture's fingerprint in it, so a new picture gets a new copy. smaller() makes the copies."""
+    source = folders[app["slug"]] / file
+    copy = f'{app["slug"]}/{file.rsplit(".", 1)[0]}.{hashlib.sha256(source.read_bytes()).hexdigest()[:8]}.avif'
+    small[copy] = source
+    return (f'<picture><source srcset="{root}{copy}" type="image/avif">'
+            f'<img src="{root}{app["slug"]}/{file}" alt="{esc(alt)}" width="{width}" height="{height}"{rest}></picture>')
+
+
+def app_icon(app, root):
+    return picture(app, root, "icon-180.png", "", 180, 180)
+
+
+def smaller(before):
+    """Makes the small copies with sips, which every Mac has, and keeps the ones from the last build that still fit."""
+    def sips(*words):
+        subprocess.run(["sips", *map(str, words)], check=True, stdout=subprocess.DEVNULL)
+
+    def make(copy):
+        target = OUT / copy
+        if copy in before:
+            return target.write_bytes(before[copy])
+        source = small[copy]
+        sizes = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(source)], check=True, capture_output=True, text=True).stdout
+        width, height = (int(n) for n in re.findall(r"pixel\w+: (\d+)", sizes))
+        with tempfile.TemporaryDirectory() as folder:
+            if source.suffix == ".png":  # sips makes a blank copy of 16-bit colors with clear corners, so they become 8-bit first.
+                sips("-m", SRGB, source, "--out", source := Path(folder) / "plain.png")
+            # Chrome shows nothing for a copy with an odd width or height, so it loses that one row.
+            even = ["-c", height // 2 * 2, width // 2 * 2, "--cropOffset", 0, 0] if width % 2 or height % 2 else []
+            sips(*even, "-s", "format", "avif", "-s", "formatOptions", 60, source, "--out", target)
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(make, small))
+
+
 def phone(app, root, screen, alt, lazy=True):
-    return (f'<div class="phone"><img src="{root}{app["slug"]}/screens/{screen}.jpg" alt="{esc(alt)}" '
-            f'width="{SCREEN[0]}" height="{SCREEN[1]}"{" loading=lazy" if lazy else ""}></div>')
+    return f'<div class="phone">{picture(app, root, f"screens/{screen}.jpg", alt, *SCREEN, " loading=lazy" if lazy else " fetchpriority=high")}</div>'
 
 
 def art(app):
@@ -175,7 +217,8 @@ def art(app):
 def panel(app, root, home):
     """The large panel of an app: a card on the home page that grows into the top of the app's page. Every app's has the
     same size and the same parts."""
-    phones = "".join(phone(app, root, screen, "" if home else alt, lazy=False) for screen, alt in app.get("heroScreens", []))
+    # The first app's pictures load right away. site.js fetches those of the others as soon as the page stands.
+    phones = "".join(phone(app, root, screen, "" if home else alt, lazy=home and app is not apps[0]) for screen, alt in app.get("heroScreens", []))
     title = "h2" if home else "h1"
     if home:
         action = f'<span class="button">See {esc(app["name"])}</span>'
@@ -187,7 +230,7 @@ def panel(app, root, home):
         phones = f'<div class="phones">{phones}</div>'
     inner = f"""{art(app)}
 <div class="words">
-<img class="app-icon" src="{root}{app['slug']}/icon.png" alt="" width="512" height="512">
+{picture(app, root, "icon.png", "", 512, 512, ' class="app-icon"')}
 <{title} class="app-name{" long" if len(app["name"]) > 12 else ""}">{esc(app['name'])}</{title}>
 <p class="tagline">{esc(app['tagline'])}</p>
 <p class="summary">{esc(app['short'] if home and app.get('short') else app['summary'])}</p>
@@ -208,8 +251,8 @@ def gallery(app):
     for device, captions in shots.items():
         _, width, height = DEVICES[device]
         items = "".join(
-            f'<li><a href="screenshots/{device}/{n}.jpg"><img src="screenshots/{device}/{n}.jpg" alt="{esc(text)}" '
-            f'width="{width}" height="{height}" loading="lazy"></a></li>' for n, text in enumerate(captions, 1))
+            f'<li><a href="screenshots/{device}/{n}.jpg">{picture(app, "../", f"screenshots/{device}/{n}.jpg", text, width, height, " loading=lazy")}</a></li>'
+            for n, text in enumerate(captions, 1))
         rows.append(f'<ul class="shots" data-device="{device}" tabindex="0" aria-label="{DEVICES[device][0]} screenshots">{items}</ul>')
     picker = segmented("device", "Device", [(d, DEVICES[d][0]) for d in shots], first) if len(shots) > 1 else ""
     return f"""<section class="gallery" aria-labelledby="screenshots">
@@ -259,7 +302,7 @@ def facts(app):
 def showcase():
     """All apps on one stage, one at a time. It's a row that scrolls sideways, so a finger, a trackpad and the links in the
     glass bar all move it, also without JavaScript. site.js adds the rest: it plays by itself until someone takes over."""
-    picks = "".join(f'<a class="pick app-{a["slug"]}" href="#{a["slug"]}" data-name="{esc(a["name"])}"><img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180">'
+    picks = "".join(f'<a class="pick app-{a["slug"]}" href="#{a["slug"]}" data-name="{esc(a["name"])}" aria-label="{esc(a["name"])}"><i class="run"></i>{app_icon(a, "")}'
                     f'<span><b>{esc(a["name"])}</b></span></a>' for a in apps)
     return f"""<section class="show" aria-label="The apps">
 <ul class="apps">{"".join(panel(a, "", True) for a in apps)}</ul>
@@ -279,7 +322,7 @@ def directory():
     Radio buttons again, so it needs no JavaScript."""
     side = "".join(
         f'<label><input type="radio" name="help" value="{a["slug"]}" autocomplete="off"{"" if n else " checked"}>'
-        f'<img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><span>{esc(a["name"])}</span></label>' for n, a in enumerate(apps))
+        f'{app_icon(a, "")}<span>{esc(a["name"])}</span></label>' for n, a in enumerate(apps))
     sheets = "".join(
         f'<div class="sheet app-{a["slug"]}">{art(a)}<h3>{esc(a["name"])}</h3><ul>'
         + "".join(f'<li><a href="{a["slug"]}/{folder}/">{icon(folder)}<span><b>{name}</b> <small>{about}</small></span>{icon("next")}</a></li>' for folder, name, about in PAPERS)
@@ -292,16 +335,21 @@ def others(app, tab=""):
     """The way to the same page of the other apps, at the end of every page of an app."""
     title = {"": "More apps", "support": "Support for the other apps", "privacy": "Privacy in the other apps", "terms": "Terms of the other apps"}[tab]
     up, folder = ("../../", f"{tab}/") if tab else ("../", "")
-    links = "".join(f'<a href="{up}{a["slug"]}/{folder}"><img src="{up}{a["slug"]}/icon-180.png" alt="" width="180" height="180"><span>{esc(a["name"])}</span></a>' for a in apps if a is not app)
+    links = "".join(f'<a href="{up}{a["slug"]}/{folder}">{app_icon(a, up)}<span>{esc(a["name"])}</span></a>' for a in apps if a is not app)
     return f'<nav class="others" aria-label="{title}"><h2>{title}</h2><div class="strip">{links}</div></nav>'
 
 
 # ---- Pages ----------------------------------------------------------------------------------------
 
+def site_icons(root):
+    return (f'<link rel="icon" href="{root}favicon.ico?v={versions["favicon.ico"]}" sizes="32x32"><link rel="icon" href="{root}assets/icon.svg?v={versions["icon.svg"]}" type="image/svg+xml">'
+            f'<link rel="apple-touch-icon" href="{root}assets/touch-icon.png?v={versions["touch-icon.png"]}">')
+
+
 def page(path, title, description, body, app=None, tab=None, bar_title=""):
     """Writes docs/<path>/index.html. An app's pages show the app's own email address. All links are relative, so the site also works in a folder of a domain."""
     root = "../" * len(Path(path).parts)
-    left = f'<a class="back glass" href="{root}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
+    left = f'<a class="back glass" href="{root}" aria-label="{esc(site["title"])}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
     address = f'{site["address"].rstrip("/")}/{path}'
     look = f"app-{app['slug']}" if app else "home" if not path else "plain"
     if app:
@@ -317,7 +365,7 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
         image = (f'<meta property="og:image" content="{site["address"].rstrip("/")}/assets/preview.png"><meta property="og:image:width" content="1200">'
                  f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(" and ".join([", ".join(a["name"] for a in apps[:-1]), apps[-1]["name"]]))}">'
                  f'<meta name="twitter:card" content="summary_large_image">')
-        icon_links = f'<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">'
+        icon_links = site_icons(root)
     legal = [("About This Website", "website/")]
     if app:
         legal = [("Privacy Policy", f"{app['slug']}/privacy/"), ("Terms of Use", f"{app['slug']}/terms/")] + legal
@@ -370,10 +418,10 @@ def desktop():
         return ""
     walls = "".join(f'<div class="wall app-{a["slug"]}">{art(a)}</div>' for a in shown)
     names = "".join(f'<b class="app-{a["slug"]}">{esc(a["name"])}</b>' for a in shown)
-    windows = "".join(f'<img class="window app-{a["slug"]}" src="{a["slug"]}/screens/{a["macScreen"][0]}.jpg" alt="{esc(a["macScreen"][1])}" width="{WINDOW[0]}" height="{WINDOW[1]}" loading="lazy">' for a in shown)
+    windows = "".join(picture(a, "", f'screens/{a["macScreen"][0]}.jpg', a["macScreen"][1], *WINDOW, f' class="window app-{a["slug"]}" loading="lazy"') for a in shown)
     dock = "".join(
         f'<label><input type="radio" name="dock" value="{a["slug"]}" autocomplete="off"{"" if n else " checked"}>'
-        f'<img src="{a["slug"]}/icon-180.png" alt="" width="180" height="180"><span class="tip">{esc(a["name"])}</span></label>' for n, a in enumerate(shown))
+        f'{app_icon(a, "")}<span class="tip">{esc(a["name"])}</span></label>' for n, a in enumerate(shown))
     menus = "".join(f"<span>{menu}</span>" for menu in ("File", "Edit", "View", "Window", "Help"))
     return f"""<section class="mac" aria-labelledby="mac">
 <div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with menus and keyboard shortcuts. Open one from the Dock.</p></div>
@@ -384,7 +432,7 @@ def desktop():
 
 
 PROMISES = [  # True for every app here. Check them when an app is added or changed.
-    ("once", "Pay once, or not at all", "Every app is free to use. The upgrade is a one-time $4.99 in the US, and it works with Family Sharing. No subscriptions."),
+    ("once", "Pay once, or not at all", "Every app is free to use. The upgrade is one payment and works with Family Sharing. No subscriptions."),
     ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what’s in your apps."),
     ("devices", "On all your devices", "Every app is made for iPhone, iPad and Mac, and all but the game for Apple Watch too. Buy the upgrade on one, and it’s unlocked on the rest."),
 ]
@@ -409,7 +457,8 @@ def app_pages(app):
         # The title and the date stand on the app's colors, like the top of its main page.
         found = re.match(r"<h1>(.*?)</h1>\n?(?:<p><em>(Last updated.*?)</em></p>\n?)?", text)
         date = f'<p class="when">{found[2]}</p>' if found[2] else ""
-        top = (f'<div class="holder"><div class="panel head app-{slug}">{art(app)}<div class="words"><img class="app-icon" src="../icon.png" alt="" width="512" height="512">'
+        large_icon = picture(app, "../../", "icon.png", "", 512, 512, ' class="app-icon"')
+        top = (f'<div class="holder"><div class="panel head app-{slug}">{art(app)}<div class="words">{large_icon}'
                f'<div><h1>{found[1].replace(esc(name), f"<span>{esc(name)}</span>", 1)}</h1>{date}</div></div></div></div>')
         page(f"{slug}/{tab}", f"{name} {title}", f"{title} for {full}.", f'{top}<article class="text {tab}">{text[found.end():]}</article>{others(app, tab)}', app, tab, tab.capitalize())
 
@@ -433,7 +482,7 @@ def colors():
 .app-{slug} .app-icon {{ view-transition-name: {slug}-icon; }}
 .desktop:has([value={slug}]:checked) :is(.wall, .window, b).app-{slug} {{ --on: 1; }}
 .desktop:has([value={slug}]:checked) .window.app-{slug} {{ visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }}
-.split:has([value={slug}]:checked) .sheet.app-{slug} {{ --on: 1; --off: 0; visibility: visible; }}
+.split:has([value={slug}]:checked) .sheet.app-{slug} {{ --on: 1; --off: 0; --play: running; visibility: visible; }}
 """)
         own = folders[slug] / "style.css"
         if own.exists():
@@ -466,7 +515,7 @@ class Links(HTMLParser):
             self.headings.append(level)
         if tag in ("a", "button", "label", "legend", "h1", "h2", "h3"):
             self.open.append([tag, bool(attributes.get("aria-label")), attributes.get("href", "")])
-        for key in ("href", "src"):
+        for key in ("href", "src", "srcset"):
             if key in attributes and attributes.get("rel") != "canonical":
                 self.links.append((tag, attributes[key]))
 
@@ -537,6 +586,7 @@ def check():
 
 # ---- Build ----------------------------------------------------------------------------------------
 
+before = {str(file.relative_to(OUT)): file.read_bytes() for file in OUT.rglob("*.avif")}
 if OUT.exists():
     shutil.rmtree(OUT)
 (OUT / "assets").mkdir(parents=True)
@@ -546,6 +596,9 @@ versions = {name: hashlib.sha256(text.encode()).hexdigest()[:8] for name, text i
 for name, text in files.items():
     (OUT / "assets" / name).write_text(text, "utf-8")
 shutil.copy(ROOT / "assets" / "preview.png", OUT / "assets" / "preview.png")  # made by tools/preview.swift
+for name, place in (("favicon.ico", OUT), ("touch-icon.png", OUT / "assets")):  # icon.svg for browsers and home screens that need it so
+    versions[name] = hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+    shutil.copy(ROOT / "assets" / name, place / name)
 
 home()
 website()
@@ -558,6 +611,7 @@ for app in apps:
         (OUT / app["slug"]).mkdir(exist_ok=True)
         shutil.copy(source / name, OUT / app["slug"] / name)
     app_pages(app)
+smaller(before)
 
 base = site["address"].rstrip("/")
 pages = sorted(str(f.parent.relative_to(OUT)) for f in OUT.rglob("index.html"))
@@ -566,9 +620,9 @@ urls = "".join(f"<url><loc>{base}/{'' if p == '.' else p + '/'}</loc></url>" for
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 prefix = urlsplit(base).path + "/"
 (OUT / "404.html").write_text(
-    f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>'
+    f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' data:; style-src \'self\'; script-src \'self\'; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>'
     f'<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F4F6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0E">'
-    f'<link rel="icon" href="{prefix}assets/icon.svg" type="image/svg+xml">'
+    f'{site_icons(prefix)}'
     f'<link rel="stylesheet" href="{prefix}assets/site.css?v={versions["site.css"]}"><script src="{prefix}assets/theme.js?v={versions["theme.js"]}"></script><body class="home"><main id="main"><div class="large-title"><h1>Page not found</h1>'
     f'<p><a href="{prefix}">See all apps</a></p></div></main></body></html>\n')
 # For GitHub Pages: serve the files as they are, under this domain.

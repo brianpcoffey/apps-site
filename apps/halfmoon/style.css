@@ -5,11 +5,14 @@
 .app-halfmoon .level { position: absolute; left: 0; right: 0; bottom: calc(var(--level) - 2px); height: 4px; background: #FFFFFF; }
 .app-halfmoon .moon { position: absolute; left: var(--x); bottom: var(--level); width: var(--moon); translate: -50% 0; }
 .app-halfmoon .moon i { position: absolute; left: 0; width: 100%; height: calc(var(--moon) / 2); overflow: hidden; }
-.app-halfmoon .moon i::before { content: ""; position: absolute; left: 0; width: 100%; height: 200%; border-radius: 50%; }
+.app-halfmoon .moon b { position: absolute; left: 0; width: 100%; height: 200%; }
+.app-halfmoon .moon b::before { content: ""; position: absolute; inset: 0; border-radius: 50%; }
 .app-halfmoon .moon i:first-child { bottom: 0; }
-.app-halfmoon .moon i:first-child::before { top: 0; background: var(--fill); }
+.app-halfmoon .moon i:first-child b { top: 0; }
+.app-halfmoon .moon i:first-child b::before { background: var(--fill); }
 .app-halfmoon .moon i:last-child { top: 0; }
-.app-halfmoon .moon i:last-child::before { bottom: 0; background: #F7E1EA; }
+.app-halfmoon .moon i:last-child b { bottom: 0; }
+.app-halfmoon .moon i:last-child b::before { background: #F7E1EA; }
 .app-halfmoon.tile .art { height: 330px; }
 .app-halfmoon.sheet .art { --level: 50%; --moon: 108px; --x: 78%; }
 .app-halfmoon.head .art { --level: 42%; --moon: 72px; --x: 78%; }
@@ -27,8 +30,11 @@
     linear-gradient(180deg, light-dark(#F8DCE8, #3A1531) 0%, light-dark(#E7A9C6, #5A1F4A) 45%, light-dark(#9E3F78, #2A0E24) 100%); }
 .wall.app-halfmoon .art > * { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .app-halfmoon .moon i::before { animation: moon-rises 1.5s var(--smooth) both, moon-breathes 7s 1.5s ease-in-out infinite alternate; }
-  .app-halfmoon .moon i:last-child::before { --way: -1; }
+  /* Rising and breathing are on two elements: both on one would keep the page busy for as long as it breathes. */
+  .app-halfmoon .moon b { animation: moon-rises 1.5s var(--smooth) backwards; animation-play-state: var(--play, running); }
+  .app-halfmoon .moon b::before { animation: moon-breathes 7s 1.5s ease-in-out infinite alternate; animation-play-state: var(--play, running); will-change: transform; }
+  .app-halfmoon .moon i:last-child { --way: -1; }
+  .panel.away .moon b::before { animation-play-state: paused; }
 }
 @keyframes moon-rises { from { transform: translateY(calc(var(--way, 1) * 50%)); } }
 @keyframes moon-breathes { to { transform: translateY(calc(var(--way, 1) * 7%)); } }

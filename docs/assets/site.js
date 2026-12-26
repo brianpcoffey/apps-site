@@ -4,6 +4,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function animate(change) {
   if (!document.startViewTransition || calm.matches) return void change();
   const transition = document.startViewTransition(change);
+  pressThrough(transition);
   transition.ready.catch(() => { /* a quick second tap took over */ });
   return transition;
 }
@@ -36,6 +37,7 @@ function revealTheme(input) {
   const turn = ++reveals;
   root.classList.add('theming');
   const transition = document.startViewTransition(() => applyTheme(input.value));
+  pressThrough(transition);
   transition.ready.then(() => root.animate(
     { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
     { duration: 620, easing: 'cubic-bezier(.35, 0, .15, 1)', pseudoElement: '::view-transition-new(root)' }
@@ -222,6 +224,9 @@ function setUp(page) {
 
   const show = page.querySelector('.show');
   if (show) stage(show, signal);
+  // The first app's pictures load first, and those of the others once the page stands, so nobody meets an empty phone.
+  const fetchRest = () => page.querySelectorAll('.tile .phone img').forEach(image => { if (image.getClientRects().length) image.loading = 'eager'; });
+  if (document.readyState === 'complete') fetchRest(); else addEventListener('load', fetchRest, { signal });
 
   // Help, privacy and terms open at the app you come from. On a phone the chosen icon moves into view.
   const side = page.querySelector('.side');
@@ -373,7 +378,7 @@ function setUp(page) {
     let links = [], at = 0;
     const show = index => {
       at = (index + links.length) % links.length;
-      picture.src = links[at].href;
+      picture.src = links[at].querySelector('img').currentSrc || links[at].href;  // The small copy, if it's already here.
       picture.alt = links[at].querySelector('img').alt;
     };
     const thumbnail = () => links[at].querySelector('img');
@@ -433,7 +438,7 @@ function showBanner(text) {
 
 // ---- Going to another page ----
 // Only what's under the bar changes, like in an app: the bar stays, its mark slides, and the page moves beneath it.
-// The other pages are fetched ahead, so nothing waits for the network. If anything fails, the link opens as usual.
+// The other pages are fetched ahead, after this one's pictures, so nothing waits for the network. If anything fails, the link opens as usual.
 const wide = matchMedia('(min-width: 760px)');
 const spring = getComputedStyle(root).getPropertyValue('--smooth').trim();
 const easing = CSS.supports('transition-timing-function', spring) ? spring : 'cubic-bezier(.2, .8, .2, 1)';
@@ -443,9 +448,9 @@ let shown = location.pathname, turn = 0, places = {};
 try { places = JSON.parse(sessionStorage.getItem('places')) ?? {}; } catch { /* storage is off */ }
 
 const isPage = url => url.origin === location.origin && url.pathname.endsWith('/');
-function load(path) {
+function load(path, priority = 'high') {
   if (!loading.has(path)) {
-    loading.set(path, fetch(path).then(async answer => {
+    loading.set(path, fetch(path, { priority }).then(async answer => {
       if (!answer.ok || answer.redirected) throw new Error(path);
       ready.set(path, await answer.text());
     }).catch(error => { loading.delete(path); throw error; }));
@@ -456,7 +461,7 @@ function loadAhead() {
   for (const link of document.querySelectorAll('a[href]')) {
     if (link.closest('.leaving, .gone')) continue;  // Their addresses belong to the page before.
     const url = new URL(link.href);
-    if (isPage(url) && url.pathname !== shown) load(url.pathname).catch(() => {});
+    if (isPage(url) && url.pathname !== shown) load(url.pathname, 'low').catch(() => {});
   }
 }
 
@@ -608,6 +613,7 @@ function grow(next, url, y) {
     ghost.style.cssText = `left: ${a.left}px; top: ${a.top}px; width: ${a.width}px; height: ${a.height}px`;
     // The address is the new page's by now, so the copy keeps the pictures that are already loaded and leads nowhere.
     const copy = card.cloneNode(true), pictures = card.querySelectorAll('img');
+    copy.querySelectorAll('source').forEach(source => source.remove());
     copy.querySelectorAll('img').forEach((picture, i) => { picture.src = pictures[i].currentSrc; });
     [copy, ...copy.querySelectorAll('[href]')].forEach(part => part.removeAttribute('href'));
     ghost.append(copy);
@@ -695,6 +701,9 @@ addEventListener('pagehide', () => {
 });
 addEventListener('pageshow', event => { if (event.persisted) history.scrollRestoration = 'manual'; });
 
+// The icon's address is relative, and the page's own address changes on the way to another page.
+document.querySelectorAll('link[rel~=icon], link[rel=apple-touch-icon]').forEach(link => { link.href = link.href; });
 setUp(document.querySelector('.page'));
 setTimeout(() => root.classList.remove('fresh'), 1800);
-('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadAhead);
+const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(loadAhead);
+if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
