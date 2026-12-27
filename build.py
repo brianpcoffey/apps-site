@@ -224,6 +224,8 @@ def panel(app, root, home):
         action = f'<span class="button">See {esc(app["name"])}</span>'
     elif app.get("appStore"):
         action = f'<a class="button" href="{esc(app["appStore"])}">View on the App Store</a>'
+        if app.get("download"):  # Which devices it's out for, while one of them is still waiting for Apple.
+            action += '<p class="download">' + " ".join(f"<span>{esc(line)}</span>" for line in app["download"]) + "</p>"
     else:
         action = ""
     if phones:
