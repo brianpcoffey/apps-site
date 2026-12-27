@@ -15,6 +15,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 | Your name, the site's address, and the email address for pages that belong to no app | `site.json` |
 | Each app's support address | `email` in `apps.json`. It needs a forwarding rule for the domain before it's published |
 | The list of apps: name, colors, price, pictures, App Store link | `apps.json` |
+| Which devices an app is out for, while one is still with Apple | `download` in `apps.json`, the line under the App Store button. Once the last one is out, delete it and add that device to `Works on` |
 | An app's features, privacy policy, support text and terms | `apps/<slug>/details.md`, `privacy.md`, `support.md`, `terms.md` |
 | The page about the site: cookies, accessibility, who makes it | `website.md` |
 | Its icon and pictures | `apps/<slug>/icon.png` (512), `icon-180.png`, `screens/`, `screenshots/<iphone, ipad, mac or watch>/1.jpg` … |

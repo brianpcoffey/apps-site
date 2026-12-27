@@ -176,6 +176,8 @@ a.panel:active { scale: .98; }
 .summary { margin-top: 14px; max-width: 46ch; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; margin-top: 24px; border-radius: 99px; background: var(--fill); color: #FFFFFF; font-weight: 600; text-decoration: none; transition: scale .5s var(--bouncy), filter .2s; }
 .button:active { scale: .95; }
+.download { margin-top: 12px; font-size: .94rem; }
+.download span { display: inline-block; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 18px; padding: 36px 26px 0; height: 360px; margin-top: auto; }
 .phones .phone { width: 46%; max-width: 210px; }
 .phones .phone:nth-child(2) { margin-top: 44px; }
