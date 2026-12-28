@@ -281,11 +281,10 @@
     "summary": "A cozy cartoon farm to grow at your own pace. Plant, cook, sell, decorate and explore, with no ads and no rush.",
     "short": "A cozy cartoon farm to plant, cook, decorate and explore at your own pace.",
     "appStore": "https://apps.apple.com/app/id6851527112",
-    "download": ["For iPhone and iPad.", "Version 1.1.0, shown here, and the Mac version are coming soon."],
     "facts": [
     ["Price", "Free"],
     ["Cozy Meadow Pro", "$4.99 once, in the US"],
-    ["Works on", "iPhone and iPad"],
+    ["Works on", "iPhone, iPad and Mac"],
     ["Account", "None needed"]
   ],
     "colors": {"accent": "#3F7A2B", "accentDark": "#A5D86F", "panel": "#DDF1F8", "panelDark": "#14301F", "ink": "#4A2F1C", "inkDark": "#FFF3DC"},
