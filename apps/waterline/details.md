@@ -1,4 +1,4 @@
-## Log a test in seconds {screen: iphone-1}
+## Log a water test {screen: iphone-1}
 
 - Tap the color that matches your kit or strip, or type in any number
 - Fresh and salt water, with target ranges for eight kinds of tank
@@ -10,13 +10,13 @@
 - Every line cites its source
 - A free quarantine tank, with a countdown and a setup guide
 
-## See the trend, not just the number {screen: iphone-3}
+## See how your water has changed {screen: iphone-3}
 
 - A chart for every test, with your target range shaded
 - Water changes, doses and new fish marked on it
 - A look back over a month or a year
 
-## Timers that keep track
+## Time each step
 
 - Guided Test walks you through each kit, step by step
 - Several timers at once, on your Lock Screen and Apple Watch
@@ -24,25 +24,25 @@
 
 ## Know what to do
 
-- Clear next steps when something's off, with the sources behind them
+- What to do when something's off, with the sources
 - Cycling mode follows a new tank until it's ready for fish
 
-## A logbook, not a vet
+## Not veterinary advice
 
 Target ranges and tips are general guidance for home aquariums. If your animals seem unwell, check with an experienced keeper or an aquatic vet.
 
-## Never miss a job
+## Get reminded
 
-- Reminders for water changes, tests, doses and filters, with Done right in the notification
+- Reminders for water changes, tests, doses and filters. You can tap Done in the notification
 - Going away? Pause them until you're back
 
-## The whole tank
+## What's in the tank
 
 - Fish, plants and equipment, with photos and dates
 - Then & Now, with a camera that lines up with your last photo
 - Eleven calculators, and a report for a vet or a forum
 
-## Private by design
+## Private
 
 - No account, no ads, no tracking
 - Your log stays on your devices and, with Pro, in your own iCloud

@@ -244,6 +244,16 @@ def panel(app, root, home):
     return f'<div class="holder"><div class="panel app-{app["slug"]}">{inner}</div></div>'
 
 
+def films(app):
+    """The App Store previews, on the app's page. Nothing of a film loads before someone presses play, only its first picture."""
+    if not app.get("films") or not (folders[app["slug"]] / "films").exists():
+        return ""
+    items = "".join(
+        f'<li><video controls playsinline preload="none" width="886" height="1920" poster="films/{n}.jpg" aria-label="{esc(title)}"><source src="films/{n}.mp4" type="video/mp4"></video></li>'
+        for n, title in enumerate(app["films"], 1))
+    return f'''<section class="films" aria-labelledby="films"><div class="section-head"><h2 id="films">Videos</h2></div><ul>{items}</ul></section>'''
+
+
 def gallery(app):
     shots = app.get("screenshots", {})
     if not shots:
@@ -377,7 +387,7 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="same-origin">
 <title>{esc(title)}</title>
@@ -453,7 +463,7 @@ def home():
 def app_pages(app):
     slug, name = app["slug"], app["name"]
     full = f"{name}: {app['tagline']}"
-    page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + gallery(app) + details(app) + others(app), app, "overview", name)
+    page(slug, full, app["summary"], panel(app, "../", False) + facts(app) + films(app) + gallery(app) + details(app) + others(app), app, "overview", name)
     for tab, title in (("privacy", "Privacy Policy"), ("support", "Support"), ("terms", "Terms of Use")):
         text = article(folders[slug] / f"{tab}.md", folded=tab == "support")
         # The title and the date stand on the app's colors, like the top of its main page.
@@ -508,7 +518,9 @@ class Links(HTMLParser):
             if "alt" not in attributes:
                 self.faults.append(f"a picture without alt text: {attributes.get('src')}")
             self.named(attributes.get("alt"))
-        if tag in ("form", "iframe", "video", "audio", "embed", "object"):
+        if tag == "video" and not ("controls" in attributes and "autoplay" not in attributes and attributes.get("aria-label")):
+            self.faults.append("<video> needs controls and a name, and never starts by itself")
+        if tag in ("form", "iframe", "audio", "embed", "object"):
             self.faults.append(f"<{tag}>: forms and things from elsewhere need words in the privacy policy first (website.md)")
         if re.fullmatch("h[1-6]", tag):
             level = int(tag[1])
@@ -517,7 +529,7 @@ class Links(HTMLParser):
             self.headings.append(level)
         if tag in ("a", "button", "label", "legend", "h1", "h2", "h3"):
             self.open.append([tag, bool(attributes.get("aria-label")), attributes.get("href", "")])
-        for key in ("href", "src", "srcset"):
+        for key in ("href", "src", "srcset", "poster"):
             if key in attributes and attributes.get("rel") != "canonical":
                 self.links.append((tag, attributes[key]))
 
@@ -606,7 +618,7 @@ home()
 website()
 for app in apps:
     source = folders[app["slug"]]
-    for folder in ("screens", "screenshots"):
+    for folder in ("screens", "screenshots", "films"):
         if (source / folder).exists():
             shutil.copytree(source / folder, OUT / app["slug"] / folder)
     for name in ("icon.png", "icon-180.png"):

@@ -17,7 +17,7 @@
 
 Halfmoon's math is based on the shifts and pay rules you enter. A difference doesn't necessarily mean anyone did something wrong.
 
-## Private by design
+## Private
 
 - No account, no ads, no tracking
 - Your shifts and pay stay on your devices and, with Pro, in your own iCloud

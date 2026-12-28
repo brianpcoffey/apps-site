@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Waterline Privacy Policy
 
-_Last updated: [RELEASE DATE]_
+_Last updated: December 27, 2026_
 
 Waterline: Aquarium Log ("Waterline") is made by [YOUR NAME]. This policy explains what happens to your information when you use the app.
 
@@ -17,11 +17,11 @@ Waterline collects no data. I can't see your tanks, tests or anything else you e
 
 - **On your device.** Everything you enter (tanks, test results, notes, photos, reminders) is stored on your iPhone, iPad or Mac. If you use the Apple Watch app, your iPhone sends your Watch a short summary of your tanks over Apple's own connection between them. If you back up your device with iCloud Backup, that backup has your log too.
 - **In your iCloud, if you use Pro sync.** If you buy Waterline Pro and use iCloud sync, your data is stored in your private iCloud account using Apple's CloudKit. It's protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to it.
-- **In backup files.** Waterline keeps weekly backups inside the app, on your device. If you choose a folder under Copy Backups To, it saves a copy there too. Backups you export go wherever you choose to save them. Backup files can be read by anyone who has them, unless you turn on Protect with a Password before you export one. If you use Share Tank, the file contains that tank's entire log, including photos, and goes only to the person you send it to.
+- **In backup files.** Waterline keeps weekly backups on your device: inside the app from version 1.1.0, and in the Waterline folder of the Files app in version 1.0.0. If you choose a folder under Copy Backups To, it saves a copy there too. Backups you export go wherever you choose to save them. Backup files can be read by anyone who has them, unless you turn on Protect with a Password (from version 1.1.0) before you export one. If you use Share Tank, the file contains that tank's entire log, including photos, and goes only to the person you send it to.
 
 ## Deleting your data
 
-Delete a tank in Waterline, and everything in it is gone from the app. The weekly backups in the app keep it until newer ones replace them, or until you choose Settings › Delete Data. With Pro sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Deleting it there also empties Waterline on the devices that sync with it. Backups and files you saved keep what's in them until you delete them.
+Delete a tank in Waterline, and everything in it is gone from the app. The weekly backups in the app keep it until newer ones replace them, or until you choose Settings › Delete Data (in version 1.0.0, delete them in the Files app). With Pro sync, it also disappears from your iCloud and your other devices. Deleting the app removes what's on that device. With Pro sync, your log then stays in your iCloud until you delete it in your iCloud storage settings. Deleting it there also empties Waterline on the devices that sync with it. Backups and files you saved keep what's in them until you delete them.
 
 ## What Waterline does not do
 

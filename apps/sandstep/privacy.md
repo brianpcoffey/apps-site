@@ -1,6 +1,6 @@
 # Sandstep Privacy Policy
 
-_Last updated: [RELEASE DATE]_
+_Last updated: December 27, 2026_
 
 Sandstep: Residency Day Log ("Sandstep") is made by [YOUR NAME]. This policy explains what happens to your information when you use the app.
 

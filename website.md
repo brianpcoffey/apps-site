@@ -27,7 +27,7 @@ Everyone should be able to use this site. It's built to work with a keyboard, a 
 
 ## What the pages say
 
-The pictures show the apps with made-up sample data. The site has no reviews, ratings or quotes from customers. If something here is wrong or out of date, tell me and I'll correct it.
+The pictures and films show the apps with made-up sample data. The films only load when you press play, and they have music but no speech. The site has no reviews, ratings or quotes from customers. If something here is wrong or out of date, tell me and I'll correct it.
 
 ## Pictures and names
 

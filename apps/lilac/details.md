@@ -1,4 +1,4 @@
-## Log in seconds {screen: iphone-2}
+## Log your day {screen: iphone-2}
 
 - Log a period in one tap from the app, a widget or Control Center, by asking Siri, or with two taps on your Apple Watch
 - Flow, pain, symptoms, moods, temperature, tests, your pill, tags and notes
@@ -10,7 +10,7 @@
 - Your fertile window, estimated from your cycles, ovulation tests and temperature
 - It tells you while it's still learning
 
-## Bring your history {screen: iphone-8}
+## Add your past periods {screen: iphone-8}
 
 - Import from another period tracker's export, Apple Health or a spreadsheet
 - Or tap in the periods you remember
@@ -20,7 +20,7 @@
 
 Lilac's dates are estimates based on your logs and research averages. It isn't a method of birth control, and it doesn't diagnose anything.
 
-## Private by design
+## Private
 
 - No account, no ads, no tracking, no servers
 - Your log is only on your devices and in your own iCloud. iCloud Sync is off until you turn it on

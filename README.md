@@ -19,6 +19,7 @@ builds the site into `docs/` and shows it on http://localhost:8123. `docs/` is w
 | An app's features, privacy policy, support text and terms | `apps/<slug>/details.md`, `privacy.md`, `support.md`, `terms.md` |
 | The page about the site: cookies, accessibility, who makes it | `website.md` |
 | Its icon and pictures | `apps/<slug>/icon.png` (512), `icon-180.png`, `screens/`, `screenshots/<iphone, ipad, mac or watch>/1.jpg` … |
+| Its videos | `apps/<slug>/films/1.mp4` and `2.mp4`, each with its first picture `1.jpg`, and their names in `films` in `apps.json`. They load only when someone presses play. The apps make them: `AppStore/Film/README.md` in their folders |
 | Optional: a drawing for its panel | `apps/<slug>/art.html` and `style.css` |
 | Look and motion for all apps | `assets/site.css`, `assets/site.js` |
 | The picture shown when someone shares the home page | `assets/preview.png`, made by `swift tools/preview.swift` from the icons and names. Run it again after an icon changed or an app was added |

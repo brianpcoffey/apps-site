@@ -333,6 +333,10 @@ a.panel:active { scale: .98; }
 .facts dt { color: var(--text-2); font-size: .88rem; }
 .facts dd { font-weight: 600; line-height: 1.3; margin-top: 3px; }
 
+.films { margin-top: 60px; }
+.films ul { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; }
+.films video { display: block; height: min(600px, 78svh); width: auto; aspect-ratio: 886 / 1920; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 .5px var(--line); }
+@media (max-width: 640px) { .films ul { flex-wrap: nowrap; gap: 12px; } .films li { flex: 1; min-width: 0; } .films video { width: 100%; height: auto; border-radius: 18px; } }
 .gallery { margin-top: 60px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .shots { --edge: max(var(--side), calc((100vw - 1120px) / 2)); display: flex; gap: 16px; margin: 22px calc(50% - 50vw) 0; padding: 6px var(--edge) 22px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--edge); scrollbar-width: none; overscroll-behavior-x: contain; }
