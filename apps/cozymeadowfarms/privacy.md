@@ -1,6 +1,6 @@
 # Cozy Meadow Farms Privacy Policy
 
-_Last updated: December 23, 2026_
+_Last updated: December 27, 2026_
 
 Cozy Meadow Farms is made by [YOUR NAME]. This policy explains what happens to your information when you play.
 
@@ -12,6 +12,7 @@ Cozy Meadow Farms collects no data. Your farms are on your devices and, if you u
 
 - **On your device.** Your farms, your farmer and your settings are saved on your iPhone, iPad or Mac.
 - **In your iCloud.** With iCloud turned on for the game, your farms are also stored in your own iCloud, so your other devices can open them. They're protected by your Apple Account and governed by [Apple's privacy policy](https://www.apple.com/legal/privacy/). I have no access to them. You can turn this off in the game under Settings › Sync with iCloud.
+- **When you race.** Tilting an iPhone or iPad steers the tractor, and moving an iPhone makes your horse jump or change lanes. The game reads its motion only during a race and keeps none of it.
 - **In widgets.** The game leaves a short summary and a few pictures of your farm on your device, so its widgets have something to show.
 
 ## Pictures you share

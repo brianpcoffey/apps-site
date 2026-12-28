@@ -281,7 +281,7 @@
     "summary": "A cozy cartoon farm to grow at your own pace. Plant, cook, sell, decorate and explore, with no ads and no rush.",
     "short": "A cozy cartoon farm to plant, cook, decorate and explore at your own pace.",
     "appStore": "https://apps.apple.com/app/id6851527112",
-    "download": ["For iPhone and iPad.", "Mac version coming soon."],
+    "download": ["For iPhone and iPad.", "Version 1.1.0, shown here, and the Mac version are coming soon."],
     "facts": [
     ["Price", "Free"],
     ["Cozy Meadow Pro", "$4.99 once, in the US"],
@@ -291,44 +291,51 @@
     "colors": {"accent": "#3F7A2B", "accentDark": "#A5D86F", "panel": "#DDF1F8", "panelDark": "#14301F", "ink": "#4A2F1C", "inkDark": "#FFF3DC"},
     "macScreen": ["mac-1", "Cozy Meadow Farms on a Mac: a decorated farm with a fountain, a creek and a lavender field"],
     "heroScreens": [
-    ["iphone-1", "A grown farm with a fountain, a lavender field and a creek"],
-    ["iphone-3", "The wardrobe, with the player’s own farmer and a pet"]
-  ],
+      ["iphone-1", "A grown farm with a fountain, a lavender field and a creek"],
+      ["iphone-3", "A rainbow unicorn trying on hats in the barn"]
+    ],
+    "films": [
+      "Cozy Meadow Farms on iPhone: the farm, the barn, the café, flying between islands and a starry night",
+      "More of Cozy Meadow Farms on iPhone: outfits, dances, houses and lands with Pro"
+    ],
     "screenshots": {
-    "iphone": [
-      "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
-      "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
-      "The wardrobe, with clothes, hats, hair and pets for your own farmer",
-      "The farmers market, with goods on the stall and coins to collect",
-      "Digging in the old mine, with a treasure chest, ores, a minecart and a powder keg going off",
-      "The nursery, with eggs to hatch and baby animals",
-      "A furnished living room in the farmhouse",
-      "Cake stack, one of the games at the fair, with the next layer swinging above a tall cake",
-      "A framed photo of the farm, ready to share",
-      "Moon Meadow, one of eleven more lands with Pro"
-    ],
-    "ipad": [
-      "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
-      "Sunflower Fields, one of the lands to buy, with a windmill and a pumpkin carriage",
-      "The wardrobe, with clothes, hats, hair and pets for your own farmer",
-      "The farmers market, with goods on the stall and coins to collect",
-      "Digging in the old mine, with a treasure chest, ores, a minecart and a powder keg going off",
-      "The nursery, with eggs to hatch and baby animals",
-      "A furnished living room in the farmhouse",
-      "Cake stack, one of the games at the fair, with the next layer swinging above a tall cake",
-      "A framed photo of the farm, ready to share",
-      "Moon Meadow, one of eleven more lands with Pro"
-    ],
-    "mac": [
-      "The farm in a Mac window",
-      "Sunflower Fields on a Mac",
-      "The café, with neighbors at the tables",
-      "The wardrobe on a Mac",
-      "The farmers market on a Mac",
-      "The museum, with everything found so far",
-      "Moon Meadow, one of eleven more lands with Pro"
-    ]
-  }
+      "iphone": [
+        "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
+        "Two tractor races and a horse race",
+        "The barn’s wardrobe, with a rainbow unicorn in a straw hat",
+        "Inside the barn, with named animals in their decorated stables",
+        "A sailing boat out at sea, with a dolphin and schools of fish",
+        "The café, with dishes from around the world on the counter and neighbors at the tables",
+        "Digging in the old mine, with a treasure chest, gems, a minecart and a powder keg",
+        "All the lands seen from the sky, as islands, with a harbor and a lighthouse",
+        "The wardrobe, with clothes, hats, hair and pets for your own farmer",
+        "Moon Meadow, one of twelve more lands with Pro"
+      ],
+      "ipad": [
+        "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
+        "A tractor race, with the player in first place",
+        "The barn’s wardrobe, with a rainbow unicorn in a straw hat",
+        "A horse race on an animal from the player’s own farm",
+        "Inside the barn, with named animals in their decorated stables",
+        "A sailing boat out at sea, with a dolphin and schools of fish",
+        "The café, with dishes from around the world on the counter and neighbors at the tables",
+        "Digging in the old mine, with a treasure chest, gems, a minecart and a powder keg",
+        "All the lands seen from the sky, as islands, with a harbor and a lighthouse",
+        "Sugarplum Hills, one of twelve more lands with Pro"
+      ],
+      "mac": [
+        "The farm in a Mac window",
+        "A tractor race on a Mac, with carrots to collect",
+        "The barn’s wardrobe, with a rainbow unicorn in a straw hat",
+        "A horse race on a Mac, just before a stream",
+        "Inside the barn, with named animals in their decorated stables",
+        "A sailing boat out at sea, with a dolphin and schools of fish",
+        "The café, with dishes from around the world on the counter and neighbors at the tables",
+        "Digging in the old mine, with a treasure chest, gems, a minecart and a powder keg",
+        "All the lands seen from the sky, as islands, with a harbor and a lighthouse",
+        "Moon Meadow, one of twelve more lands with Pro"
+      ]
+    }
   },
   {
     "slug": "tallybird",
