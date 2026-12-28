@@ -5,7 +5,7 @@ permalink: /terms/
 
 # Waterline Terms of Use
 
-_Last updated: December 21, 2026_
+_Last updated: December 28, 2026_
 
 Waterline: Aquarium Log ("Waterline") is made by [YOUR NAME]. These terms are between you and me, not Apple.
 
@@ -27,7 +27,7 @@ Apple sells Waterline Pro, takes the payment and decides on refunds. Sign in at 
 
 ## Your log
 
-Everything you enter is yours. It's on your devices and in your own iCloud, so I can't restore it for you. Waterline saves a backup every week. Keep a copy of it somewhere else too.
+Everything you enter is yours. It's on your devices and, with Pro, in your own iCloud, so I can't restore it for you. Waterline saves a backup every week. Keep a copy of it somewhere else too.
 
 ## Your rights by law
 

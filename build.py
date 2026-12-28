@@ -362,7 +362,7 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
     """Writes docs/<path>/index.html. An app's pages show the app's own email address. All links are relative, so the site also works in a folder of a domain."""
     root = "../" * len(Path(path).parts)
     left = f'<a class="back glass" href="{root}" aria-label="{esc(site["title"])}">{icon("back")}<span>{esc(site["title"])}</span></a>' if path else ""
-    address = f'{site["address"].rstrip("/")}/{path}'
+    address = f'{site["address"].rstrip("/")}/{path + "/" if path else ""}'
     look = f"app-{app['slug']}" if app else "home" if not path else "plain"
     if app:
         here = "../" * (len(Path(path).parts) - 1)
@@ -388,7 +388,7 @@ def page(path, title, description, body, app=None, tab=None, bar_title=""):
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="referrer" content="same-origin">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -436,7 +436,7 @@ def desktop():
         f'{app_icon(a, "")}<span class="tip">{esc(a["name"])}</span></label>' for n, a in enumerate(shown))
     menus = "".join(f"<span>{menu}</span>" for menu in ("File", "Edit", "View", "Window", "Help"))
     return f"""<section class="mac" aria-labelledby="mac">
-<div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with menus and keyboard shortcuts. Open one from the Dock.</p></div>
+<div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with menus and keyboard shortcuts. Coming soon to the Mac App Store.</p></div>
 <div class="desktop">{walls}<div class="menus" aria-hidden="true"><span class="names">{names}</span>{menus}<span class="clock"><span class="date"></span> <span class="time">9:41</span></span></div>
 <div class="windows">{windows}</div>
 <fieldset class="dock glass{" many" if len(shown) > 6 else ""}"><legend class="hidden">The app on the desktop</legend>{dock}</fieldset></div>

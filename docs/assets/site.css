@@ -412,6 +412,7 @@ a.panel:active { scale: .98; }
 }
 .text h2 { font-size: 1.4rem; font-weight: 700; margin: 42px 0 10px; }
 .text p, .text ul { margin-top: 12px; }
+.text a[href^="mailto:"] { overflow-wrap: anywhere; }
 .text em { color: var(--text-2); font-style: normal; }
 .text > ul li { padding-left: 1.3em; position: relative; margin-top: 10px; }
 .text > ul li::before { content: ""; position: absolute; left: .2em; top: .62em; width: .36em; height: .36em; border-radius: 50%; background: var(--accent); }

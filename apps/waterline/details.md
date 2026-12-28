@@ -6,7 +6,7 @@
 
 ## Can I add this fish? {screen: iphone-2}
 
-- Fish Check compares more than 150 fish, shrimp and snails with your water, tank size and current fish
+- Fish Check compares more than 150 freshwater fish, shrimp and snails with your water, tank size and current fish
 - Every line cites its source
 - A free quarantine tank, with a countdown and a setup guide
 

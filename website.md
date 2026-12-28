@@ -1,6 +1,6 @@
 # About This Website
 
-_Last updated: December 21, 2026_
+_Last updated: December 27, 2026_
 
 This is the website of [YOUR NAME], the developer of the apps shown here. Each app has its own privacy policy, terms of use and support page. This page is about the website alone.
 

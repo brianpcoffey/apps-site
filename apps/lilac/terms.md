@@ -1,6 +1,6 @@
 # Lilac Terms of Use
 
-_Last updated: December 21, 2026_
+_Last updated: December 24, 2026_
 
 Lilac: Private Period Tracker ("Lilac") is made by [YOUR NAME]. These terms are between you and me, not Apple.
 
