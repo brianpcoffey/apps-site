@@ -31,7 +31,7 @@ Settings › See all farms. Delete a farm there, or start another one with Pro.
 No. You pay once, and nothing renews.
 
 **What does it add?**
-More playthroughs, a Dream Farm where everything is free to build, more lands, pets, clothes, skies, houses and widgets. The free game is complete without it, and Pro never sells speed or coins.
+More playthroughs, a Dream Farm where everything is free to build, more lands, pets, clothes, skies, houses and widgets. The free game is complete without it.
 
 **I bought Pro on another device. How do I get it here?**
 Open Settings › See what's in Pro › Restore while signed in with the same Apple Account. Family Sharing members get Pro too.
