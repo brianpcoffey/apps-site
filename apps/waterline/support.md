@@ -21,7 +21,7 @@ Cycling grows the bacteria that turn ammonia into nitrate. If you've just set up
 ## Common questions
 
 **Is Waterline really free?**
-Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited tests, charts, timers, guidance, reminders, fish and plant records, photos, calculators, share cards, backups and, from version 1.1.0, the Water Change widget. Waterline Pro is a single purchase, not a subscription, for unlimited tanks, the tools for several tanks, your tanks on the Apple Watch face, all the other widgets, Reef Color (from version 1.1.0), export and custom tests. The Apple Watch app itself is free. One purchase covers iPhone, iPad, Mac and Apple Watch.
+Yes. One tank and a quarantine tank are free forever, with Fish Check, unlimited tests, charts, timers, guidance, reminders, fish and plant records, photos, calculators, share cards, backups and the Water Change widget. Waterline Pro is a single purchase, not a subscription, for unlimited tanks, the tools for several tanks, your tanks on the Apple Watch face, all the other widgets, Reef Color, export and custom tests. The Apple Watch app itself is free. One purchase covers iPhone, iPad, Mac and Apple Watch.
 
 **I bought Pro on another device. How do I get it here?**
 Open Settings › Waterline Pro › Restore Purchases while signed in with the same Apple Account. Family Sharing members get Pro too.
@@ -33,13 +33,13 @@ Apple sells Waterline Pro and decides on refunds. In Waterline, choose Settings 
 With Pro, iCloud sync does it for you when both phones use the same Apple Account. Without Pro, use Settings › Backup & Restore › Export Backup, then Restore from Backup on the new phone. To be safe, pick a folder under Copy Backups To, such as one in iCloud Drive: Waterline then saves a copy there every week.
 
 **Can I lock Waterline, or delete everything?**
-Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Waterline shows your log. Settings › Delete Data deletes every tank, test, photo, fish, kit and piece of equipment. From version 1.1.0, the weekly backups in the app go too. In version 1.0.0, delete them in the Files app, in the Waterline folder. Backups you exported stay until you delete them.
+Yes. App Lock, in Settings, asks for Face ID, Touch ID or your passcode before Waterline shows your log. Settings › Delete Data deletes every tank, test, photo, fish, kit and piece of equipment. The weekly backups in the app go too. Backups you exported stay until you delete them.
 
 **My tanks don't show up on my other device.**
 iCloud sync is part of Pro. On both devices, check that Settings shows iCloud Sync as On, and that they use the same Apple Account. "Storage Full" means your iCloud has no room for new entries. "Not Syncing" means iCloud reported a problem; Waterline keeps retrying. Settings such as units are kept separately on each device.
 
 **I signed out of iCloud, or changed my Apple Account. Where are my tanks?**
-When you sign out, your tanks stay on this device (from version 1.1.0; in version 1.0.0, they come back when you sign in again). Before Waterline loads another account's log, it saves a copy of yours. To get it back, choose Settings › Backup & Restore and look under Kept on This Device. In version 1.0.0, look in the Files app, in the Waterline folder, for a name that starts with "Waterline Before iCloud Change". Synced entries also stay in the first account's iCloud.
+When you sign out, your tanks stay on this device. Before Waterline loads another account's log, it saves a copy of yours. To get it back, choose Settings › Backup & Restore and look under Kept on This Device. Synced entries also stay in the first account's iCloud.
 
 **After I bought Pro, every tank is there twice.**
 This happens if you restored the same backup on two devices before they started syncing, or restored a backup while your log was still loading from iCloud. Archive one of the two copies, then delete it under Archived Tanks. The other one stays complete.
@@ -51,7 +51,7 @@ Yes. Open the tank, tap More › Share Tank, and send it with AirDrop, Messages 
 Yes. Export a CSV from your old app or spreadsheet, then go to Settings › Backup & Restore › Import CSV and match the columns.
 
 **My reef photos are all blue. Can Waterline fix that?**
-With Pro and version 1.1.0, yes. In a saltwater tank's photos, open one and tap Reef Color, or turn it on in Waterline's camera before you take the photo. It works out the blue light from the picture itself, so the colors are close, not measured. Under only blue light, reds and oranges may stay pale: a few white lights help most.
+With Pro, yes. In a saltwater tank's photos, open one and tap Reef Color, or turn it on in Waterline's camera before you take the photo. It works out the blue light from the picture itself, so the colors are close, not measured. Under only blue light, reds and oranges may stay pale: a few white lights help most.
 
 **Does Waterline read my test tube with the camera?**
 No. Without special calibration, a phone camera sees colors differently under different lighting and can misread a test. Read your tube against your kit's card, then tap the matching value.
