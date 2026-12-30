@@ -785,3 +785,41 @@ a.panel:active { scale: .98; }
     radial-gradient(65% 60% at 12% 95%, light-dark(rgb(196 78 66 / .7), rgb(166 58 50 / .6)), transparent 70%),
     radial-gradient(60% 60% at 92% 85%, light-dark(rgb(246 196 92 / .8), rgb(150 104 24 / .5)), transparent 70%),
     linear-gradient(180deg, light-dark(#FDF1EE, #2E1512) 0%, light-dark(#F8D6CC, #46201A) 50%, light-dark(#EBA593, #27100D) 100%); }
+
+.app-bignightin {
+  --accent: light-dark(#8F4E00, #FFB84D); --fill: #8F4E00;
+  --panel: light-dark(#120A03, #120A03); --ink: light-dark(#FFF4E2, #FFF4E2);
+}
+.panel.app-bignightin { view-transition-name: bignightin-panel; }
+.app-bignightin .app-icon { view-transition-name: bignightin-icon; }
+.desktop:has([value=bignightin]:checked) :is(.wall, .window, b).app-bignightin { --on: 1; }
+.desktop:has([value=bignightin]:checked) .window.app-bignightin { visibility: visible; transform: none; transition: transform .62s var(--snappy), opacity .14s; }
+.split:has([value=bignightin]:checked) .sheet.app-bignightin { --on: 1; --off: 0; --play: running; visibility: visible; }
+
+/* Big Night In's panel: a dark room with warm light coming in, like the app, its icon and the App Store pictures. It's
+   dark in the light look too, because the app always is. The glow breathes slowly; with Reduce Motion it stands still. */
+.app-bignightin:is(.panel, .sheet) { color-scheme: dark; }
+.app-bignightin .art, .app-bignightin.head .art { inset: 0; height: auto; }
+.app-bignightin .wash, .app-bignightin .glow { position: absolute; inset: 0; }
+.app-bignightin .wash { background: linear-gradient(180deg, #000000, #160C03 55%, #2B1602); }
+.app-bignightin .glow { background: radial-gradient(74% 34% at 50% 82%, #FF9A1F 26%, rgb(255 138 0 / .46) 60%, rgb(255 138 0 / .12) 86%, transparent); }
+.app-bignightin.tile .glow { background: radial-gradient(54% 44% at 50% 84%, #FF9A1F 34%, rgb(255 138 0 / .5) 62%, rgb(255 138 0 / .12) 86%, transparent); }
+@container (min-width: 760px) {
+  .app-bignightin:not(.head, .sheet) > .art .glow { background:
+    radial-gradient(34% 62% at 74% 66%, #FF9A1F 30%, rgb(255 138 0 / .5) 62%, rgb(255 138 0 / .14) 84%, transparent),
+    radial-gradient(60% 34% at 20% 114%, rgb(255 184 77 / .3), transparent); }
+}
+.app-bignightin.head .glow { background: radial-gradient(70% 90% at 50% 118%, rgb(255 154 31 / .85), rgb(255 138 0 / .22) 62%, transparent); }
+.app-bignightin.sheet .glow { background: radial-gradient(80% 60% at 50% 112%, rgb(255 154 31 / .8), rgb(255 138 0 / .2) 62%, transparent); }
+/* Each game glows in its own color, in the order of details.md: Imposter, Point!, Truth or Dare, Ballpark. */
+.app-bignightin .spotlight { --light: #E0303C; }
+.app-bignightin .spotlight:nth-child(2) { --light: #E01A70; }
+.app-bignightin .spotlight:nth-child(3) { --light: #1F62EB; }
+.app-bignightin .spotlight:nth-child(4) { --light: #0A9A68; }
+.app-bignightin .stage { background: radial-gradient(62% 74% at 50% 62%, var(--light) 30%, color-mix(in srgb, var(--light) 36%, #000000) 72%, #000000 115%); }
+/* The app's own main button: white, with dark words. */
+.app-bignightin .button { background: #FFFFFF; color: #1A0E02; }
+@media (prefers-reduced-motion: no-preference) {
+  .app-bignightin .glow { animation: door-glows 7s ease-in-out infinite alternate; animation-play-state: var(--play, running); will-change: opacity; }
+}
+@keyframes door-glows { from { opacity: .72; } }

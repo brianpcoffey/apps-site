@@ -436,7 +436,7 @@ def desktop():
         f'{app_icon(a, "")}<span class="tip">{esc(a["name"])}</span></label>' for n, a in enumerate(shown))
     menus = "".join(f"<span>{menu}</span>" for menu in ("File", "Edit", "View", "Window", "Help"))
     return f"""<section class="mac" aria-labelledby="mac">
-<div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with menus and keyboard shortcuts. Cozy Meadow Farms is out, and the others are coming soon.</p></div>
+<div class="lead"><h2 id="mac">At home on your Mac</h2><p>Real Mac apps, with menus and keyboard shortcuts. Cozy Meadow Farms is out, and the others shown here are coming soon.</p></div>
 <div class="desktop">{walls}<div class="menus" aria-hidden="true"><span class="names">{names}</span>{menus}<span class="clock"><span class="date"></span> <span class="time">9:41</span></span></div>
 <div class="windows">{windows}</div>
 <fieldset class="dock glass{" many" if len(shown) > 6 else ""}"><legend class="hidden">The app on the desktop</legend>{dock}</fieldset></div>
@@ -446,7 +446,7 @@ def desktop():
 PROMISES = [  # True for every app here. Check them when an app is added or changed.
     ("once", "Pay once, or not at all", "Every app is free to use. The upgrade is one payment and works with Family Sharing. No subscriptions."),
     ("privacy", "Yours alone", "No account, no ads and no tracking. I can’t see what’s in your apps."),
-    ("devices", "On all your devices", "Every app is made for iPhone, iPad and Mac, and all but the game for Apple Watch too. Buy the upgrade on one, and it’s unlocked on the rest."),
+    ("devices", "On all your devices", "Every app is made for iPhone and iPad, and most for Mac and Apple Watch too. Buy the upgrade on one, and it’s unlocked on the rest."),
 ]
 
 

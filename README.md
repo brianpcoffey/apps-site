@@ -80,4 +80,4 @@ Its texts and pictures come from the Waterline repository. After a change there,
 
 ## The App Store button
 
-An app gets its button from `appStore` in `apps.json`. Waterline, Cozy Meadow Farms and Tallybird have their addresses there. The other three are empty, so their pages show no button and say nothing about it: put the address in when an app is in the App Store.
+An app gets its button from `appStore` in `apps.json`. Waterline, Cozy Meadow Farms and Tallybird have their addresses there. The other four are empty, so their pages show no button and say nothing about it: put the address in when an app is in the App Store.

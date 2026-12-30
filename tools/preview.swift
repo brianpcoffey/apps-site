@@ -25,7 +25,7 @@ NSGradient(starting: NSColor(white: 1, alpha: 1), ending: NSColor(red: 0.91, gre
     .draw(in: NSRect(origin: .zero, size: size), angle: -90)
 
 // Five or more would run off the picture at the full size.
-let side: CGFloat = apps.count > 5 ? 140 : apps.count > 4 ? 170 : 220, gap: CGFloat = apps.count > 5 ? 48 : apps.count > 4 ? 56 : 90
+let side: CGFloat = apps.count > 6 ? 120 : apps.count > 5 ? 140 : apps.count > 4 ? 170 : 220, gap: CGFloat = apps.count > 6 ? 38 : apps.count > 5 ? 48 : apps.count > 4 ? 56 : 90
 let width = CGFloat(apps.count) * side + CGFloat(apps.count - 1) * gap
 for (index, app) in apps.enumerated() {
     let x = (size.width - width) / 2 + CGFloat(index) * (side + gap)
@@ -34,7 +34,7 @@ for (index, app) in apps.enumerated() {
     NSBezierPath(roundedRect: box, xRadius: side * 0.225, yRadius: side * 0.225).addClip()
     NSImage(contentsOf: root.appending(path: "apps/\(app.slug)/icon.png"))!.draw(in: box)
     NSGraphicsContext.restoreGraphicsState()
-    draw(app.name, size: apps.count > 5 ? 19 : apps.count > 4 ? 24 : 34, weight: .semibold, gray: 0.1, center: box.midX, y: apps.count > 5 ? 226 : 206)
+    draw(app.name, size: apps.count > 6 ? 16.5 : apps.count > 5 ? 19 : apps.count > 4 ? 24 : 34, weight: .semibold, gray: 0.1, center: box.midX, y: apps.count > 5 ? 226 : 206)
 }
 draw("For iPhone, iPad, Mac and Apple Watch", size: 30, weight: .regular, gray: 0.35, center: size.width / 2, y: 96)
 

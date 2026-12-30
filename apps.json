@@ -387,5 +387,57 @@
         "Choosing a student on Apple Watch"
       ]
     }
+  },
+  {
+    "slug": "bignightin",
+    "email": "bignightin@brianpcoffey.com",
+    "name": "Big Night In",
+    "tagline": "Party Games",
+    "summary": "Six party games for the people already in the room. One phone goes around, everybody plays, and nobody else has to install anything.",
+    "short": "Six party games, one phone, and everyone at the table.",
+    "appStore": "",
+    "facts": [
+      ["Price", "Free"],
+      ["Big Night In Pro", "$6.99 once, in the US"],
+      ["Works on", "iPhone and iPad"],
+      ["Players", "2 to 12"]
+    ],
+    "colors": {
+      "accent": "#8F4E00",
+      "accentDark": "#FFB84D",
+      "panel": "#120A03",
+      "panelDark": "#120A03",
+      "ink": "#FFF4E2",
+      "inkDark": "#FFF4E2"
+    },
+    "heroScreens": [
+      ["iphone-1", "Tonight: six people playing, and the six games to choose from"],
+      ["iphone-4", "Short Fuse: a burning ring around the words Pizza toppings"]
+    ],
+    "films": ["Big Night In on iPhone: who’s in, then Imposter, Short Fuse and Point!", "More of Big Night In on iPhone: Forehead, Truth or Dare, Ballpark and a winner"],
+    "screenshots": {
+      "iphone": [
+        "Tonight: six people playing, and the six games to choose from",
+        "Imposter: Mia holds the secret card, which says she’s the imposter",
+        "Truth or Dare: Leo’s turn, with two large buttons",
+        "Short Fuse: a burning ring around the words Pizza toppings",
+        "Point!: who’s most likely to be late to their own wedding, with the countdown at two",
+        "Ballpark: everyone’s guesses on one line, and the answer, 206 bones",
+        "Forehead: the word Flamingo, on a phone held sideways, with 58 seconds left",
+        "Ivy wins, with the titles everyone earned",
+        "Big Night In Pro: all six games, every card and the bold ones"
+      ],
+      "ipad": [
+        "Tonight: six people playing, and the six games to choose from",
+        "Imposter: Mia holds the secret card, which says she’s the imposter",
+        "Truth or Dare: Leo’s turn, with two large buttons",
+        "Short Fuse: a burning ring around the words Pizza toppings",
+        "Point!: who’s most likely to be late to their own wedding, with the countdown at two",
+        "Ballpark: everyone’s guesses on one line, and the answer, 206 bones",
+        "Forehead: the word Penguin in large type, with 58 seconds left",
+        "Ivy wins, with the titles everyone earned",
+        "Big Night In Pro: all six games, every card and the bold ones"
+      ]
+    }
   }
 ]
