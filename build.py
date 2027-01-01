@@ -30,7 +30,7 @@ OUT = ROOT / ("preview" if DRAFTS else "docs")
 DEVICES = {"iphone": ("iPhone", 880, 1912), "ipad": ("iPad", 1120, 1493), "mac": ("Mac", 1800, 1125), "watch": ("Watch", 832, 992)}
 SCREEN = (972, 2116)
 WINDOW = (1600, 1126)  # of a Mac window without its desktop
-YEAR = 2026  # of the copyright line
+YEAR = 2027  # of the copyright line
 PLACEHOLDER = re.compile(r"\[[A-Z][A-Z ]+\]")
 
 site = json.loads((ROOT / "site.json").read_text("utf-8"))
