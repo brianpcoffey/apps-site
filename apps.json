@@ -291,37 +291,37 @@
     "colors": {"accent": "#3F7A2B", "accentDark": "#A5D86F", "panel": "#DDF1F8", "panelDark": "#14301F", "ink": "#4A2F1C", "inkDark": "#FFF3DC"},
     "macScreen": ["mac-1", "Cozy Meadow Farms on a Mac: a decorated farm with a fountain, a creek and a lavender field"],
     "heroScreens": [
-      ["iphone-1", "A grown farm with a fountain, a lavender field and a creek"],
-      ["iphone-3", "A rainbow unicorn trying on hats in the barn"]
+      ["iphone-1", "A grown farm with a dragon fountain, a potion cottage and a flower shop"],
+      ["iphone-6", "A mint green dragon in the barn, trying on a wizard’s hat"]
     ],
     "films": [
-      "Cozy Meadow Farms on iPhone: the farm, the barn, the café, flying between islands and a starry night",
-      "More of Cozy Meadow Farms on iPhone: outfits, dances, houses and lands with Pro"
+      "Cozy Meadow Farms on iPhone: picking flowers and fruit, a magic garden, dragons and foxes, whole looks for the farm, the café and a starry night",
+      "More of Cozy Meadow Farms on iPhone: outfits, a dragon in costume, whole looks, dances and lands with Pro"
     ],
     "screenshots": {
       "iphone": [
-        "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
+        "A grown farm with a dragon fountain, a potion cottage, a flower shop and beds of roses and marigolds",
+        "Rows of roses, marigolds and hydrangeas, a potion cottage, and glowing mushrooms in front",
+        "Dragons, moon foxes and peacocks in a fenced meadow, with a swan on the creek",
+        "Whole looks for the farm, such as Poppy field, Bluebell wood and Fresh mint",
         "Two tractor races and a horse race",
-        "The barn’s wardrobe, with a rainbow unicorn in a straw hat",
-        "Inside the barn, with named animals in their decorated stables",
-        "A sailing boat out at sea, with a dolphin and schools of fish",
+        "A mint green dragon in the barn, trying on a wizard’s hat",
+        "A sailing boat out at sea, with dolphins and schools of fish",
         "The café, with dishes from around the world on the counter and neighbors at the tables",
-        "Digging in the old mine, with a treasure chest, gems, a minecart and a powder keg",
-        "All the lands seen from the sky, as islands, with a harbor and a lighthouse",
-        "The wardrobe, with clothes, hats, hair and pets for your own farmer",
-        "Moon Meadow, one of twelve more lands with Pro"
+        "Digging in the old mine, where a treasure chest springs open beside gems, gold and a minecart",
+        "The same farm by moonlight in Wizard’s wood, one of twelve more looks with Pro"
       ],
       "ipad": [
-        "A grown farm with a fountain, a lavender field, a creek and visiting neighbors",
-        "A tractor race, with the player in first place",
-        "The barn’s wardrobe, with a rainbow unicorn in a straw hat",
-        "A horse race on an animal from the player’s own farm",
-        "Inside the barn, with named animals in their decorated stables",
-        "A sailing boat out at sea, with a dolphin and schools of fish",
+        "A grown farm with a dragon fountain, a potion cottage, a flower shop and beds of roses and marigolds",
+        "Rows of roses, marigolds and hydrangeas, a potion cottage, and glowing mushrooms in front",
+        "Dragons, moon foxes and peacocks in a fenced meadow, with a swan on the creek",
+        "Whole looks for the farm, such as Poppy field, Bluebell wood and Fresh mint",
+        "A tractor race, right after the start",
+        "A mint green dragon in the barn, trying on a wizard’s hat",
+        "A sailing boat out at sea, with dolphins and schools of fish",
         "The café, with dishes from around the world on the counter and neighbors at the tables",
-        "Digging in the old mine, with a treasure chest, gems, a minecart and a powder keg",
-        "All the lands seen from the sky, as islands, with a harbor and a lighthouse",
-        "Sugarplum Hills, one of twelve more lands with Pro"
+        "Digging in the old mine, where a treasure chest springs open beside gems, gold and a minecart",
+        "The same farm by moonlight in Wizard’s wood, one of twelve more looks with Pro"
       ],
       "mac": [
         "The farm in a Mac window",

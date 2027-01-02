@@ -1,11 +1,11 @@
-## Grow at your own pace {screen: iphone-8}
+## Grow at your own pace {screen: iphone-2}
 
 - 72 crops, 23 fruit trees and 26 kinds of animals, growing in real time, also while the app is closed
 - No energy bar and no rush
 - Ten skills to level up to 99, from farming to magic, with perks to choose along the way
 - Slide a finger to pick crops, fruit trees and berries in one go
 
-## Make it yours {screen: iphone-9}
+## Make it yours {screen: iphone-4}
 
 - Dress your own farmer, who walks the farm with a pet behind them, and dances when you ask
 - Try on whole looks for the farm, from poppy fields to a wizard's wood
@@ -14,7 +14,7 @@
 - Walk into the barn to name, pet and dress up your animals
 - Furnish the farmhouse, room by room
 
-## Cook, sell, repeat {screen: iphone-6}
+## Cook, sell, repeat {screen: iphone-8}
 
 - 304 recipes, from fresh bread to tacos, ramen and potions, 264 of them free
 - Set your own prices at the farmers market, fill the neighbors' orders, or serve it all in your café
@@ -22,7 +22,7 @@
 - Search every long list, or see only what you can make right now
 - Put together a farm team: 17 neighbors who help in shifts, for a fair wage
 
-## Always something to do {screen: iphone-7}
+## Always something to do {screen: iphone-9}
 
 - An old mine with 40 floors, minecart rides and a mole who helps you dig
 - Horse races on your own animals, tractor races and twelve small games at a weekly fair
