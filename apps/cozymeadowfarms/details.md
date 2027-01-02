@@ -1,12 +1,14 @@
 ## Grow at your own pace {screen: iphone-8}
 
-- 44 crops, 16 fruit trees and 20 kinds of animals, growing in real time, also while the app is closed
+- 72 crops, 23 fruit trees and 26 kinds of animals, growing in real time, also while the app is closed
 - No energy bar and no rush
-- Eight skills to level up to 99, with perks to choose along the way
+- Ten skills to level up to 99, from farming to magic, with perks to choose along the way
+- Slide a finger to pick crops, fruit trees and berries in one go
 
 ## Make it yours {screen: iphone-9}
 
 - Dress your own farmer, who walks the farm with a pet behind them, and dances when you ask
+- Try on whole looks for the farm, from poppy fields to a wizard's wood
 - Buy land piece by piece, draw a creek, bridge it, and decorate all of it
 - Drag anything where you want it, put it in storage, or tidy up with one tap
 - Walk into the barn to name, pet and dress up your animals
@@ -14,10 +16,11 @@
 
 ## Cook, sell, repeat {screen: iphone-6}
 
-- 207 recipes, from fresh bread to tacos, ramen and gumbo, 186 of them free
+- 304 recipes, from fresh bread to tacos, ramen and potions, 264 of them free
 - Set your own prices at the farmers market, fill the neighbors' orders, or serve it all in your café
 - Bake, mill and forge whole batches
-- Put together a farm team: neighbors who help in short shifts, for a fair wage
+- Search every long list, or see only what you can make right now
+- Put together a farm team: 17 neighbors who help in shifts, for a fair wage
 
 ## Always something to do {screen: iphone-7}
 
@@ -37,7 +40,7 @@ The farm lives on your device and in your own iCloud. There's no premium currenc
 
 ## The free game {plan: Free}
 
-- The whole story, all eight skills and 186 recipes
+- The whole story, all ten skills and 264 recipes
 - A farm of your own, eight lands to farm on, seven pets and five widgets
 - iCloud sync across your iPhone, iPad and Mac
 
